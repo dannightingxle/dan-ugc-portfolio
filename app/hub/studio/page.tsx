@@ -7,10 +7,10 @@ import { StudioHome } from "./studio-home";
 
 export const metadata: Metadata = { title: "Studio" };
 
-/* Studio home: the personal brand plan, and every tech UGC job's and brand deal's workspace. */
+/* Studio home: the personal brand plan, TikTok Shop slideshows, and every tech UGC job's and brand deal's workspace. */
 export default async function StudioPage() {
-  const [jobs, brand] = await Promise.all([studioUser("studio"), studioUser("brand")]);
-  if (!jobs && !brand) notFound();
+  const [jobs, brand, shop] = await Promise.all([studioUser("studio"), studioUser("brand"), studioUser("shop")]);
+  if (!jobs && !brand && !shop) notFound();
   const features = await featuresFor(await currentUser());
-  return <StudioHome jobs={Boolean(jobs) && features.includes("studio")} brand={Boolean(brand)} />;
+  return <StudioHome jobs={Boolean(jobs) && features.includes("studio")} brand={Boolean(brand)} shop={Boolean(shop)} />;
 }

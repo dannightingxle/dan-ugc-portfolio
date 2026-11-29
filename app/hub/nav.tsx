@@ -38,7 +38,7 @@ export function HubNav() {
   const { user, billing, features } = useAccount();
   // Scripts stays once it's switched on for you (alongside Studio); until then Studio takes its place.
   const scripts = features.includes("scripts");
-  const studio = features.includes("studio") || features.includes("brand");
+  const studio = features.includes("studio") || features.includes("brand") || features.includes("shop");
   const links = LINKS.flatMap((l) => (l.href !== "/hub/scripts" ? [l] : scripts ? [{ ...l, soon: false, icon: SCRIPT_ICON }, ...(studio ? [STUDIO] : [])] : [studio ? STUDIO : l]));
   const isPublic = isPublicPath(path);
   const appVisible = !isPublic && billing.hasAccess;
