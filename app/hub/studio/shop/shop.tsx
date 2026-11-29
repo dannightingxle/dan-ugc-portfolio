@@ -222,7 +222,7 @@ function Playbook({ ctx }: { ctx: ShopCtx }) {
             </select>
           </Field>
           <Field label="Slideshow accounts to learn from" hint="Handles, separated by commas." className="sm:col-span-2">
-            <input className={input} value={watch} onChange={(e) => setWatch(e.target.value)} onBlur={() => set({ watch: listOf(watch).map(cleanHandle).filter(Boolean) })} placeholder="lztzy, …" />
+            <input className={input} value={watch} onChange={(e) => setWatch(e.target.value)} onBlur={() => set({ watch: listOf(watch).map(cleanHandle).filter(Boolean) })} placeholder="lztzy, samcomebackshop, …" />
           </Field>
         </div>
       </Section>
@@ -243,6 +243,26 @@ function Playbook({ ctx }: { ctx: ShopCtx }) {
               </li>
             </ol>
             <p className="mt-1">Caption: a few words at most. Hashtags: brand, product type, the moment (#trespass #fleece #blackfriday).</p>
+          </div>
+          <div>
+            <h3 className="mb-1 font-semibold text-text">Other formats getting millions (from @samcomebackshop, 6.6k followers)</h3>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <b className="text-text">Problem → myth → fix → price:</b> &quot;How to genuinely unf**k your teeth&quot; / &quot;Get RID of the whitening strips (they don&apos;t work)&quot; / the
+                product in hand with labels / the bundle with old prices crossed out ❌ and new ones ✅, &quot;Claim discount!&quot; - 2.3M.
+              </li>
+              <li>
+                <b className="text-text">Glow-up listicle:</b> &quot;How to go from a 6 to a 9&quot; / 1. get rid of this… / 2. and this… / 3. AND THIS… / the product - 1.8M.
+              </li>
+              <li>
+                <b className="text-text">Faceless stat story:</b> aesthetic photos with a surprising stat per slide (&quot;most people hit peak confidence at 32&quot;), ending on the product as the
+                fix (&quot;5 for 1 deal ⬇️&quot;) - 4.5M on a book bundle.
+              </li>
+              <li>
+                <b className="text-text">Shop screenshot as a sticker:</b> crop just the price bar from the screenshot and drop it on top of a real photo of the product, rather than a slide of its own.
+              </li>
+              <li>Most of his big posts are marked as ads: brands seem to be paying to push affiliate slideshows that sell. Make posts a brand would want to put money behind.</li>
+            </ul>
           </div>
           <div>
             <h3 className="mb-1 font-semibold text-text">Picking products</h3>
