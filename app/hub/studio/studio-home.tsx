@@ -15,7 +15,6 @@ const ICONS = {
   helper: "M5 5h14a1 1 0 0 1 1 1v9H4V6a1 1 0 0 1 1-1z M2 19h20 M10 19l.5-4h3l.5 4",
   notes: "M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",
   styles: "M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16a5 5 0 0 0 5-5c0-4.3-4-7.8-9-7.8z M7.5 11.5h.01 M9.5 7.5h.01 M14.5 7.5h.01 M17 11h.01",
-  shop: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z M3 6h18 M16 10a4 4 0 0 1-8 0",
   setup: "M21 12a9 9 0 0 1-15 6.7L3 16 M3 12a9 9 0 0 1 15-6.7L21 8 M21 3v5h-5 M3 21v-5h5",
 } as const;
 
@@ -48,11 +47,11 @@ function Tool({ href, icon, title, about, feature, highlight }: { href: string; 
   );
 }
 
-export function StudioHome({ jobs, brand, shop }: { jobs: boolean; brand: boolean; shop: boolean }) {
+export function StudioHome({ jobs, brand }: { jobs: boolean; brand: boolean }) {
   const edits = useFeature("edits");
   const accounts = useFeature("accounts");
   const calendar = useFeature("calendar");
-  const planning = [brand, shop, calendar, accounts].filter(Boolean).length;
+  const planning = [brand, calendar, accounts].filter(Boolean).length;
 
   return (
     <div className="space-y-10">
@@ -64,7 +63,6 @@ export function StudioHome({ jobs, brand, shop }: { jobs: boolean; brand: boolea
       {planning > 0 && (
         <section aria-label="Plan and post" className={`grid gap-3 sm:grid-cols-2 ${planning > 2 ? "lg:grid-cols-3" : ""}`}>
           {brand && <Tool feature highlight href="/hub/studio/brand" icon="brand" title="Personal brand" about="This week's plan from your top posts and the creators you track." />}
-          {shop && <Tool feature href="/hub/studio/shop" icon="shop" title="TikTok Shop slideshows" about="Products that are selling, 3-slide sets made in bulk, and which to double down on." />}
           {calendar && <Tool feature href="/hub/studio/calendar" icon="calendar" title="Calendar" about="What's going out on Buffer, the gaps to fill, and how your last posts did." />}
           {accounts && <Tool feature href="/hub/studio/accounts" icon="accounts" title="Accounts" about="Followers, views and the latest posts for your own accounts and every tech UGC job." />}
         </section>

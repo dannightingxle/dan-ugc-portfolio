@@ -32,7 +32,7 @@ export function apifyProblem(status: number, body: string) {
   return `Apify had a problem (${status})${message ? `: ${message.slice(0, 200)}` : ""}`;
 }
 
-export async function runActor(actor: string, input: object, seconds = 240): Promise<Item[]> {
+async function run(actor: string, input: object, seconds = 240): Promise<Item[]> {
   const url = `${BASE}/v2/acts/${actor.replace("/", "~")}/run-sync-get-dataset-items?timeout=${seconds}&clean=true`;
   const res = await fetch(url, {
     method: "POST",
@@ -119,12 +119,12 @@ export async function pullPosts(accounts: Handle[], tracked: Handle[], perAccoun
 
   const [ttPosts, igPosts] = await Promise.all([
     tt.length
-      ? runActor("clockworks/tiktok-profile-scraper", { profiles: tt, resultsPerPage: perAccount, profileSorting: "latest", excludePinnedPosts: true })
+      ? run("clockworks/tiktok-profile-scraper", { profiles: tt, resultsPerPage: perAccount, profileSorting: "latest", excludePinnedPosts: true })
           .then((items) => tiktok(items, mine))
           .catch((e: Error) => (problems.push(`TikTok: ${e.message}`), []))
       : [],
     ig.length
-      ? runActor("apify/instagram-reel-scraper", { username: ig, resultsLimit: perAccount, skipPinnedPosts: true })
+      ? run("apify/instagram-reel-scraper", { username: ig, resultsLimit: perAccount, skipPinnedPosts: true })
           .then((items) => instagram(items, mine))
           .catch((e: Error) => (problems.push(`Instagram: ${e.message}`), []))
       : [],
@@ -160,9 +160,9 @@ export async function pullAccounts(accounts: { platform: Handle["platform"]; han
   const fail = (label: string) => (e: Error) => (problems.push(`${label}: ${e.message}`), [] as Item[]);
 
   const [ttItems, igPosts, igProfiles] = await Promise.all([
-    tt.length ? runActor("clockworks/tiktok-profile-scraper", { profiles: tt, resultsPerPage: POSTS_PER_ACCOUNT, profileSorting: "latest", excludePinnedPosts: true }).catch(fail("TikTok")) : [],
-    ig.length ? runActor("apify/instagram-reel-scraper", { username: ig, resultsLimit: POSTS_PER_ACCOUNT, skipPinnedPosts: true }).catch(fail("Instagram")) : [],
-    ig.length ? runActor("apify/instagram-profile-scraper", { usernames: ig }).catch(fail("Instagram followers")) : [],
+    tt.length ? run("clockworks/tiktok-profile-scraper", { profiles: tt, resultsPerPage: POSTS_PER_ACCOUNT, profileSorting: "latest", excludePinnedPosts: true }).catch(fail("TikTok")) : [],
+    ig.length ? run("apify/instagram-reel-scraper", { username: ig, resultsLimit: POSTS_PER_ACCOUNT, skipPinnedPosts: true }).catch(fail("Instagram")) : [],
+    ig.length ? run("apify/instagram-profile-scraper", { usernames: ig }).catch(fail("Instagram followers")) : [],
   ]);
   Object.assign(followers, tiktokFollowers(ttItems));
   for (const p of igProfiles) {
@@ -197,8 +197,8 @@ export async function fetchSocialVideos(links: { url: string; kind: "tiktok" | "
   const fail = (e: Error) => ((problem = e.message.replace(/\.$/, "")), [] as Item[]);
   // Short enough to leave the shoot sheet most of its time.
   const [ttItems, igItems] = await Promise.all([
-    tt.length ? runActor("clockworks/tiktok-scraper", { postURLs: tt, shouldDownloadVideos: true, downloadSubtitlesOptions: "DOWNLOAD_AND_TRANSCRIBE_VIDEOS_WITHOUT_SUBTITLES" }, seconds).catch(fail) : [],
-    ig.length ? runActor("apify/instagram-reel-scraper", { username: ig, resultsLimit: 1, includeTranscript: true }, seconds).catch(fail) : [],
+    tt.length ? run("clockworks/tiktok-scraper", { postURLs: tt, shouldDownloadVideos: true, downloadSubtitlesOptions: "DOWNLOAD_AND_TRANSCRIBE_VIDEOS_WITHOUT_SUBTITLES" }, seconds).catch(fail) : [],
+    ig.length ? run("apify/instagram-reel-scraper", { username: ig, resultsLimit: 1, includeTranscript: true }, seconds).catch(fail) : [],
   ]);
   for (const url of tt) {
     const id = /\/video\/(\d+)/.exec(url)?.[1];
@@ -233,7 +233,7 @@ export async function fetchSocialVideos(links: { url: string; kind: "tiktok" | "
     through a speech-to-text actor that charges only for minutes with speech in them. Nothing if it can't be done. */
 export async function transcribeMedia(urls: string[]): Promise<Record<string, { start: number; text: string }[]>> {
   if (!urls.length || !apifyEnabled) return {};
-  const items = await runActor("steadyfetch/media-transcriber", { urls, outputFormats: ["text", "segments"], maxMinutesPerItem: 30 }, 240).catch((e: Error) => {
+  const items = await run("steadyfetch/media-transcriber", { urls, outputFormats: ["text", "segments"], maxMinutesPerItem: 30 }, 240).catch((e: Error) => {
     console.error("Creator Desk: transcribing videos failed:", e.message);
     return [] as Item[];
   });
