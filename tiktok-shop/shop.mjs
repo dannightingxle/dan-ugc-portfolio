@@ -1,0 +1,187 @@
+#!/usr/bin/env node
+/* TikTok Shop slideshows, from the command line. See README.md.
+
+   node tiktok-shop/shop.mjs <command> [options]
+
+   find       UK TikTok Shop best-sellers (by video sales, with commission)
+   add        add a product from the last find:     add 3   (its number in the list)
+   watch      what the slideshow accounts we watch are posting, by product
+   results    our own account's posts, by product, with what to do next
+   list       our products and their sets
+   templates  add template sets to a product:     templates <product> [--count 10]
+   render     draw a product's sets as slides:    render <product> [--all | --sets a,b]
+   posted     mark sets as posted:                posted <product> <set> [<set>…]
+*/
+
+import { join } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { ROOT, config, products, saveProducts, saveData, readData, today, memes } from "./lib/store.mjs";
+import { fromDataset, fromFile, profilePosts, topProducts } from "./lib/apify.mjs";
+
+/** Where the data comes from: a saved file (--from), Apify dataset ids (--dataset a,b), or a fresh Apify run. */
+const source = (fresh) => (opts.from ? Promise.resolve(fromFile(opts.from)) : opts.dataset ? Promise.all(list(opts.dataset).map(fromDataset)).then((x) => x.flat()) : fresh());
+import { accountSummary, foundRow, groupByProduct, k, postsFor, productFromFound, templateSets, toPost, topSounds, verdict } from "./lib/analyse.mjs";
+
+const [cmd, ...rest] = process.argv.slice(2);
+const opts = {};
+const args = [];
+for (let i = 0; i < rest.length; i++) {
+  if (rest[i].startsWith("--")) {
+    const key = rest[i].slice(2);
+    opts[key] = rest[i + 1] && !rest[i + 1].startsWith("--") ? rest[++i] : true;
+  } else args.push(rest[i]);
+}
+const list = (v) => (typeof v === "string" ? v.split(",").map((x) => x.trim()).filter(Boolean) : []);
+const pad = (s, n) => String(s).slice(0, n).padEnd(n);
+const findProduct = (id) => {
+  const all = products();
+  const p = all.find((x) => x.id === id);
+  if (!p) throw new Error(`No product "${id}". Products: ${all.map((x) => x.id).join(", ") || "(none)"}`);
+  return { all, p };
+};
+
+const commands = {
+  async find() {
+    const cfg = config();
+    const period = { 1: "lastDay", 7: "last7Day", 30: "last30Day" }[opts.period] ?? cfg.period;
+    const sortBy = { video: "videoRevenue", all: "revenue", growth: "revenueGrowth", commission: "commissionRate", units: "unitsSold" }[opts.sort] ?? cfg.sortBy;
+    const keywords = opts.words ? list(opts.words) : cfg.keywords;
+    const items = await source(() => topProducts({ keywords, period, sortBy }));
+    const rows = items.filter((i) => i.type === "product" || (!i.type && i.title)).map(foundRow);
+    const notes = items.filter((i) => i.type === "notice").map((i) => i.notice);
+    saveData(`finds/${today()}.json`, { at: new Date().toISOString(), period, sortBy, keywords, rows });
+    const have = new Set(products().map((p) => p.url));
+    console.log(`UK TikTok Shop, ${period}, by ${sortBy}${keywords.length ? `, for: ${keywords.join(", ")}` : ""} (sales in US$, estimated)\n`);
+    console.log(`${pad("#", 4)}${pad("video sales", 12)}${pad("sold", 8)}${pad("price", 8)}${pad("comm.", 7)}${pad("to creators", 12)}${pad("growth", 8)}product`);
+    rows.forEach((r, i) =>
+      console.log(
+        `${pad(i + 1, 4)}${pad("$" + k(r.videoRevenue), 12)}${pad(k(r.units), 8)}${pad("$" + r.price.toFixed(0), 8)}${pad(r.commission ? r.commission + "%" : "none", 7)}${pad("$" + k(r.paidToCreators), 12)}${pad((r.growth >= 0 ? "+" : "") + Math.round(r.growth) + "%", 8)}${have.has(r.url) ? "✓ " : ""}${r.title.slice(0, 90)}`,
+      ),
+    );
+    notes.forEach((n) => console.log(`\n${n}`));
+    console.log(`\nAdd one with: node tiktok-shop/shop.mjs add <#>`);
+  },
+
+  async add() {
+    const last = readData(`finds/${opts.date ?? today()}.json`);
+    if (!last) throw new Error("Run find first (today), or pass --date YYYY-MM-DD.");
+    const all = products();
+    for (const n of args) {
+      const row = last.rows[Number(n) - 1];
+      if (!row) throw new Error(`No row ${n} in the last find.`);
+      if (all.some((p) => p.url === row.url)) {
+        console.log(`Already have: ${row.title.slice(0, 60)}`);
+        continue;
+      }
+      const p = productFromFound(row);
+      while (all.some((x) => x.id === p.id)) p.id += "-2";
+      all.push(p);
+      console.log(`Added ${p.id}: ${p.brand} / ${p.name}\n  Next: screenshot its shop page in the TikTok app -> tiktok-shop/assets/${p.id}/screenshot.jpg, product shots -> assets/${p.id}/photo-1.jpg…`);
+    }
+    saveProducts(all);
+  },
+
+  async watch() {
+    const cfg = config();
+    const handles = opts.handles ? list(opts.handles) : cfg.watch;
+    const items = await source(() => profilePosts(handles, Number(opts.per ?? 60)));
+    const posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
+    saveData(`watch/${today()}.json`, { at: new Date().toISOString(), handles, posts });
+    for (const h of [...new Set(posts.map((p) => p.handle))]) {
+      const s = accountSummary(posts.filter((p) => p.handle === h));
+      console.log(`@${h}: ${s.posts} posts, ${s.perDay.toFixed(0)}/day, ${s.shopSlideshows} shop slideshows, ${s.ads} marked as ads, usually ${k(s.median)} views, ${s.breakouts} breakouts`);
+    }
+    console.log(`\nProducts by best post (shop posts only):`);
+    for (const g of groupByProduct(posts.filter((p) => p.shopLink)).slice(0, Number(opts.top ?? 25)))
+      console.log(`${pad(k(g.best.views), 8)}${pad(`${g.posts.length} posts`, 10)}${pad(`usually ${k(g.median)}`, 15)}${pad(g.hits ? `${g.hits} hits` : "", 8)}${g.tags.length ? "#" + g.tags.join(" #") : "(no product hashtags)"}  ${g.best.url}`);
+    const sounds = topSounds(posts).slice(0, 12);
+    if (sounds.length) {
+      console.log(`\nNamed sounds (best post first):`);
+      sounds.forEach((s) => console.log(`  ${pad(k(s.best), 8)}${s.uses}x  ${s.name}`));
+    }
+    if (opts.slides) {
+      // The slides of the biggest posts, to look at how they're made.
+      const dir = join(ROOT, "data/watch", today());
+      mkdirSync(dir, { recursive: true });
+      const top = posts.filter((p) => p.slides.length).sort((a, b) => b.views - a.views).slice(0, Number(opts.slides) || 5);
+      for (const [i, p] of top.entries())
+        for (const [j, src] of p.slides.entries()) {
+          const r = await fetch(src).catch(() => null);
+          if (r?.ok) writeFileSync(join(dir, `${String(i + 1).padStart(2, "0")}-${p.handle}-${k(p.views)}-${j + 1}.jpg`), Buffer.from(await r.arrayBuffer()));
+        }
+      console.log(`\nSlides of the top ${top.length} saved in tiktok-shop/data/watch/${today()}/`);
+    }
+  },
+
+  async results() {
+    const handle = (opts.handle ?? config().handle).replace(/^@/, "");
+    if (!handle && !opts.from && !opts.dataset) throw new Error("Set handle in tiktok-shop/config.json (or pass --handle).");
+    const items = await source(() => profilePosts([handle], Number(opts.per ?? 100)));
+    const posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
+    saveData(`results/${today()}.json`, { at: new Date().toISOString(), handle, posts });
+    const day = new Date().toDateString();
+    console.log(`@${handle}: ${posts.length} posts read, ${posts.filter((p) => new Date(p.postedAt).toDateString() === day).length} today (target ${config().perDay}), ${k(posts.reduce((t, p) => t + p.views, 0))} views\n`);
+    const matched = new Set();
+    for (const p of products()) {
+      const mine = postsFor(p, posts);
+      mine.forEach((x) => matched.add(x.url));
+      console.log(`${pad(p.id, 32)}${pad(p.status, 9)}${verdict(mine)}`);
+    }
+    const other = groupByProduct(posts.filter((p) => p.shopLink && !matched.has(p.url)));
+    if (other.length) {
+      console.log(`\nShop posts not matched to a product (check its hashtags):`);
+      other.slice(0, 15).forEach((g) => console.log(`  ${pad(k(g.best.views), 8)}${g.posts.length} posts  #${g.tags.join(" #")}`));
+    }
+  },
+
+  async list() {
+    const res = readData(`results/${today()}.json`);
+    for (const p of products()) {
+      const sets = p.sets ?? [];
+      const ready = [!p.screenshot && "screenshot", p.screenshot && !p.priceSpot && "priceSpot", !p.photos?.length && "photos"].filter(Boolean);
+      console.log(
+        `${pad(p.id, 32)}${pad(p.status, 9)}${pad(`${sets.length} sets, ${sets.filter((s) => !s.rendered).length} new, ${sets.filter((s) => s.posted).length} posted`, 34)}${ready.length ? `needs ${ready.join(", ")}` : "ready"}${res ? `  | ${verdict(postsFor(p, res.posts))}` : ""}`,
+      );
+    }
+    console.log(`\n${memes().length} memes in tiktok-shop/memes/`);
+  },
+
+  async templates() {
+    const { all, p } = findProduct(args[0]);
+    const sets = templateSets(p, Number(opts.count ?? 10));
+    p.sets = [...(p.sets ?? []), ...sets];
+    saveProducts(all);
+    console.log(`Added ${sets.length} template sets to ${p.id}.`);
+  },
+
+  async render() {
+    const { renderSets } = await import("./lib/render.mjs");
+    const { all, p } = findProduct(args[0]);
+    const pickSets = opts.sets ? list(opts.sets) : null;
+    const sets = (p.sets ?? []).filter((s) => (pickSets ? pickSets.includes(s.id) : opts.all || !s.rendered));
+    if (!sets.length) throw new Error(`Nothing to render for ${p.id} (all its sets are rendered - use --all, or add sets).`);
+    const out = join(ROOT, "out", `${today()}-${p.id}`);
+    const { zipPath, sheetPath } = await renderSets(p, sets, out);
+    const when = new Date().toISOString();
+    for (const s of p.sets) if (sets.some((x) => x.id === s.id)) s.rendered = when;
+    saveProducts(all);
+    console.log(`Rendered ${sets.length} sets of ${p.id}:\n  ${out}\n  zip: ${zipPath}\n  preview: ${sheetPath}`);
+  },
+
+  async posted() {
+    const { all, p } = findProduct(args[0]);
+    const when = new Date().toISOString();
+    for (const s of p.sets ?? []) if (args.slice(1).includes(s.id)) s.posted = when;
+    saveProducts(all);
+    console.log(`Marked ${args.length - 1} sets posted.`);
+  },
+};
+
+if (!commands[cmd]) {
+  console.log("Commands: " + Object.keys(commands).join(", ") + "  (see tiktok-shop/README.md)");
+  process.exit(cmd ? 1 : 0);
+}
+commands[cmd]().catch((e) => {
+  console.error(e.message);
+  process.exit(1);
+});

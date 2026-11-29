@@ -1,0 +1,115 @@
+# TikTok Shop slideshows
+
+Affiliate slideshows for TikTok Shop UK, made in bulk from code. Separate from Creator Desk: plain Node scripts and JSON files in this folder, run in a Claude Code session (or on a Mac).
+
+- **find** - UK TikTok Shop best-sellers by video sales, with commission and growth.
+- **watch** - what the slideshow accounts we learn from are posting, grouped by product, plus their sounds.
+- **render** - draws each set as 1080x1920 slides in TikTok Sans (white text, black outline), with the price circled, a slightly different crop per set, and writes a zip, `captions.txt` and a preview sheet.
+- **results** - our own account's posts by product, with what to do next (make more / keep going / drop).
+
+Posting stays manual in the TikTok app: photo mode, pick the slides, add a trending sound, attach the product link, paste the caption.
+
+## How we work it (Dan + Claude)
+
+1. **Claude** runs `find` and `watch` and suggests products. Dan picks.
+2. **Dan** screenshots each product's page in the TikTok app (with the voucher price, the "lowest price" badge and the sold count showing) and grabs 1-3 product photos. Send them in the chat, or drop them in `assets/<product-id>/` as `screenshot.jpg` and `photo-1.jpg`, `photo-2.jpg`…
+3. **Claude** fills in the product in `products.json` (price, where the price is on the screenshot), writes 10+ sets, runs `render`, checks the preview and sends the zip back.
+4. **Dan** saves the slides to his phone and posts them through the day, then marks them posted.
+5. Every few days **Claude** runs `results` and we make more of what's breaking out and drop what isn't.
+
+## Setup
+
+Needs Node 20+ and Playwright's Chromium. In Claude's cloud sessions both are already there. On a Mac, from the repo root:
+
+```sh
+npm install                      # fflate (already a dependency of the repo)
+npm i --no-save playwright && npx playwright install chromium
+```
+
+Apify: set `APIFY_TOKEN` for `find`, `watch` and `results` to run Apify themselves. Without it, start the run some other way (Claude's Apify connection) and pass the run's dataset id: `--dataset <id>` (comma-separate several), or a saved JSON file: `--from file.json`.
+
+## Commands
+
+Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
+
+| Command | What it does |
+| --- | --- |
+| `find [--words "fleece,cologne"] [--period 1\|7\|30] [--sort video\|all\|growth\|commission\|units]` | Top 25 per word (or overall). About $0.07 per word on Apify. Saved to `data/finds/<date>.json`. |
+| `add 3 [7 …]` | Adds rows from today's find to `products.json`. |
+| `watch [--handles a,b] [--per 60] [--slides 5]` | Latest posts of the accounts in `config.json` → per-account stats, products by best post, sounds. `--slides` saves the slides of the top posts to look at. About $0.003 a post. |
+| `results [--handle x]` | Our latest 100 posts, matched to products by hashtags, with a verdict per product. |
+| `list` | Our products, their sets, and what each still needs. |
+| `templates <product> [--count 10]` | Adds meme-format sets from templates (quick filler; Claude-written sets are better). |
+| `render <product> [--all \| --sets a,b]` | Draws the sets not yet rendered → `out/<date>-<product>/` (slides, `captions.txt`, zip, `preview.jpg`). |
+| `posted <product> <set> […]` | Marks sets as posted. |
+
+## Files
+
+- `config.json` - our TikTok Shop handle, accounts to watch, finder words, audience, posts per day.
+- `products.json` - every product and its sets.
+- `assets/<product-id>/` - its shop screenshot and product photos.
+- `memes/` - reaction pictures for slide 1, labelled in `memes/memes.json` (`[{ "file": "shocked-phone.jpg", "label": "man staring at phone in shock" }]`). Ideally our own faces.
+- `data/` - saved finder, watch and results runs.
+- `out/` - rendered slides (not kept in git).
+
+### A product
+
+```jsonc
+{
+  "id": "trespass-fleece",
+  "brand": "Trespass", "name": "Half Zip Fleece",
+  "url": "https://shop.tiktok.com/gb/pdp/…",
+  "price": "£6.79", "wasPrice": "£35.00", "forWho": "him",
+  "hashtags": ["trespass", "fleece"],          // brand first; our posts are matched to it by these
+  "commission": 15, "status": "testing",       // testing | winner | dropped
+  "screenshot": "assets/trespass-fleece/screenshot.jpg",
+  "priceSpot": { "x": 0.22, "y": 0.69 },       // where the price is on the screenshot (0-1): the red circle goes here
+  "priceBar": [0.59, 0.73],                    // the band of the screenshot with the price, for "sticker" slides
+  "photos": ["assets/trespass-fleece/photo-1.jpg"],
+  "sets": [ … ]
+}
+```
+
+### A set
+
+**`"format": "meme"`** - the 3-slide default: reaction meme + FOMO line / screenshot with the price circled / product shot with who it's for and where to buy.
+
+```json
+{ "id": "a1", "format": "meme",
+  "meme": "Me after missing the Trespass sale last year…",
+  "deal": "Lowest it's been all year 😭",
+  "gift": "Perfect gift for him 🎁", "cta": "on sale here 👇👇",
+  "memeFile": "shocked-phone.jpg",              // optional; otherwise the next meme in turn
+  "caption": "", "hashtags": ["trespass", "fleece", "blackfriday"] }
+```
+
+**`"format": "slides"`** - any number of slides, each written out (problem → fix, glow-up lists, stat stories):
+
+```json
+{ "id": "b1", "format": "slides", "slides": [
+    { "image": "photo", "dim": 0.35, "text": "How to smell expensive for under £50", "at": 0.45, "size": 74 },
+    { "image": "screenshot", "circle": true, "text": "Lowest it's been all year 😭" },
+    { "image": "photo:1", "sticker": { "at": 0.3 }, "text2": "Claim the voucher 👇👇", "at2": 0.72 }
+  ], "caption": "", "hashtags": ["azzaro", "cologne"] }
+```
+
+Slide fields: `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `screenshot`; picked by default), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
+
+## Playbook
+
+What we've learnt from the accounts doing it (Nov 2026):
+
+- **@lztzy** (106k followers): ~40 posts a day, all 3-slide meme sets. Most get 200-500 views; about 1 in 10 breaks out (10k-250k). Breakouts: gaming chair 248k, Trespass fleece 66k, Azzaro 57k - gifts for men.
+- **@samcomebackshop** (6.6k followers, a dedicated shop account): ~40 a day, scheduled on the quarter hour. Hits of 1-4.5M on a small account. 60% of posts are marked as ads, and likes are tiny compared with views, so brands look to be paying to push the affiliate posts that sell. Make posts a brand would want to put money behind.
+- **Products:** big names at a price that makes people stop - the brand does the work. Pick from `find` by video sales, with commission (0% = no open affiliate plan). Take the screenshot when the voucher, "lowest price" badge and sold count show.
+- **Formats that work:**
+  - Meme / screenshot with the price circled / product: "Me after missing the Azzaro sale…", "Lowest it's been all year 😭", "Perfect gift for him 🎁 … on sale here 👇👇".
+  - Problem → myth → fix → price: "How to genuinely unf**k your teeth" / "Get RID of the whitening strips (they don't work)" / the product with labels / old prices ❌ new prices ✅ "Claim discount!" (2.3M).
+  - Glow-up list: "How to go from a 6 to a 9" / 1. get rid of this… / 2. and this… / 3. AND THIS… / the product (1.8M).
+  - Faceless stat story: calm photos, one surprising stat per slide, the product as the fix (4.5M on a book bundle).
+  - The price bar as a sticker on a real product photo instead of its own slide.
+- **Volume:** 5-15 posts per product, every one a different meme, line and sound. Spread them through the day.
+- **When to stop:** 12 posts with nothing over 2k → drop. Anything over 10k → 10 more variations straight away.
+- **Captions:** a few words at most. Hashtags: brand, product type, the moment.
+
+**Keep the account safe:** don't say it's sold out, a pricing mistake or ending when it isn't (TikTok Shop gives violation points for misleading content, and the ASA can act). Our own reaction photos are safer than celebrity stills. Brand product photos are fine for affiliates; other creators' photos aren't. Use a dedicated shop account so the volume doesn't touch the main UGC account. This peaks Black Friday → Christmas.
