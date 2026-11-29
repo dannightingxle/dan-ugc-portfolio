@@ -122,7 +122,7 @@ export type ShopData = {
 
 export const DEFAULT_SETTINGS: ShopData["settings"] = {
   handle: "",
-  watch: ["lztzy", "samcomebackshop"],
+  watch: ["lztzy"],
   keywords: [],
   period: "last7Day",
   sortBy: "videoRevenue",
