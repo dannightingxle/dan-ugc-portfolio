@@ -72,7 +72,7 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
 
 ### A set
 
-**`"format": "meme"`** - the 3-slide default: reaction meme + FOMO line / screenshot with the price circled / product shot with who it's for and where to buy.
+**`"format": "meme"`** - the 3-slide default: reaction meme + FOMO line / screenshot with the price circled / product shot with who it's for and where to buy. Until a product has a shop screenshot, slide 2 is the next product photo with its price line (`priceLine`, or "wasPrice ❌ now price ✅"); until there are memes, slide 1 is a product photo. Square shop photos sit whole on a blurred copy of themselves (`fit: "product"`).
 
 ```json
 { "id": "a1", "format": "meme",
@@ -93,7 +93,7 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
   ], "caption": "", "hashtags": ["azzaro", "cologne"] }
 ```
 
-Slide fields: `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `screenshot`; picked by default), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
+Slide fields: `{price}` in a text is replaced with the price line. `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `product`, `fill`, `screenshot`; picked by default), `photoAt` (product fit: where the photo sits), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
 
 ## Playbook
 

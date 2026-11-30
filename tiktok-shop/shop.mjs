@@ -138,9 +138,9 @@ const commands = {
     const res = readData(`results/${today()}.json`);
     for (const p of products()) {
       const sets = p.sets ?? [];
-      const ready = [!p.screenshot && "screenshot", p.screenshot && !p.priceSpot && "priceSpot", !p.photos?.length && "photos"].filter(Boolean);
+      const ready = [!p.photos?.length && "photos", p.screenshot && !p.priceSpot && "priceSpot"].filter(Boolean);
       console.log(
-        `${pad(p.id, 32)}${pad(p.status, 9)}${pad(`${sets.length} sets, ${sets.filter((s) => !s.rendered).length} new, ${sets.filter((s) => s.posted).length} posted`, 34)}${ready.length ? `needs ${ready.join(", ")}` : "ready"}${res ? `  | ${verdict(postsFor(p, res.posts))}` : ""}`,
+        `${pad(p.id, 32)}${pad(p.status, 9)}${pad(`${sets.length} sets, ${sets.filter((s) => !s.rendered).length} new, ${sets.filter((s) => s.posted).length} posted`, 34)}${ready.length ? `needs ${ready.join(", ")}` : p.screenshot ? "ready" : "ready (price slide; no screenshot yet)"}${res ? `  | ${verdict(postsFor(p, res.posts))}` : ""}`,
       );
     }
     console.log(`\n${memes().length} memes in tiktok-shop/memes/`);

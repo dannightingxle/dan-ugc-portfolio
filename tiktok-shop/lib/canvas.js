@@ -1,7 +1,8 @@
 /* Runs inside headless Chromium (see render.mjs). Draws one slide at TikTok
    photo size (1080 x 1920) from a plain description:
 
-   { bg: "<image data URL>" | null, fit: "contain" | "cover" | "screenshot",
+   { bg: "<image data URL>" | null, fit: "contain" | "cover" | "fill" | "product" | "screenshot",
+     photoAt,                            // product fit: where the photo sits (0-1 down the frame)
      zoom, shiftX,                       // small per-set variation
      texts: [{ text, at, size }],        // at = 0-1 down the frame
      circle: { x, y } | null,            // red ring + arrow, as 0-1 of the picture
@@ -140,6 +141,26 @@ window.drawSlide = async function drawSlide(spec, seed) {
     const left = (W - img.width * s) / 2;
     ctx.drawImage(img, left, top, img.width * s, h);
     if (spec.circle) spot = { x: left + spec.circle.x * img.width * s, y: top + spec.circle.y * h };
+  } else if (img && (spec.fit === "product" || (spec.fit !== "fill" && img.width / img.height > 0.75))) {
+    // A square shop photo: blurred, darkened copy filling the frame, the photo itself whole on top.
+    const sb = Math.max(W / img.width, H / img.height) * 1.15;
+    ctx.save();
+    ctx.filter = "blur(40px) brightness(0.55)";
+    ctx.drawImage(img, (W - img.width * sb) / 2, (H - img.height * sb) / 2, img.width * sb, img.height * sb);
+    ctx.restore();
+    const s = (W * 0.94 * zoom) / img.width;
+    const w = img.width * s;
+    const h = img.height * s;
+    const top = H * (spec.photoAt ?? 0.5) - h / 2;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.4)";
+    ctx.shadowBlur = 40;
+    ctx.beginPath();
+    ctx.roundRect((W - w) / 2, top, w, h, 28);
+    ctx.clip();
+    ctx.drawImage(img, (W - w) / 2, top, w, h);
+    ctx.restore();
+    area = { top, height: h };
   } else if (img) {
     const s = Math.max(W / img.width, H / img.height) * zoom;
     const w = img.width * s;

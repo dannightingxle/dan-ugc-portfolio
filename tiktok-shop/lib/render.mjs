@@ -53,16 +53,29 @@ export function slidesFor(product, set, index) {
     return [
       meme
         ? { bg: meme, fit: "contain", zoom: 1 + rand(seed, 1) * 0.05, texts: [{ text: set.meme, size: 66 }] }
-        : { bg: photo, fit: "cover", zoom: 1.1, shiftX: rand(seed, 1), dim: 0.45, texts: [{ text: set.meme, at: 0.45, size: 70 }] },
-      { bg: img("screenshot"), fit: "screenshot", zoom: 1 + rand(seed, 3) * 0.04, circle: product.priceSpot ?? null, texts: [{ text: set.deal, at: product.priceSpot ? "price" : 0.4, size: 68 }] },
+        : { bg: photo, fit: "product", photoAt: 0.58, zoom: 0.86 + rand(seed, 1) * 0.06, texts: [{ text: set.meme, at: 0.17, size: 70 }] },
+      product.screenshot
+        ? { bg: img("screenshot"), fit: "screenshot", zoom: 1 + rand(seed, 3) * 0.04, circle: product.priceSpot ?? null, texts: [{ text: set.deal, at: product.priceSpot ? "price" : 0.4, size: 68 }] }
+        : // No shop screenshot yet: the next product photo with the real price on it.
+          {
+            bg: img(`photo:${(index + 1) % Math.max(1, product.photos?.length ?? 1)}`),
+            fit: "product",
+            photoAt: 0.5,
+            zoom: 0.92 + rand(seed, 3) * 0.06,
+            texts: [
+              { text: set.deal, at: 0.17, size: 68 },
+              { text: priceLine(product), at: 0.83, size: 64 },
+            ],
+          },
       {
         bg: photo,
         fit: "cover",
+        photoAt: 0.5,
         zoom: 1 + rand(seed, 5) * 0.08,
         shiftX: rand(seed, 6),
         texts: [
-          { text: set.gift, at: 0.26 + rand(seed, 11) * 0.06, size: 68 },
-          { text: set.cta, at: 0.66 + rand(seed, 12) * 0.06, size: 60 },
+          { text: set.gift, at: 0.15 + rand(seed, 11) * 0.04, size: 68 },
+          { text: set.cta, at: 0.82 + rand(seed, 12) * 0.04, size: 62 },
         ],
       },
     ];
@@ -71,8 +84,9 @@ export function slidesFor(product, set, index) {
     const bgRef = s.image ?? "black";
     const fit = s.fit ?? (bgRef === "screenshot" ? "screenshot" : bgRef.startsWith("meme") ? "contain" : "cover");
     const texts = [];
-    if (s.text) texts.push({ text: s.text, at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? 66 });
-    if (s.text2) texts.push({ text: s.text2, at: s.at2 ?? 0.7, size: s.size2 ?? 58 });
+    const fill = (t) => String(t).replace("{price}", priceLine(product));
+    if (s.text) texts.push({ text: fill(s.text), at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? 66 });
+    if (s.text2) texts.push({ text: fill(s.text2), at: s.at2 ?? 0.7, size: s.size2 ?? 58 });
     const sticker =
       s.sticker && product.screenshot && product.priceBar
         ? { src: img("screenshot"), crop: { y0: product.priceBar[0], y1: product.priceBar[1] }, at: typeof s.sticker === "object" ? (s.sticker.at ?? 0.32) : 0.32, width: 0.82 }
@@ -83,12 +97,16 @@ export function slidesFor(product, set, index) {
       zoom: 1 + rand(seed, 20 + i) * 0.05,
       shiftX: rand(seed, 40 + i),
       dim: s.dim ?? 0,
+      photoAt: s.photoAt,
       circle: s.circle ? (product.priceSpot ?? null) : null,
       sticker,
       texts,
     };
   });
 }
+
+/** "£14.99 ❌ from £4.34 ✅", or a product's own priceLine. */
+export const priceLine = (p) => p.priceLine ?? (p.wasPrice ? `${p.wasPrice} ❌ now ${p.price} ✅` : p.price ? `Now ${p.price} ✅` : "");
 
 export const captionOf = (set) => [set.caption?.trim(), (set.hashtags ?? []).map((h) => `#${h}`).join(" ")].filter(Boolean).join(" ");
 
