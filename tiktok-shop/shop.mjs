@@ -11,12 +11,13 @@
    templates  add template sets to a product:     templates <product> [--count 10]
    render     draw a product's sets as slides:    render <product> [--all | --sets a,b]
    posted     mark sets as posted:                posted <product> <set> [<set>…]
+   prices     re-check every live product's price on TikTok Shop (do this the morning you post)
 */
 
 import { join } from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { ROOT, config, products, saveProducts, saveData, readData, today, memes } from "./lib/store.mjs";
-import { fromDataset, fromFile, profilePosts, topProducts } from "./lib/apify.mjs";
+import { fromDataset, fromFile, profilePosts, runActor, topProducts } from "./lib/apify.mjs";
 
 /** Where the data comes from: a saved file (--from), Apify dataset ids (--dataset a,b), or a fresh Apify run. */
 const source = (fresh) => (opts.from ? Promise.resolve(fromFile(opts.from)) : opts.dataset ? Promise.all(list(opts.dataset).map(fromDataset)).then((x) => x.flat()) : fresh());
@@ -143,6 +144,12 @@ const commands = {
         `${pad(p.id, 32)}${pad(p.status, 9)}${pad(`${sets.length} sets, ${sets.filter((s) => !s.rendered).length} new, ${sets.filter((s) => s.posted).length} posted`, 34)}${ready.length ? `needs ${ready.join(", ")}` : p.screenshot ? "ready" : "ready (price slide; no screenshot yet)"}${res ? `  | ${verdict(postsFor(p, res.posts))}` : ""}`,
       );
     }
+    // Every set must carry its product's hashtags, or results can't match the posts back to it.
+    for (const p of products().filter((x) => x.status !== "dropped"))
+      for (const s of p.sets ?? []) {
+        const missing = (p.hashtags ?? []).filter((h) => !(s.hashtags ?? []).includes(h));
+        if (missing.length) console.log(`  ! ${p.id} set ${s.id} is missing #${missing.join(" #")}`);
+      }
     console.log(`\n${memes().length} memes in tiktok-shop/memes/`);
   },
 
@@ -160,12 +167,48 @@ const commands = {
     const pickSets = opts.sets ? list(opts.sets) : null;
     const sets = (p.sets ?? []).filter((s) => (pickSets ? pickSets.includes(s.id) : opts.all || !s.rendered));
     if (!sets.length) throw new Error(`Nothing to render for ${p.id} (all its sets are rendered - use --all, or add sets).`);
+    // Prices move daily (they all jumped back after Cyber Monday): slides that show one need a fresh check.
+    const showsPrice = JSON.stringify(sets).includes("£") || JSON.stringify(sets).includes("{price}") || sets.some((x) => (x.format ?? "meme") === "meme" && !p.screenshot);
+    const fresh = p.priceCheckedAt && Date.now() - Date.parse(p.priceCheckedAt) < 24 * 3600e3;
+    if (showsPrice && !fresh && !opts.force) throw new Error(`${p.id}'s price hasn't been checked in the last 24 hours. Run: node tiktok-shop/shop.mjs prices  (or --force)`);
     const out = join(ROOT, "out", `${today()}-${p.id}`);
     const { zipPath, sheetPath } = await renderSets(p, sets, out);
     const when = new Date().toISOString();
     for (const s of p.sets) if (sets.some((x) => x.id === s.id)) s.rendered = when;
     saveProducts(all);
     console.log(`Rendered ${sets.length} sets of ${p.id}:\n  ${out}\n  zip: ${zipPath}\n  preview: ${sheetPath}`);
+  },
+
+  async prices() {
+    const all = products();
+    const live = all.filter((p) => p.status !== "dropped" && /\/pdp\/(\d+)/.test(p.url));
+    const ids = live.map((p) => /\/pdp\/(\d+)/.exec(p.url)[1]);
+    const read = (list) => runActor("harshmaur/tiktok-shop-scraper", { startUrls: list, market: "gb", scrapeProductDetails: true }, 240);
+    const items = await source(() => read(ids));
+    // The scraper sometimes drops a product from a batch: ask for those one at a time.
+    if (!opts.from && !opts.dataset)
+      for (const id of ids.filter((id) => !items.some((x) => String(x.productId) === id && x.priceText)))
+        items.push(...(await read([id]).catch(() => [])));
+    const when = new Date().toISOString();
+    for (const p of live) {
+      const id = /\/pdp\/(\d+)/.exec(p.url)[1];
+      const i = items.find((x) => String(x.productId) === id);
+      if (!i?.priceText) {
+        console.log(`${pad(p.id, 32)}couldn't read the price - check it by hand`);
+        continue;
+      }
+      const low = /£?([\d.]+)/.exec(i.priceText)?.[1];
+      const price = i.priceText.includes("-") ? `from £${low}` : `£${low}`;
+      const was = i.originalPrice && i.discountPercent > 0 ? `£${Number(i.originalPrice).toFixed(2)}` : "";
+      const before = `${p.price}${p.wasPrice ? ` (was ${p.wasPrice})` : ""}`;
+      p.price = price;
+      p.wasPrice = was;
+      if (!p.keepPriceLine) delete p.priceLine;
+      p.priceCheckedAt = when;
+      const now = `${price}${was ? ` (was ${was}, ${i.discountPercent}% off)` : ""}`;
+      console.log(`${pad(p.id, 32)}${now}${before !== `${price}${was ? ` (was ${was})` : ""}` ? `   <- changed from ${before}` : ""}`);
+    }
+    saveProducts(all);
   },
 
   async posted() {

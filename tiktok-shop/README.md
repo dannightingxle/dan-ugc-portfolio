@@ -42,6 +42,7 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
 | `templates <product> [--count 10]` | Adds meme-format sets from templates (quick filler; Claude-written sets are better). |
 | `render <product> [--all \| --sets a,b]` | Draws the sets not yet rendered → `out/<date>-<product>/` (slides, `captions.txt`, zip, `preview.jpg`). |
 | `posted <product> <set> […]` | Marks sets as posted. |
+| `prices` | Re-checks every live product's price on TikTok Shop and updates it. **Run it the morning you post**: prices jumped back after Cyber Monday and move day to day. `render` refuses to draw price slides from a price older than 24 hours. |
 
 ## Files
 
@@ -93,6 +94,8 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
   ], "caption": "", "hashtags": ["azzaro", "cologne"] }
 ```
 
+Two more slide types (from @nazshopfnds' 308k post): `"chat": { "name": "Mum ❤️", "messages": [{ "me": true, "text": "what do I get…" }, { "me": false, "text": "…" }] }` draws a text conversation (generic look, no app branding), and `"notify": { "from": "Mum", "text": "Don't spend much on me this year love x" }` lays a phone notification over the slide's photo.
+
 Slide fields: `{price}` in a text is replaced with the price line. `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `product`, `fill`, `screenshot`; picked by default), `photoAt` (product fit: where the photo sits), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
 
 ## Playbook
@@ -101,6 +104,8 @@ What we've learnt from the accounts doing it (Nov 2026):
 
 - **@lztzy** (106k followers): ~40 posts a day, all 3-slide meme sets. Most get 200-500 views; about 1 in 10 breaks out (10k-250k). Breakouts: gaming chair 248k, Trespass fleece 66k, Azzaro 57k - gifts for men.
 - **@samcomebackshop** (6.6k followers, a dedicated shop account): ~40 a day, scheduled on the quarter hour. Hits of 1-4.5M on a small account. 60% of posts are marked as ads, and likes are tiny compared with views, so brands look to be paying to push the affiliate posts that sell. Make posts a brand would want to put money behind.
+- **@nazshopfnds** (~18 a day, posted 1-4am so scheduled; 60% marked as ads): breakouts of 308k and 108k. The 308k one: a text chat as slide 1 ("i literally can't afford a gift for mum rn 😭" / "have you not seen the Christmas gift basket??"), then cosy (AI-looking) Christmas shots of the product, then "here's the discount ⬇️". Sells *a gift for someone*, which works after the sales end.
+- **After Cyber Monday** prices went back up (Trespass £4.34 → £19.49, Myprotein advent £50 → £115.99): lead with the gift, not the price drop, and check prices daily.
 - **Products:** big names at a price that makes people stop - the brand does the work. Pick from `find` by video sales, with commission (0% = no open affiliate plan). Take the screenshot when the voucher, "lowest price" badge and sold count show.
 - **Formats that work:**
   - Meme / screenshot with the price circled / product: "Me after missing the Azzaro sale…", "Lowest it's been all year 😭", "Perfect gift for him 🎁 … on sale here 👇👇".

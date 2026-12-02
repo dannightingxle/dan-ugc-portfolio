@@ -7,6 +7,8 @@
      texts: [{ text, at, size }],        // at = 0-1 down the frame
      circle: { x, y } | null,            // red ring + arrow, as 0-1 of the picture
      sticker: { src, crop: {y0, y1}, at, width } | null  // a band of a picture (the shop price bar) laid on top
+     chat: { name, time, color, messages: [{ me, text }] }  // a text conversation filling the slide
+     notify: { from, text, time, at, color }               // a phone notification banner
    }
 
    Text is TikTok Sans, white with a black outline, like text added in the app. */
@@ -111,6 +113,116 @@ function ring(ctx, x, y, seed) {
   ctx.restore();
 }
 
+
+const UI = `-apple-system, "Helvetica Neue", Arial, sans-serif`;
+
+function rounded(ctx, x, y, w, h, r, fill) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+/** A text conversation, as a full slide: { name, time, messages: [{ me, text }] }. Generic look, no app branding. */
+function drawChat(ctx, chat) {
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#000";
+  ctx.font = `600 40px ${UI}`;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(chat.time ?? "10:24", 70, 70);
+  ctx.textAlign = "right";
+  ctx.fillText("●●● ▮", W - 60, 70);
+  // Header: back arrow, avatar, name.
+  ctx.fillStyle = "#f6f6f6";
+  ctx.fillRect(0, 120, W, 230);
+  ctx.fillStyle = "#e2e2e2";
+  ctx.fillRect(0, 349, W, 2);
+  ctx.fillStyle = "#0a84ff";
+  ctx.font = `400 90px ${UI}`;
+  ctx.textAlign = "left";
+  ctx.fillText("‹", 40, 225);
+  const initial = (chat.name ?? "?").trim()[0]?.toUpperCase() ?? "?";
+  ctx.beginPath();
+  ctx.arc(W / 2, 200, 55, 0, Math.PI * 2);
+  ctx.fillStyle = chat.color ?? "#9aa3ae";
+  ctx.fill();
+  ctx.fillStyle = "#fff";
+  ctx.font = `600 54px ${UI}`;
+  ctx.textAlign = "center";
+  ctx.fillText(initial, W / 2, 202);
+  ctx.fillStyle = "#000";
+  ctx.font = `500 38px ${UI}`;
+  ctx.fillText(chat.name ?? "", W / 2, 300);
+  // Bubbles, top down.
+  let y = 450;
+  ctx.font = `400 46px ${UI}`;
+  ctx.fillStyle = "#8e8e93";
+  ctx.font = `500 32px ${UI}`;
+  ctx.fillText("Today", W / 2, y);
+  y += 60;
+  for (const m of chat.messages ?? []) {
+    ctx.font = `400 56px ${UI}`;
+    const lines = wrap(ctx, m.text, 700);
+    const lw = Math.max(...lines.map((l) => ctx.measureText(l).width));
+    const bw = lw + 80;
+    const bh = lines.length * 70 + 44;
+    const x = m.me ? W - 50 - bw : 50;
+    rounded(ctx, x, y, bw, bh, 44, m.me ? "#0a84ff" : "#e9e9eb");
+    ctx.fillStyle = m.me ? "#fff" : "#000";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    lines.forEach((l, i) => ctx.fillText(l, x + 40, y + 22 + 35 + i * 70));
+    y += bh + 26;
+  }
+  // The typing bar at the bottom.
+  rounded(ctx, 130, H - 170, W - 190, 90, 45, "#fff");
+  ctx.strokeStyle = "#d1d1d6";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(130, H - 170, W - 190, 90, 45);
+  ctx.stroke();
+  ctx.fillStyle = "#c7c7cc";
+  ctx.font = `400 40px ${UI}`;
+  ctx.textAlign = "left";
+  ctx.fillText("Message", 170, H - 125);
+  return y;
+}
+
+/** A phone notification banner: { from, text, at }. */
+function drawNotify(ctx, n) {
+  const x = 50;
+  const w = W - 100;
+  ctx.font = `400 42px ${UI}`;
+  const lines = wrap(ctx, n.text, w - 200);
+  const h = 130 + lines.length * 54;
+  const y = H * (n.at ?? 0.12);
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.3)";
+  ctx.shadowBlur = 30;
+  rounded(ctx, x, y, w, h, 46, "rgba(245,245,245,0.94)");
+  ctx.restore();
+  rounded(ctx, x + 35, y + 40, 100, 100, 24, n.color ?? "#34c759");
+  ctx.fillStyle = "#fff";
+  ctx.font = `600 52px ${UI}`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText((n.from ?? "?").trim()[0]?.toUpperCase() ?? "?", x + 85, y + 92);
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#000";
+  ctx.font = `600 42px ${UI}`;
+  ctx.fillText(n.from ?? "", x + 165, y + 70);
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#8e8e93";
+  ctx.font = `400 34px ${UI}`;
+  ctx.fillText(n.time ?? "now", x + w - 40, y + 70);
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#1c1c1e";
+  ctx.font = `400 42px ${UI}`;
+  lines.forEach((l, i) => ctx.fillText(l, x + 165, y + 125 + i * 54));
+}
+
 /** Returns the slide as a JPEG data URL. */
 window.drawSlide = async function drawSlide(spec, seed) {
   const c = document.createElement("canvas");
@@ -198,6 +310,8 @@ window.drawSlide = async function drawSlide(spec, seed) {
   }
 
   if (spot) ring(ctx, spot.x, spot.y, seed);
+  if (spec.chat) drawChat(ctx, spec.chat);
+  if (spec.notify) drawNotify(ctx, spec.notify);
 
   for (const t of spec.texts ?? []) {
     let y;

@@ -12,8 +12,8 @@
       "fleece"
     ],
     "commission": 27,
-    "status": "testing",
-    "notes": "30 Nov: £4.34-£6.99 by size/colour, was £14.99 (71% off). 21k sold, 4.4 stars. Finder: top fleece by video sales, 27% commission.",
+    "status": "dropped",
+    "notes": "30 Nov: £4.34-£6.99 by size/colour, was £14.99 (71% off). 21k sold, 4.4 stars. Finder: top fleece by video sales, 27% commission. | 2 Dec: Black Friday deal ended (back to full price) - dropped; revisit if it's discounted again.",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -213,8 +213,8 @@
       "adventcalendar"
     ],
     "commission": 11,
-    "status": "testing",
-    "notes": "30 Nov: £50, was £115.99 (57% off). Myprotein's listing says 'lowest price of the year', 'worth over £115', free gift with purchase. 24 days, 6.4k sold, 4.6 stars. Starts 1 Dec - post it TODAY/tomorrow.",
+    "status": "dropped",
+    "notes": "30 Nov: £50, was £115.99 (57% off). Myprotein's listing says 'lowest price of the year', 'worth over £115', free gift with purchase. 24 days, 6.4k sold, 4.6 stars. Starts 1 Dec - post it TODAY/tomorrow. | 2 Dec: Black Friday deal ended (back to full price) - dropped; revisit if it's discounted again.",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -408,8 +408,8 @@
     "brand": "Myprotein",
     "name": "Impact Whey Krispy Kreme Original Glazed",
     "url": "https://shop.tiktok.com/gb/pdp/1729945229754145527",
-    "price": "from £21.99",
-    "wasPrice": "£39.99",
+    "price": "from £24.49",
+    "wasPrice": "",
     "forWho": "him",
     "hashtags": [
       "myprotein",
@@ -417,7 +417,7 @@
     ],
     "commission": 10,
     "status": "testing",
-    "notes": "30 Nov: £21.99-£24.49, was £39.99 (45% off). 20g protein, 2.8g sugar per serving (listing). 4.5k sold, 3.0 stars (low - don't claim taste reviews). @lztzy's Myprotein x Krispy Kreme video did 1.8M.",
+    "notes": "2 Dec: £24.49-£31.49 (no discount showing now). 20g protein, 2.8g sugar per serving (listing). 4.9k sold, 3.0 stars - don't claim it tastes amazing. @lztzy's Myprotein x Krispy Kreme video did 1.8M.",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -428,97 +428,53 @@
     ],
     "sets": [
       {
-        "id": "pv95ra",
-        "format": "meme",
-        "meme": "Me when I found out Myprotein made a Krispy Kreme protein shake",
-        "deal": "£39.99 ❌ from £21.99 ✅",
-        "gift": "Stocking filler for the gym lad 🎁",
-        "cta": "link here 👇👇",
-        "caption": "",
-        "hashtags": [
-          "myprotein",
-          "krispykreme",
-          "proteinshake"
-        ],
-        "rendered": "2026-11-30T09:46:08.338Z",
-        "posted": null
-      },
-      {
-        "id": "5592m3",
-        "format": "meme",
-        "meme": "Me trying to hit my protein and eat a doughnut at the same time",
-        "deal": "Krispy Kreme Impact Whey. 20g protein 😭",
-        "gift": "Perfect gift for him 🎁",
-        "cta": "on sale here 👇👇",
-        "caption": "",
-        "hashtags": [
-          "myprotein",
-          "krispykreme",
-          "gymtok"
-        ],
-        "rendered": "2026-11-30T09:46:08.338Z",
-        "posted": null
-      },
-      {
-        "id": "ppd6uu",
-        "format": "meme",
-        "meme": "Me after missing the Myprotein Krispy Kreme drop the first time…",
-        "deal": "45% off right now 😭",
-        "gift": "Gift for the gym lad sorted 🎁",
-        "cta": "get yours here 👇",
-        "caption": "",
-        "hashtags": [
-          "myprotein",
-          "krispykreme",
-          "protein"
-        ],
-        "rendered": "2026-11-30T09:46:08.338Z",
-        "posted": null
-      },
-      {
-        "id": "v6cmq5",
-        "format": "meme",
-        "meme": "POV: your protein tastes like Original Glazed",
-        "deal": "From £21.99 😭",
-        "gift": "He'll love this 🎁",
-        "cta": "link here 👇👇",
-        "caption": "",
-        "hashtags": [
-          "myprotein",
-          "krispykreme",
-          "cybermonday"
-        ],
-        "rendered": "2026-11-30T09:46:08.338Z",
-        "posted": null
-      },
-      {
-        "id": "08805d",
+        "id": "j1s6fu",
         "format": "slides",
         "slides": [
           {
-            "image": "photo:1",
-            "fit": "product",
-            "photoAt": 0.56,
-            "text": "Cutting but still want a doughnut?",
-            "at": 0.15,
-            "size": 74
-          },
-          {
-            "image": "photo:2",
-            "fit": "product",
-            "photoAt": 0.56,
-            "text": "20g protein, 2.8g sugar",
-            "at": 0.15,
-            "text2": "{price}",
-            "at2": 0.86
+            "image": "black",
+            "chat": {
+              "name": "Gym lads 💪",
+              "time": "21:13",
+              "color": "#ff9500",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what we getting Dave for secret santa"
+                },
+                {
+                  "me": true,
+                  "text": "Krispy Kreme protein"
+                },
+                {
+                  "me": false,
+                  "text": "that's not real"
+                },
+                {
+                  "me": true,
+                  "text": "it is, Myprotein made it 😭"
+                }
+              ]
+            }
           },
           {
             "image": "photo:0",
             "fit": "product",
-            "photoAt": 0.5,
-            "text": "Krispy Kreme x Myprotein 🍩",
+            "photoAt": 0.53,
+            "text": "Myprotein x Krispy Kreme",
             "at": 0.15,
-            "text2": "on sale here 👇👇",
+            "size": 68,
+            "text2": "Impact Whey, Original Glazed 🍩",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "20g protein, 2.8g sugar",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price} 👇👇",
             "at2": 0.86
           }
         ],
@@ -526,70 +482,120 @@
         "hashtags": [
           "myprotein",
           "krispykreme",
-          "fitness"
+          "secretsanta"
         ],
-        "rendered": "2026-11-30T09:46:08.338Z",
+        "rendered": "2026-12-02T21:37:38.721Z",
         "posted": null
       },
       {
-        "id": "zfwtd2",
-        "format": "meme",
-        "meme": "Me telling the gym group chat about the Krispy Kreme whey deal",
-        "deal": "£39.99 ❌ from £21.99 ✅",
-        "gift": "Christmas present sorted 🎁",
-        "cta": "claim yours here 👇👇",
+        "id": "t2689j",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Mum",
+              "text": "What does Jack actually want for Christmas? He just says protein 🙄",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Got you mum 👇",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme flavour protein 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "from Myprotein",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for the gym lad 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price} 👇👇",
+            "at2": 0.86
+          }
+        ],
         "caption": "",
         "hashtags": [
           "myprotein",
           "krispykreme",
           "giftsforhim"
         ],
-        "rendered": "2026-11-30T09:46:08.338Z",
+        "rendered": "2026-12-02T21:37:38.721Z",
         "posted": null
       },
       {
-        "id": "cmc6fs",
+        "id": "we30j1",
         "format": "meme",
-        "meme": "Me buying protein for my boyfriend but it's Krispy Kreme flavour",
-        "deal": "From £21.99 😭",
-        "gift": "Perfect gift for him 🎁",
+        "meme": "Me finding out Myprotein made Krispy Kreme protein",
+        "deal": "Original Glazed 🍩",
+        "gift": "Stocking filler for the gym lad 🎁",
         "cta": "link here 👇👇",
         "caption": "",
         "hashtags": [
           "myprotein",
           "krispykreme",
-          "christmasgift"
+          "gymtok"
         ],
-        "rendered": "2026-11-30T09:46:08.338Z",
+        "rendered": "2026-12-02T21:37:38.721Z",
         "posted": null
       },
       {
-        "id": "qli3ha",
+        "id": "61wiqp",
+        "format": "meme",
+        "meme": "Me trying to hit my protein and eat a doughnut at the same time",
+        "deal": "20g protein, 2.8g sugar 😭",
+        "gift": "He'll love this 🎁",
+        "cta": "on sale here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "fitness"
+        ],
+        "rendered": "2026-12-02T21:37:38.721Z",
+        "posted": null
+      },
+      {
+        "id": "e0u05r",
         "format": "slides",
         "slides": [
           {
-            "image": "photo:0",
+            "image": "photo:1",
             "fit": "product",
-            "photoAt": 0.56,
-            "text": "3 things in my gym bag this winter",
+            "photoAt": 0.53,
+            "text": "Cutting but still want a doughnut?",
             "at": 0.15,
             "size": 74
           },
           {
-            "image": "photo:1",
+            "image": "photo:2",
             "fit": "product",
-            "photoAt": 0.56,
-            "text": "1. Krispy Kreme protein. Yes really.",
+            "photoAt": 0.53,
+            "text": "20g protein, 2.8g sugar",
             "at": 0.15,
+            "size": 68,
             "text2": "{price}",
             "at2": 0.86
           },
           {
-            "image": "photo:2",
+            "image": "photo:0",
             "fit": "product",
-            "photoAt": 0.5,
-            "text": "(I'll tell you the other 2 if this blows up)",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme x Myprotein 🍩",
             "at": 0.15,
+            "size": 68,
             "text2": "link here 👇👇",
             "at2": 0.86
           }
@@ -598,12 +604,29 @@
         "hashtags": [
           "myprotein",
           "krispykreme",
-          "gymbag"
+          "proteinshake"
         ],
-        "rendered": "2026-11-30T09:46:08.338Z",
+        "rendered": "2026-12-02T21:37:38.721Z",
+        "posted": null
+      },
+      {
+        "id": "usoed1",
+        "format": "meme",
+        "meme": "POV: your protein shake tastes like Original Glazed",
+        "deal": "Myprotein x Krispy Kreme 🍩",
+        "gift": "Perfect gift for him 🎁",
+        "cta": "get it here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "christmasgift"
+        ],
+        "rendered": "2026-12-02T21:37:38.721Z",
         "posted": null
       }
-    ]
+    ],
+    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
   },
   {
     "id": "neutonic-focus-pouches",
@@ -612,7 +635,6 @@
     "url": "https://shop.tiktok.com/gb/pdp/1729865248133847966",
     "price": "£35.09",
     "wasPrice": "",
-    "priceLine": "5 packs for £35.09 ✅",
     "forWho": "anyone with a desk job",
     "hashtags": [
       "neutonic",
@@ -643,7 +665,7 @@
           "focuspouches",
           "deskjob"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       },
       {
@@ -659,7 +681,7 @@
           "focuspouches",
           "productivity"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       },
       {
@@ -675,7 +697,7 @@
           "focuspouches",
           "worklife"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       },
       {
@@ -716,14 +738,14 @@
           "focuspouches",
           "productivity"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       },
       {
         "id": "5vqc7j",
         "format": "meme",
         "meme": "Me telling the whole office about Neutonic pouches",
-        "deal": "5 packs for £35.09 😭",
+        "deal": "{price} 😭",
         "gift": "Secret Santa sorted 🎁",
         "cta": "link here 👇👇",
         "caption": "",
@@ -732,7 +754,7 @@
           "focuspouches",
           "secretsanta"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       },
       {
@@ -773,7 +795,7 @@
           "focuspouches",
           "deskjob"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       },
       {
@@ -789,14 +811,14 @@
           "focuspouches",
           "wfh"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       },
       {
         "id": "z7ldq7",
         "format": "meme",
         "meme": "Me realising my focus pouch fits in my pocket and my coffee doesn't",
-        "deal": "5 packs for £35.09",
+        "deal": "{price}",
         "gift": "Perfect for him 🎁",
         "cta": "link here 👇👇",
         "caption": "",
@@ -805,10 +827,167 @@
           "focuspouches",
           "productivity"
         ],
-        "rendered": "2026-11-30T09:46:12.079Z",
+        "rendered": "2026-12-02T21:37:34.331Z",
+        "posted": null
+      },
+      {
+        "id": "32mfnh",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Boss",
+              "text": "Need that report by 5pm please 👀",
+              "at": 0.08,
+              "color": "#5856d6"
+            },
+            "text2": "Me, calm, because of these 😌",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Neutonic Focus Pouches",
+            "at": 0.15,
+            "size": 68,
+            "text2": "nicotine-free · 50mg caffeine",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "for the 3pm slump 🧠",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price} 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "neutonic",
+          "focuspouches",
+          "worklife"
+        ],
+        "rendered": "2026-12-02T21:37:34.331Z",
+        "posted": null
+      },
+      {
+        "id": "u9cf0v",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Tom",
+              "time": "9:41",
+              "color": "#9aa3ae",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "how are you so locked in at work lately??"
+                },
+                {
+                  "me": true,
+                  "text": "no more 4th coffee"
+                },
+                {
+                  "me": true,
+                  "text": "these instead 👇"
+                },
+                {
+                  "me": false,
+                  "text": "send the link"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Neutonic Focus Pouches",
+            "at": 0.15,
+            "size": 68,
+            "text2": "nicotine-free focus pouches",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "pop one in, crack on",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price} 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "neutonic",
+          "focuspouches",
+          "productivity"
+        ],
+        "rendered": "2026-12-02T21:37:34.331Z",
+        "posted": null
+      },
+      {
+        "id": "1ciko9",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Mum",
+              "text": "What do you want for Christmas? Don't say nothing again x",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "A Neutonic restock 😂",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Neutonic Focus Pouches",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "stocking filler for the desk-job dad 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "neutonic",
+          "focuspouches",
+          "stockingfiller"
+        ],
+        "rendered": "2026-12-02T21:37:34.331Z",
         "posted": null
       }
-    ]
+    ],
+    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
   },
   {
     "id": "azzaro-most-wanted",
@@ -824,8 +1003,8 @@
       "cologne"
     ],
     "commission": 10,
-    "status": "testing",
-    "notes": "30 Nov: from £54.25 (bundles up to £132.60), listed 31% off. 4.8 stars. Official Azzaro shop: bundles with minis or a water bottle. @lztzy's Azzaro posts hit 57k.",
+    "status": "dropped",
+    "notes": "30 Nov: from £54.25 (bundles up to £132.60), listed 31% off. 4.8 stars. Official Azzaro shop: bundles with minis or a water bottle. @lztzy's Azzaro posts hit 57k. | 2 Dec: Black Friday deal ended (back to full price) - dropped; revisit if it's discounted again.",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -1012,5 +1191,843 @@
         "posted": null
       }
     ]
+  },
+  {
+    "id": "ps5-controller-charging-pack",
+    "brand": "",
+    "name": "PS5 Controller Power Bank",
+    "url": "https://shop.tiktok.com/gb/pdp/1729853056215324976",
+    "price": "£6.93",
+    "wasPrice": "£14.13",
+    "forWho": "the gamer",
+    "hashtags": [
+      "ps5"
+    ],
+    "commission": 10,
+    "status": "testing",
+    "notes": "2 Dec: £6.68, was £13.62 (51% off). Clip-on power bank for PS5/DualSense controllers; seller says 6660mAh, ~18 hours. 20.7k sold, 4.7 stars. 1,530 sold yesterday (+65%). Not an official Sony product - never say it is.",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/ps5-controller-charging-pack/photo-4.jpg",
+      "assets/ps5-controller-charging-pack/photo-7.jpg",
+      "assets/ps5-controller-charging-pack/photo-6.jpg",
+      "assets/ps5-controller-charging-pack/photo-8.jpg",
+      "assets/ps5-controller-charging-pack/photo-1.jpg"
+    ],
+    "sets": [
+      {
+        "id": "veebkb",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mum",
+              "time": "10:24",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "what do I get Jake for Christmas, he's got everything 😭"
+                },
+                {
+                  "me": false,
+                  "text": "he's always moaning his controller dies mid game"
+                },
+                {
+                  "me": true,
+                  "text": "say less"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "clips onto the PS5 controller 🎮",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "stocking filler sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "stockingfiller",
+          "gaming"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      },
+      {
+        "id": "29thzl",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Liam",
+              "text": "my controller died AGAIN mid game 😤",
+              "at": 0.08,
+              "color": "#0a84ff"
+            },
+            "text2": "The stocking filler every gamer needs 👇",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "PS5 controller power bank",
+            "at": 0.15,
+            "size": 68,
+            "text2": "20,000+ sold",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "{price} 🎮",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "gaming",
+          "giftsforhim"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      },
+      {
+        "id": "a5aw25",
+        "format": "meme",
+        "meme": "Me when my controller dies on the last level",
+        "deal": "Never again 😭",
+        "gift": "Stocking filler for the gamer 🎁",
+        "cta": "link here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "gaming",
+          "stockingfiller"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      },
+      {
+        "id": "tdehbg",
+        "format": "meme",
+        "meme": "Me finding a stocking filler my son will actually use",
+        "deal": "{price} 😭",
+        "gift": "Perfect for the gamer 🎁",
+        "cta": "on sale here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "gaming",
+          "stockingfiller"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      },
+      {
+        "id": "rnlj3t",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Stocking fillers for gamers that aren't rubbish",
+            "at": 0.15,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. a clip-on controller power bank",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "20,000+ sold 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "gaming",
+          "stockingfillers"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      },
+      {
+        "id": "pujeye",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Sarah",
+              "time": "13:52",
+              "color": "#af52de",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what do lads even want for christmas"
+                },
+                {
+                  "me": true,
+                  "text": "if he games, get him this"
+                },
+                {
+                  "me": true,
+                  "text": "his controller will never die again 😂"
+                },
+                {
+                  "me": false,
+                  "text": "SOLD"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "PS5 controller power bank 🎮",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "giftsforhim",
+          "gaming"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      },
+      {
+        "id": "yv2iui",
+        "format": "meme",
+        "meme": "Dads when the kids' controller dies and it's suddenly their problem",
+        "deal": "Problem solved 😭",
+        "gift": "Perfect stocking filler 🎁",
+        "cta": "link here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "dadlife",
+          "stockingfiller"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      },
+      {
+        "id": "blrl8h",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Mum",
+              "text": "Is there anything Josh actually wants this year?? x",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "This. 🎮",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "clip-on PS5 controller power bank",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "stocking filler sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "ps5",
+          "stockingfiller",
+          "gaming"
+        ],
+        "rendered": "2026-12-02T21:39:10.521Z",
+        "posted": null
+      }
+    ],
+    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
+  },
+  {
+    "id": "what-a-treat-gift-set",
+    "brand": "P.Louise",
+    "name": "What A Treat! Christmas Gift Set",
+    "url": "https://shop.tiktok.com/gb/pdp/1729946952122735328",
+    "price": "£28.00",
+    "wasPrice": "£76.00",
+    "forWho": "her",
+    "hashtags": [
+      "plouise",
+      "whatatreat"
+    ],
+    "commission": 13,
+    "status": "testing",
+    "notes": "2 Dec: £28, was £76 (63% off). Five beauty treats in a festive gift box, three flavours. 36.4k sold, 4.8 stars. 1,151 sold yesterday. Angle: a bloke sorting her present. Brand: P.Louise (on the box).",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/what-a-treat-gift-set/photo-2.jpg",
+      "assets/what-a-treat-gift-set/photo-3.jpg",
+      "assets/what-a-treat-gift-set/photo-5.jpg",
+      "assets/what-a-treat-gift-set/photo-1.jpg",
+      "assets/what-a-treat-gift-set/photo-4.jpg",
+      "assets/what-a-treat-gift-set/photo-6.jpg"
+    ],
+    "sets": [
+      {
+        "id": "5hzv7h",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mum ❤️",
+              "time": "21:13",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "what do I get Sophie for Christmas, I'm useless at this"
+                },
+                {
+                  "me": false,
+                  "text": "a pamper set! she'll love it"
+                },
+                {
+                  "me": true,
+                  "text": "found one with 36,000 sold 😭"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "What A Treat! Christmas gift set 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "5 beauty treats in a festive box",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsforher",
+          "christmasgift"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      },
+      {
+        "id": "zquk3i",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Sophie",
+              "text": "you better not have forgotten my present this year 👀",
+              "at": 0.08,
+              "color": "#ff9500"
+            },
+            "text2": "I haven't 😌",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "What A Treat! Christmas gift set",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for her sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsforher",
+          "boyfriend"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      },
+      {
+        "id": "1ixu5f",
+        "format": "meme",
+        "meme": "Lads when she opens a present you actually put thought into",
+        "deal": "36,000+ sold 😭",
+        "gift": "Perfect gift for her 🎁",
+        "cta": "link here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsforher",
+          "christmasgift"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      },
+      {
+        "id": "h2bkhi",
+        "format": "meme",
+        "meme": "Me pretending I didn't panic buy her present",
+        "deal": "Best panic buy ever 😭",
+        "gift": "Comes in a gift box 🎁",
+        "cta": "on sale here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsforher",
+          "christmas"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      },
+      {
+        "id": "pe774g",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:3",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Gift ideas for her when you're clueless",
+            "at": 0.15,
+            "size": 74
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "What A Treat! Christmas set",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:4",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "4.8 stars, already boxed 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsforher",
+          "giftideas"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      },
+      {
+        "id": "9g1pvv",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Sister",
+              "time": "21:13",
+              "color": "#34c759",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what are you getting mum this year?"
+                },
+                {
+                  "me": true,
+                  "text": "this"
+                },
+                {
+                  "me": false,
+                  "text": "omg she'll actually love that"
+                },
+                {
+                  "me": false,
+                  "text": "send me the link I'm getting one too"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "What A Treat! Christmas gift set 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:5",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "5 treats, 3 flavours to pick from",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsformum",
+          "christmasgift"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      },
+      {
+        "id": "ixogoh",
+        "format": "meme",
+        "meme": "Me realising I can sort her Christmas present in 2 minutes",
+        "deal": "Already in a gift box 😭",
+        "gift": "Perfect gift for her 🎁",
+        "cta": "link here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsforher",
+          "christmasgift"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      },
+      {
+        "id": "cgq8br",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:3",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Mum",
+              "text": "Don't spend much on me this year love x",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Mum's getting this anyway 🎁",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "What A Treat! Christmas gift set",
+            "at": 0.15,
+            "size": 68,
+            "text2": "{price}",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for mum sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftsformum",
+          "christmasgift"
+        ],
+        "rendered": "2026-12-02T21:39:34.025Z",
+        "posted": null
+      }
+    ],
+    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
+  },
+  {
+    "id": "neutonic-blue-raspberry-cans",
+    "brand": "Neutonic",
+    "name": "Blue Raspberry Cans",
+    "url": "https://shop.tiktok.com/gb/pdp/1729551238144629662",
+    "price": "from £31.00",
+    "wasPrice": "",
+    "forWho": "him",
+    "hashtags": [
+      "neutonic",
+      "productivitydrink"
+    ],
+    "commission": 15,
+    "status": "testing",
+    "notes": "2 Dec: from £31 (pack sizes up to £155.95). Zero sugar (listing). 4.3k sold, 4.8 stars. Dan has his own Neutonic drink content - swap in his photos (assets/neutonic-blue-raspberry-cans/own-*.jpg) when they arrive.",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/neutonic-blue-raspberry-cans/photo-1.jpg",
+      "assets/neutonic-blue-raspberry-cans/photo-4.jpg",
+      "assets/neutonic-blue-raspberry-cans/photo-6.jpg",
+      "assets/neutonic-blue-raspberry-cans/photo-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "1t9zxs",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.58,
+            "notify": {
+              "from": "Boss",
+              "text": "Can you have the deck done by 2? 🙏",
+              "at": 0.08,
+              "color": "#5856d6"
+            },
+            "text2": "Cracks one open 😮‍💨",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Neutonic Blue Raspberry",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the productivity drink, zero sugar",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "neutonic",
+          "productivitydrink",
+          "worklife"
+        ],
+        "rendered": "2026-12-02T21:37:36.068Z",
+        "posted": null
+      },
+      {
+        "id": "zhdkst",
+        "format": "meme",
+        "meme": "Me at 3pm cracking open a Neutonic instead of a 4th coffee",
+        "deal": "Zero sugar 😮‍💨",
+        "gift": "Stocking filler for the desk-job dad 🎁",
+        "cta": "link here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "neutonic",
+          "productivitydrink",
+          "deskjob"
+        ],
+        "rendered": "2026-12-02T21:37:36.068Z",
+        "posted": null
+      },
+      {
+        "id": "toeob8",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Ben",
+              "time": "13:52",
+              "color": "#0a84ff",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what's that blue can you always have at your desk"
+                },
+                {
+                  "me": true,
+                  "text": "Neutonic"
+                },
+                {
+                  "me": true,
+                  "text": "blue raspberry is elite"
+                },
+                {
+                  "me": false,
+                  "text": "link??"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Neutonic Blue Raspberry",
+            "at": 0.15,
+            "size": 68,
+            "text2": "zero sugar",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "",
+        "hashtags": [
+          "neutonic",
+          "productivitydrink",
+          "bluerazz"
+        ],
+        "rendered": "2026-12-02T21:37:36.068Z",
+        "posted": null
+      },
+      {
+        "id": "cfssde",
+        "format": "meme",
+        "meme": "POV: you've found your 3pm drink",
+        "deal": "Neutonic Blue Raspberry",
+        "gift": "Gift for the WFH dad 🎁",
+        "cta": "on sale here 👇👇",
+        "caption": "",
+        "hashtags": [
+          "neutonic",
+          "wfh",
+          "productivitydrink"
+        ],
+        "rendered": "2026-12-02T21:37:36.068Z",
+        "posted": null
+      }
+    ],
+    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
   }
 ]

@@ -1,6 +1,10 @@
 {
   "handle": "dansdailydeals",
-  "watch": ["lztzy", "samcomebackshop"],
+  "watch": [
+    "lztzy",
+    "samcomebackshop",
+    "nazshopfnds"
+  ],
   "keywords": [],
   "period": "last7Day",
   "sortBy": "videoRevenue",

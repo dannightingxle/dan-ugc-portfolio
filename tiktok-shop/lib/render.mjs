@@ -47,7 +47,9 @@ export function slidesFor(product, set, index) {
     const p = resolveImage(ref, product, set, index);
     return p ? dataUrl(p) : null;
   };
+  const fillPrice = (t) => String(t ?? "").replace("{price}", priceLine(product));
   if ((set.format ?? "meme") === "meme") {
+    set = { ...set, meme: fillPrice(set.meme), deal: fillPrice(set.deal), gift: fillPrice(set.gift), cta: fillPrice(set.cta) };
     const meme = img("meme");
     const photo = img("photo");
     return [
@@ -98,6 +100,8 @@ export function slidesFor(product, set, index) {
       shiftX: rand(seed, 40 + i),
       dim: s.dim ?? 0,
       photoAt: s.photoAt,
+      chat: s.chat ?? null,
+      notify: s.notify ?? null,
       circle: s.circle ? (product.priceSpot ?? null) : null,
       sticker,
       texts,
