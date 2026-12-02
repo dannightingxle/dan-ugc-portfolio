@@ -1,3 +1,5 @@
 # Rendered slides (made on demand) and other creators' slides saved by `watch --slides`.
 out/
 data/watch/*/
+node_modules/
+.chrome-profile/

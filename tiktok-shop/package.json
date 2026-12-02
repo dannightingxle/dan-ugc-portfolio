@@ -1,0 +1,10 @@
+{
+  "name": "tiktok-shop",
+  "private": true,
+  "type": "module",
+  "description": "TikTok Shop slideshows, run from code. See README.md.",
+  "dependencies": {
+    "fflate": "0.8.3",
+    "playwright": "1.63.0"
+  }
+}

@@ -12,6 +12,10 @@
    render     draw a product's sets as slides:    render <product> [--all | --sets a,b]
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
+   login      open Chrome (its own profile) at TikTok to log in once - on the Mac
+   probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
+   post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 08:00"] [--go]
+              (without --go it fills everything in and stops before the final button)
 */
 
 import { join } from "node:path";
@@ -209,6 +213,37 @@ const commands = {
       console.log(`${pad(p.id, 32)}${now}${before !== `${price}${was ? ` (was ${was})` : ""}` ? `   <- changed from ${before}` : ""}`);
     }
     saveProducts(all);
+  },
+
+  async login() {
+    const { openChrome } = await import("./lib/browser.mjs");
+    const { ctx, page } = await openChrome();
+    await page.goto("https://www.tiktok.com/login");
+    console.log("Log in to TikTok in the Chrome window (as the shop account), then close the window. It stays logged in for next time.");
+    await new Promise((r) => ctx.on("close", r));
+  },
+
+  async probe() {
+    const { openChrome, snap, pause } = await import("./lib/browser.mjs");
+    const { ctx, page } = await openChrome();
+    await page.goto(args[0] ?? "https://www.tiktok.com/tiktokstudio/upload", { waitUntil: "domcontentloaded" });
+    await pause(Number(opts.wait ?? 8) * 1000);
+    console.log(`Saved: ${await snap(page, "probe")}.png / .txt`);
+    if (!opts.stay) await ctx.close();
+    else await new Promise((r) => ctx.on("close", r));
+  },
+
+  async post() {
+    const { postSet } = await import("./lib/post.mjs");
+    const { p } = findProduct(args[0]);
+    const set = (p.sets ?? []).find((s) => s.id === args[1]);
+    if (!set) throw new Error(`No set ${args[1]} on ${p.id}.`);
+    const done = await postSet(p, set, { schedule: opts.schedule, go: Boolean(opts.go) });
+    if (done) {
+      const { all, p: fresh } = findProduct(args[0]);
+      fresh.sets.find((s) => s.id === set.id).posted = new Date().toISOString();
+      saveProducts(all);
+    }
   },
 
   async posted() {

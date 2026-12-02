@@ -117,7 +117,7 @@ export const captionOf = (set) => [set.caption?.trim(), (set.hashtags ?? []).map
 /** Draw these sets; returns [{ set, files: [path, …] }]. Also writes captions.txt, a zip and a preview sheet. */
 export async function renderSets(product, sets, outDir) {
   mkdirSync(outDir, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
   try {
     const page = await browser.newPage();
     await page.setContent("<!doctype html><meta charset=utf-8><body></body>");
