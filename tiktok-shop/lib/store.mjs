@@ -7,6 +7,13 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+// Settings that stay on this machine only (APIFY_TOKEN=…), from tiktok-shop/.env, which git ignores.
+if (existsSync(join(ROOT, ".env")))
+  for (const line of readFileSync(join(ROOT, ".env"), "utf8").split("\n")) {
+    const m = /^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+  }
+
 const read = (file, fallback) => (existsSync(join(ROOT, file)) ? JSON.parse(readFileSync(join(ROOT, file), "utf8")) : fallback);
 const write = (file, data) => {
   mkdirSync(dirname(join(ROOT, file)), { recursive: true });

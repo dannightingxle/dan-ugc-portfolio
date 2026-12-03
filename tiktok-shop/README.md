@@ -7,7 +7,7 @@ Affiliate slideshows for TikTok Shop UK, made in bulk from code. Separate from C
 - **render** - draws each set as 1080x1920 slides in TikTok Sans (white text, black outline), with the price circled, a slightly different crop per set, and writes a zip, `captions.txt` and a preview sheet.
 - **results** - our own account's posts by product, with what to do next (make more / keep going / drop).
 
-Posting stays manual in the TikTok app: photo mode, pick the slides, add a trending sound, attach the product link, paste the caption.
+- **post / nightly** - schedules the posts through TikTok Studio in Chrome on Dan's Mac, every evening for the next day, with a weekly report by email (see below).
 
 ## How we work it (Dan + Claude)
 
@@ -56,10 +56,21 @@ The tool posts through TikTok Studio on the web, in its own Chrome window on Dan
 Each post: Photos tab → the 3 slides → caption (typed, hashtags included) → a sound (searched by name, rotating through `config.json` → `sounds`) → the product from the showcase by its ID → Schedule (date and time, UK) → Schedule. Before it posts it checks:
 - it's logged in as `config.json` → `handle`, else nothing happens;
 - the product is in the showcase (add it in the TikTok app first);
-- the showcase price matches the price on the slides;
+- the showcase price matches the price on the slides (only when `priceOnSlides` is on);
 - the date and time shown are the ones asked for.
 
 Screenshots of every step are saved in `out/browser/`. If TikTok asks for a verification, it stops: Dan does it in that Chrome window and the run is restarted (posted sets are skipped).
+
+### On repeat
+
+`tiktok-shop/scheduler/install.sh` (run once on the Mac) adds two jobs to macOS's scheduler:
+
+- **Every evening at 20:00 - `nightly`**: reads the showcase prices, renders every set still to post, plans tomorrow (`perDay` posts, 08:00-21:30, round-robin) and schedules them. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
+- **Monday 07:45 - `report --email`**: the last 7 days by product and format, top and weakest posts, and what to do next. Saved to `out/reports/`. Then open Claude and say "Monday review".
+
+The Mac has to be on (asleep is fine - the job runs when it wakes) with the tool's Chrome window logged in. Logs: `out/logs/`. `scheduler/uninstall.sh` removes both jobs.
+
+`tiktok-shop/.env` (not in git) holds `APIFY_TOKEN=…` and `REPORT_EMAIL=…`; emails go through Apify's Send Email actor.
 
 Run state (rendered, posted, price checks) lives in `local-state.json` (not in git), so running the tool never changes `products.json`.
 

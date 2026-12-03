@@ -12,6 +12,8 @@
    render     draw a product's sets as slides:    render <product> [--all | --sets a,b]
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
+   report     the weekly report (last 7 days, by product and format):  report [--email] [--days 7]
+   nightly    the whole evening run, for the Mac's scheduler: showcase, render, plan tomorrow, schedule it
    showcase   check every live product is in the TikTok showcase and take its price from there (on the Mac)
    login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
@@ -24,6 +26,7 @@
 
 import { join } from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { ROOT, config, products, saveProducts, saveData, readData, today, memes } from "./lib/store.mjs";
 import { fromDataset, fromFile, profilePosts, runActor, topProducts } from "./lib/apify.mjs";
 
@@ -40,6 +43,20 @@ for (let i = 0; i < rest.length; i++) {
     opts[key] = rest[i + 1] && !rest[i + 1].startsWith("--") ? rest[++i] : true;
   } else args.push(rest[i]);
 }
+/** A Mac notification (does nothing elsewhere). */
+function notify(text) {
+  if (process.platform !== "darwin") return;
+  spawnSync("osascript", ["-e", `display notification ${JSON.stringify(text.slice(0, 200))} with title "TikTok Shop"`]);
+}
+
+/** Email through Apify's free Send Email actor, to REPORT_EMAIL in tiktok-shop/.env (kept out of git; skipped if it isn't set). */
+async function sendEmail(subject, text, html) {
+  const to = process.env.REPORT_EMAIL || config().reportEmail;
+  if (!to) return console.log("(No REPORT_EMAIL in tiktok-shop/.env - not emailed.)");
+  await runActor("apify/send-mail", { to, subject, text, ...(html ? { html } : {}) }, 120);
+  console.log(`Emailed ${to}.`);
+}
+
 const list = (v) => (typeof v === "string" ? v.split(",").map((x) => x.trim()).filter(Boolean) : []);
 const pad = (s, n) => String(s).slice(0, n).padEnd(n);
 const findProduct = (id) => {
@@ -220,6 +237,71 @@ const commands = {
     saveProducts(all);
   },
 
+  async report() {
+    const { buildReport } = await import("./lib/report.mjs");
+    const handle = config().handle;
+    const items = await source(() => profilePosts([handle], Number(opts.per ?? 100)));
+    const posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
+    saveData(`results/${today()}.json`, { at: new Date().toISOString(), handle, posts });
+    const r = buildReport({ handle, posts, products: products(), days: Number(opts.days ?? 7) });
+    const { writeFileSync, mkdirSync } = await import("node:fs");
+    mkdirSync(join(ROOT, "out", "reports"), { recursive: true });
+    const file = join(ROOT, "out", "reports", `${today()}.html`);
+    writeFileSync(file, r.html);
+    console.log(r.text + `\n\nSaved: ${file}`);
+    if (opts.email) await sendEmail(r.subject, r.text, r.html);
+  },
+
+  async nightly() {
+    // Tomorrow, UK time.
+    const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+    const step = async (name, fn) => {
+      console.log(`\n== ${name}`);
+      await fn();
+    };
+    try {
+      await step("showcase", () => commands.showcase());
+      // Fresh slides for every set still to post (a day's files live in out/<date>-<product>/).
+      for (const p of products().filter((x) => x.status !== "dropped")) {
+        const todo = (p.sets ?? []).filter((x) => !x.posted).map((x) => x.id);
+        if (!todo.length) continue;
+        args.length = 0;
+        args.push(p.id);
+        opts.sets = todo.join(",");
+        await step(`render ${p.id}`, () => commands.render());
+      }
+      args.length = 0;
+      args.push(tomorrow);
+      opts.per = config().perDay;
+      // Re-running (after a verification, say) keeps the day's plan; already-scheduled posts are skipped.
+      const { readFileSync, existsSync } = await import("node:fs");
+      if (existsSync(join(ROOT, "plans", `${tomorrow}.json`))) console.log(`\n== plans/${tomorrow}.json already exists - using it`);
+      else await step(`plan ${tomorrow}`, () => commands.plan());
+      const plan = JSON.parse(readFileSync(join(ROOT, "plans", `${tomorrow}.json`), "utf8"));
+      const planned = plan.length;
+      const inPlan = new Set(plan.map((x) => `${x.product}/${x.set}`));
+      const left = products()
+        .filter((x) => x.status !== "dropped")
+        .reduce((t, x) => t + (x.sets ?? []).filter((y) => !y.posted && !inPlan.has(`${x.id}/${y.id}`)).length, 0);
+      if (planned < config().perDay || left < config().perDay * 2) {
+        const msg = `Running low on posts: ${planned} planned for ${tomorrow}, ${left} unposted sets left after that. Open Claude and ask for more sets.`;
+        notify(msg);
+        await sendEmail("TikTok Shop: running low on posts", msg).catch(() => {});
+      }
+      args.length = 0;
+      args.push(join(ROOT, "plans", `${tomorrow}.json`));
+      opts.go = true;
+      await step(`schedule ${tomorrow}`, () => commands.day());
+      notify(`Tomorrow's posts are scheduled (${tomorrow}).`);
+    } catch (e) {
+      const msg = `The nightly run stopped: ${e.message}`;
+      console.error(msg);
+      notify(msg);
+      await sendEmail("TikTok Shop: the nightly run needs you", `${msg}\n\nIf TikTok wants a verification, do it in the tool's Chrome window, then run:\n  cd "${join(ROOT, "..")}" && node tiktok-shop/shop.mjs nightly\nPosts already scheduled are skipped.`).catch(() => {});
+      process.exit(1);
+    }
+  },
+
   async showcase() {
     const { readShowcase } = await import("./lib/showcase.mjs");
     const all = products();
@@ -331,7 +413,15 @@ const commands = {
       }
       console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id} for ${item.time}…`);
       // Stops at the first problem (a verification, a price that doesn't match): the rest wait for the next run.
-      const ok = await postSet(p, set, { schedule: item.time, go });
+      let ok = false;
+      try {
+        ok = await postSet(p, set, { schedule: item.time, go });
+      } catch (e) {
+        // A product that's left the showcase is skipped; anything else (a verification, a page that changed) stops the run.
+        if (!/isn't in your showcase/.test(e.message)) throw e;
+        console.log(`  skipped: ${e.message}`);
+        continue;
+      }
       if (!go) {
         console.log("Dry run: stopped after the first one. Check it in the tool's Chrome, then run again with --go.");
         return;
