@@ -1,29 +1,51 @@
 import { createRequire } from "node:module";
+import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT } from "./store.mjs";
 
-/* A real Chrome window on Dan's Mac, with its own profile kept in
-   tiktok-shop/.chrome-profile (logged in to TikTok once with `login`, and
-   remembered). Every step can save a screenshot and the page's structure to
-   out/browser/, so Claude can see what TikTok Studio is showing. */
+/* The tool's own Chrome on Dan's Mac: an ordinary Chrome window (no
+   automation flags) with its own profile in tiktok-shop/.chrome-profile, kept
+   open between runs. Dan logs in to TikTok in it like any normal visit; the
+   tool connects to that window when it has something to do, opens a tab, and
+   closes only that tab. Every step can save a screenshot and the page's
+   structure to out/browser/, so Claude can see what TikTok Studio is showing. */
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 export const PROFILE = join(ROOT, ".chrome-profile");
 export const LOGS = join(ROOT, "out", "browser");
+const PORT = 9333;
+const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
-export async function openChrome() {
+async function running() {
+  try {
+    return (await fetch(`http://127.0.0.1:${PORT}/json/version`)).ok;
+  } catch {
+    return false;
+  }
+}
+
+/** Open the tool's Chrome at a page, unless it's already open. Returns true if it started it. */
+export async function startChrome(url = "https://www.tiktok.com/") {
+  if (await running()) return false;
   mkdirSync(PROFILE, { recursive: true });
-  const ctx = await chromium.launchPersistentContext(PROFILE, {
-    channel: "chrome",
-    headless: false,
-    viewport: null,
-    locale: "en-GB",
-    timezoneId: "Europe/London",
-    args: ["--start-maximized"],
-  });
-  const page = ctx.pages()[0] ?? (await ctx.newPage());
-  return { ctx, page };
+  spawn(CHROME, [`--user-data-dir=${PROFILE}`, `--remote-debugging-port=${PORT}`, "--no-first-run", "--no-default-browser-check", url], { detached: true, stdio: "ignore" }).unref();
+  for (let i = 0; i < 60 && !(await running()); i++) await new Promise((r) => setTimeout(r, 250));
+  if (!(await running())) throw new Error("The tool's Chrome didn't start. If an older window of it is still open, close it and try again.");
+  return true;
+}
+
+/** A new tab in the tool's Chrome (starting it if needed). close() shuts that tab and leaves Chrome and the login as they were. */
+export async function openChrome() {
+  await startChrome();
+  const browser = await chromium.connectOverCDP(`http://127.0.0.1:${PORT}`);
+  const ctx = browser.contexts()[0];
+  const page = await ctx.newPage();
+  const close = async () => {
+    await page.close().catch(() => {});
+    await browser.close().catch(() => {});
+  };
+  return { ctx, page, close };
 }
 
 /** Save what the page looks like now: a screenshot and its accessibility tree (the buttons, fields and labels). */

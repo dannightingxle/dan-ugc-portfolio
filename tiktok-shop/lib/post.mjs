@@ -30,7 +30,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
   const files = slideFiles(product, set);
   if (!files.length) throw new Error(`Render ${product.id} first (no slides for set ${set.id}).`);
   const caption = captionOf(set);
-  const { ctx, page } = await openChrome();
+  const { page, close } = await openChrome();
   try {
     // The right account, or nothing happens.
     await page.goto("https://www.tiktok.com/", { waitUntil: "domcontentloaded" });
@@ -75,6 +75,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     }
     throw new Error("Posting is switched off until the product-link and schedule steps are in.");
   } finally {
-    if (go) await ctx.close();
+    // A dry run leaves its tab open for a person to look at.
+    if (go) await close();
   }
 }

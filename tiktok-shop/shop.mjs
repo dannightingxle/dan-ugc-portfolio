@@ -12,7 +12,7 @@
    render     draw a product's sets as slides:    render <product> [--all | --sets a,b]
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
-   login      open Chrome (its own profile) at TikTok to log in once - on the Mac
+   login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
    probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
    post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 08:00"] [--go]
@@ -217,33 +217,32 @@ const commands = {
   },
 
   async login() {
-    const { openChrome } = await import("./lib/browser.mjs");
-    const { ctx, page } = await openChrome();
-    await page.goto("https://www.tiktok.com/login");
-    console.log(`Log in to TikTok in the Chrome window as @${config().handle || "the shop account"}, then close the window. It stays logged in for next time.`);
-    await new Promise((r) => ctx.on("close", r));
-    await commands.whoami();
+    const { startChrome } = await import("./lib/browser.mjs");
+    const started = await startChrome("https://www.tiktok.com/login");
+    console.log(
+      `${started ? "Opened" : "Using"} the tool's Chrome window. Log in there as @${config().handle || "the shop account"} (scanning the QR code with the TikTok app is easiest), ` +
+        `then leave that window open and run: node tiktok-shop/shop.mjs whoami`,
+    );
   },
 
   async whoami() {
     const { openChrome, whoIsLoggedIn } = await import("./lib/browser.mjs");
-    const { ctx, page } = await openChrome();
+    const { page, close } = await openChrome();
     await page.goto("https://www.tiktok.com/", { waitUntil: "domcontentloaded" });
     await new Promise((r) => setTimeout(r, 2500));
     const who = await whoIsLoggedIn(page);
-    await ctx.close();
+    await close();
     const want = config().handle;
-    console.log(who ? `Logged in as @${who}${want && who !== want.toLowerCase() ? `  - NOT @${want}: run login and switch accounts` : want ? "  ✓" : ""}` : "Not logged in.");
+    console.log(who ? `Logged in as @${who}${want && who !== want.toLowerCase() ? `  - NOT @${want}: log out in that window and log in as @${want}` : want ? "  ✓" : ""}` : "Not logged in.");
   },
 
   async probe() {
     const { openChrome, snap, pause } = await import("./lib/browser.mjs");
-    const { ctx, page } = await openChrome();
+    const { page, close } = await openChrome();
     await page.goto(args[0] ?? "https://www.tiktok.com/tiktokstudio/upload", { waitUntil: "domcontentloaded" });
     await pause(Number(opts.wait ?? 8) * 1000);
     console.log(`Saved: ${await snap(page, "probe")}.png / .txt`);
-    if (!opts.stay) await ctx.close();
-    else await new Promise((r) => ctx.on("close", r));
+    if (!opts.stay) await close();
   },
 
   async post() {
