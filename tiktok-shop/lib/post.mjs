@@ -77,7 +77,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
   const when = schedule ? parseWhen(schedule) : null;
   const caption = captionOf(set);
   const sound = soundFor(product, set);
-  const { page, close } = await openChrome();
+  const { page, close, detach } = await openChrome();
   const step = (n) => snap(page, `${set.id}-${n}`);
   page.on("dialog", (d) => d.accept().catch(() => {}));
   let ok = false;
@@ -218,6 +218,8 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await step("error").catch(() => {});
     throw e;
   } finally {
+    // A finished post closes its tab; a dry run or a problem leaves it open for a person to look at.
     if (go && ok) await close();
+    else await detach();
   }
 }

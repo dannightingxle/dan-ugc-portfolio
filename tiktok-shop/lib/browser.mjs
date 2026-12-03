@@ -45,7 +45,11 @@ export async function openChrome() {
     await page.close().catch(() => {});
     await browser.close().catch(() => {});
   };
-  return { ctx, page, close };
+  // Let go of Chrome but leave the tab open (a dry run, for a person to look at).
+  const detach = async () => {
+    await browser.close().catch(() => {});
+  };
+  return { ctx, page, close, detach };
 }
 
 /** Save what the page looks like now: a screenshot and its accessibility tree (the buttons, fields and labels). */
