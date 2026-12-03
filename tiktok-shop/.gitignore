@@ -3,3 +3,5 @@ out/
 data/watch/*/
 node_modules/
 .chrome-profile/
+local-state.json
+package-lock.json

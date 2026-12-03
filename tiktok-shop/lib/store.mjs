@@ -24,8 +24,45 @@ export const DEFAULT_CONFIG = {
 };
 
 export const config = () => ({ ...DEFAULT_CONFIG, ...read("config.json", {}) });
-export const products = () => read("products.json", []);
-export const saveProducts = (list) => write("products.json", list);
+/* What the tool records as it runs (when a set was rendered or posted, the
+   latest price check) goes in local-state.json, which git ignores, so running
+   it never changes products.json: that only changes when the products or
+   their sets are edited, and travels between machines through git. */
+const LOCAL = "local-state.json";
+const PRICE_FIELDS = ["price", "wasPrice", "priceCheckedAt"];
+const SET_FIELDS = ["rendered", "posted"];
+
+export function products() {
+  const base = read("products.json", []);
+  const state = read(LOCAL, { products: {}, sets: {} });
+  for (const p of base) {
+    const local = state.products?.[p.id];
+    // A local price check wins when it's newer than the one in products.json.
+    if (local?.priceCheckedAt && (!p.priceCheckedAt || local.priceCheckedAt > p.priceCheckedAt)) {
+      for (const f of PRICE_FIELDS) if (f in local) p[f] = local[f];
+      delete p.priceLine;
+    }
+    for (const s of p.sets ?? []) for (const f of SET_FIELDS) if (state.sets?.[s.id]?.[f] !== undefined) s[f] = state.sets[s.id][f];
+  }
+  return base;
+}
+
+/** Save what running the tool changed (prices, rendered, posted) to local-state.json. With `edit`, the products
+    themselves changed too (added, new sets): products.json is rewritten as well. */
+export function saveProducts(list, { edit = false } = {}) {
+  const state = read(LOCAL, { products: {}, sets: {} });
+  state.products ??= {};
+  state.sets ??= {};
+  for (const p of list) {
+    if (p.priceCheckedAt) state.products[p.id] = Object.fromEntries(PRICE_FIELDS.map((f) => [f, p[f] ?? ""]));
+    for (const s of p.sets ?? []) {
+      const v = Object.fromEntries(SET_FIELDS.filter((f) => s[f]).map((f) => [f, s[f]]));
+      if (Object.keys(v).length) state.sets[s.id] = v;
+    }
+  }
+  write(LOCAL, state);
+  if (edit) write("products.json", list.map((p) => ({ ...p, sets: (p.sets ?? []).map((s) => ({ ...s, rendered: null, posted: null })) })));
+}
 export const saveData = (name, data) => write(`data/${name}`, data);
 export const readData = (name) => read(`data/${name}`, null);
 

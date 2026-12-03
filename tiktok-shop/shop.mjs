@@ -84,7 +84,7 @@ const commands = {
       all.push(p);
       console.log(`Added ${p.id}: ${p.brand} / ${p.name}\n  Next: screenshot its shop page in the TikTok app -> tiktok-shop/assets/${p.id}/screenshot.jpg, product shots -> assets/${p.id}/photo-1.jpg…`);
     }
-    saveProducts(all);
+    saveProducts(all, { edit: true });
   },
 
   async watch() {
@@ -162,7 +162,7 @@ const commands = {
     const { all, p } = findProduct(args[0]);
     const sets = templateSets(p, Number(opts.count ?? 10));
     p.sets = [...(p.sets ?? []), ...sets];
-    saveProducts(all);
+    saveProducts(all, { edit: true });
     console.log(`Added ${sets.length} template sets to ${p.id}.`);
   },
 
