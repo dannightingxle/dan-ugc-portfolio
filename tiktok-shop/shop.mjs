@@ -15,8 +15,8 @@
    login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
    probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
-   post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 08:00"] [--go]
-              (without --go it fills everything in and stops before the final button)
+   post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 17:30"] [--go]
+              (photos, caption, sound, showcase product, schedule; without --go it stops before the final button)
 */
 
 import { join } from "node:path";

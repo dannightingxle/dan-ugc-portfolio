@@ -1867,7 +1867,7 @@
     "brand": "Neutonic",
     "name": "Blue Raspberry Cans",
     "url": "https://shop.tiktok.com/gb/pdp/1729551238144629662",
-    "price": "from £31.00",
+    "price": "from £23.45",
     "wasPrice": "",
     "forWho": "him",
     "hashtags": [
@@ -1876,7 +1876,7 @@
     ],
     "commission": 15,
     "status": "testing",
-    "notes": "2 Dec: from £31 (pack sizes up to £155.95). Zero sugar (listing). 4.3k sold, 4.8 stars. Dan has his own Neutonic drink content - swap in his photos (assets/neutonic-blue-raspberry-cans/own-*.jpg) when they arrive.",
+    "notes": "2 Dec: from £31 (pack sizes up to £155.95). Zero sugar (listing). 4.3k sold, 4.8 stars. Dan has his own Neutonic drink content - swap in his photos (assets/neutonic-blue-raspberry-cans/own-*.jpg) when they arrive. | 3 Dec: showcase price £23.45 (the scraper's 'from £31' was wrong) - use the showcase price.",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -2028,6 +2028,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
+    "priceCheckedAt": "2026-12-03T10:35:09.108487Z",
+    "linkName": "Neutonic Blue Raspberry"
   }
 ]
