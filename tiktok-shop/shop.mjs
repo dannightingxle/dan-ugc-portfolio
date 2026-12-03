@@ -13,6 +13,7 @@
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
    login      open Chrome (its own profile) at TikTok to log in once - on the Mac
+   whoami     which TikTok account that Chrome profile is logged in as
    probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
    post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 08:00"] [--go]
               (without --go it fills everything in and stops before the final button)
@@ -219,8 +220,20 @@ const commands = {
     const { openChrome } = await import("./lib/browser.mjs");
     const { ctx, page } = await openChrome();
     await page.goto("https://www.tiktok.com/login");
-    console.log("Log in to TikTok in the Chrome window (as the shop account), then close the window. It stays logged in for next time.");
+    console.log(`Log in to TikTok in the Chrome window as @${config().handle || "the shop account"}, then close the window. It stays logged in for next time.`);
     await new Promise((r) => ctx.on("close", r));
+    await commands.whoami();
+  },
+
+  async whoami() {
+    const { openChrome, whoIsLoggedIn } = await import("./lib/browser.mjs");
+    const { ctx, page } = await openChrome();
+    await page.goto("https://www.tiktok.com/", { waitUntil: "domcontentloaded" });
+    await new Promise((r) => setTimeout(r, 2500));
+    const who = await whoIsLoggedIn(page);
+    await ctx.close();
+    const want = config().handle;
+    console.log(who ? `Logged in as @${who}${want && who !== want.toLowerCase() ? `  - NOT @${want}: run login and switch accounts` : want ? "  ✓" : ""}` : "Not logged in.");
   },
 
   async probe() {

@@ -1,8 +1,8 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT } from "./store.mjs";
+import { ROOT, config } from "./store.mjs";
 import { captionOf } from "./render.mjs";
-import { openChrome, pause, snap } from "./browser.mjs";
+import { checkAccount, openChrome, pause, snap } from "./browser.mjs";
 
 /* Posting one set through TikTok Studio on the web, in the logged-in Chrome:
    upload the 3 slides as a photo post, write the caption, attach the product,
@@ -32,6 +32,11 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
   const caption = captionOf(set);
   const { ctx, page } = await openChrome();
   try {
+    // The right account, or nothing happens.
+    await page.goto("https://www.tiktok.com/", { waitUntil: "domcontentloaded" });
+    await pause(2500);
+    const who = await checkAccount(page, config().handle);
+    console.log(`Logged in as @${who}.`);
     await page.goto(UPLOAD, { waitUntil: "domcontentloaded" });
     await pause(4000);
     if (/login/i.test(page.url())) throw new Error("Not logged in - run: node tiktok-shop/shop.mjs login");

@@ -39,3 +39,31 @@ export async function snap(page, name) {
 
 /** A human-ish pause. */
 export const pause = (ms = 800) => new Promise((r) => setTimeout(r, ms + Math.random() * ms * 0.6));
+
+/** Which TikTok account this Chrome profile is logged in as ("" if none). Asks TikTok's own account endpoint,
+    and falls back to where tiktok.com/profile sends you (your own @handle). */
+export async function whoIsLoggedIn(page) {
+  const fromApi = await page
+    .evaluate(async () => {
+      const r = await fetch("https://www.tiktok.com/passport/web/account/info/?aid=1988", { credentials: "include" });
+      const j = await r.json();
+      return j?.data?.username ?? "";
+    })
+    .catch(() => "");
+  if (fromApi) return String(fromApi).toLowerCase();
+  const before = page.url();
+  await page.goto("https://www.tiktok.com/profile", { waitUntil: "domcontentloaded" }).catch(() => {});
+  await pause(3000);
+  const handle = /tiktok\.com\/@([\w.]+)/.exec(page.url())?.[1] ?? "";
+  if (before && before !== "about:blank") await page.goto(before, { waitUntil: "domcontentloaded" }).catch(() => {});
+  return handle.toLowerCase();
+}
+
+/** Stop unless the logged-in account is the one in config.json. */
+export async function checkAccount(page, want) {
+  const who = await whoIsLoggedIn(page);
+  if (!want) throw new Error('Set "handle" in tiktok-shop/config.json first.');
+  if (!who) throw new Error("Couldn't tell which TikTok account is logged in (or none is) - run: node tiktok-shop/shop.mjs login");
+  if (who !== want.toLowerCase()) throw new Error(`Logged in as @${who}, not @${want}. Nothing was posted. Run login and switch accounts in that window.`);
+  return who;
+}
