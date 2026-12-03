@@ -32,6 +32,8 @@ export function matchPosts(posts, products) {
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+const nameOf = (p) => [p.brand, p.name].filter(Boolean).join(" ");
+
 export function buildReport({ handle, posts, products, days = 7 }) {
   const since = Date.now() - days * 864e5;
   const recent = posts.filter((p) => Date.parse(p.postedAt) >= since);
@@ -49,7 +51,7 @@ export function buildReport({ handle, posts, products, days = 7 }) {
       .map(([key, list]) => ({ key, n: list.length, views: list.reduce((t, p) => t + p.views, 0), best: Math.max(...list.map((p) => p.views)), median: median(list.map((p) => p.views)), likes: list.reduce((t, p) => t + p.likes, 0) }))
       .sort((a, b) => b.best - a.best);
   };
-  const byProduct = group((r) => `${r.product.brand} ${r.product.name}`.trim());
+  const byProduct = group((r) => nameOf(r.product));
   const byFormat = group((r) => formatOf(r.set));
   const top = [...ours].sort((a, b) => b.post.views - a.post.views).slice(0, 5);
   const bottom = [...ours].sort((a, b) => a.post.views - b.post.views).slice(0, 3);
@@ -77,7 +79,7 @@ export function buildReport({ handle, posts, products, days = 7 }) {
     ...byFormat.map(line),
     "",
     "TOP POSTS",
-    ...top.map((r) => `${k(r.post.views)} - ${r.product.brand} ${r.product.name} (${formatOf(r.set)}) ${r.post.url}`),
+    ...top.map((r) => `${k(r.post.views)} - ${nameOf(r.product)} (${formatOf(r.set)}) ${r.post.url}`),
     "",
     "WHAT I'D DO",
     ...advice.map((a) => `- ${a}`),
@@ -95,8 +97,8 @@ export function buildReport({ handle, posts, products, days = 7 }) {
 <p style="color:#555;margin:4px 0 16px">@${esc(handle)}, last ${days} days: <b>${recent.length} posts</b> (${ours.length} from the tool), <b>${k(views)} views</b></p>
 ${table("By product", byProduct)}
 ${table("By format", byFormat)}
-<h3 style="margin:24px 0 8px">Top posts</h3><ol style="padding-left:20px">${top.map((r) => `<li><a href="${esc(r.post.url)}">${k(r.post.views)} views</a> - ${esc(`${r.product.brand} ${r.product.name}`)} (${esc(formatOf(r.set))})</li>`).join("")}</ol>
-<h3 style="margin:24px 0 8px">Weakest</h3><ul style="padding-left:20px">${bottom.map((r) => `<li><a href="${esc(r.post.url)}">${k(r.post.views)} views</a> - ${esc(`${r.product.brand} ${r.product.name}`)} (${esc(formatOf(r.set))})</li>`).join("")}</ul>
+<h3 style="margin:24px 0 8px">Top posts</h3><ol style="padding-left:20px">${top.map((r) => `<li><a href="${esc(r.post.url)}">${k(r.post.views)} views</a> - ${esc(nameOf(r.product))} (${esc(formatOf(r.set))})</li>`).join("")}</ol>
+<h3 style="margin:24px 0 8px">Weakest</h3><ul style="padding-left:20px">${bottom.map((r) => `<li><a href="${esc(r.post.url)}">${k(r.post.views)} views</a> - ${esc(nameOf(r.product))} (${esc(formatOf(r.set))})</li>`).join("")}</ul>
 <h3 style="margin:24px 0 8px">What I'd do</h3><ul style="padding-left:20px">${advice.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
 <p style="margin-top:24px;padding:12px;background:#f4f4f5;border-radius:8px">Open Claude and say <b>"Monday review"</b> to go through it and plan the week.</p>
 </div>`;
