@@ -15,6 +15,7 @@
    login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
    probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
+   day        schedule a day's plan:  day <plan.json> [--go]   (plan: [{ "time": "2026-12-03 17:30", "product": "…", "set": "…" }])
    post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 17:30"] [--go]
               (photos, caption, sound, showcase product, schedule; without --go it stops before the final button)
 */
@@ -256,6 +257,38 @@ const commands = {
       fresh.sets.find((s) => s.id === set.id).posted = new Date().toISOString();
       saveProducts(all);
     }
+  },
+
+  async day() {
+    const { postSet } = await import("./lib/post.mjs");
+    const { readFileSync } = await import("node:fs");
+    const plan = JSON.parse(readFileSync(args[0], "utf8"));
+    const go = Boolean(opts.go);
+    let done = 0;
+    for (const [i, item] of plan.entries()) {
+      const { all, p } = findProduct(item.product);
+      const set = p.sets.find((s) => s.id === item.set);
+      if (!set) throw new Error(`No set ${item.set} on ${p.id}.`);
+      if (set.posted) {
+        console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id}: already posted, skipping.`);
+        continue;
+      }
+      console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id} for ${item.time}…`);
+      // Stops at the first problem (a verification, a price that doesn't match): the rest wait for the next run.
+      const ok = await postSet(p, set, { schedule: item.time, go });
+      if (!go) {
+        console.log("Dry run: stopped after the first one. Check it in the tool's Chrome, then run again with --go.");
+        return;
+      }
+      if (ok) {
+        set.posted = new Date().toISOString();
+        saveProducts(all);
+        done++;
+      }
+      // A person's pace between posts.
+      if (i < plan.length - 1) await new Promise((r) => setTimeout(r, 40_000 + Math.random() * 50_000));
+    }
+    console.log(`Scheduled ${done} of ${plan.length}.`);
   },
 
   async posted() {

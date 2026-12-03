@@ -48,18 +48,25 @@ function parseWhen(when) {
   return { y, mo, d, h, mi };
 }
 
-async function clickText(page, text, pick = "first") {
+/** Click the visible element with exactly this text inside the popup next to `anchor` (a picker's box), so
+    numbers elsewhere on the page (the preview's "1/3", other dates) are never picked. */
+async function clickNear(page, text, anchor, pick = "first") {
   const all = page.getByText(text, { exact: true });
-  const n = await all.count();
-  const boxes = [];
-  for (let i = 0; i < n; i++) {
+  const found = [];
+  for (let i = 0; i < (await all.count()); i++) {
     const el = all.nth(i);
-    if (!(await el.isVisible().catch(() => false))) continue;
-    boxes.push({ el, box: await el.boundingBox() });
+    const b = await el.boundingBox().catch(() => null);
+    if (!b || !(await el.isVisible())) continue;
+    const cx = b.x + b.width / 2;
+    const cy = b.y + b.height / 2;
+    const inside = cx >= anchor.x - 30 && cx <= anchor.x + 500 && cy >= anchor.y - 520 && cy <= anchor.y + anchor.height + 520;
+    const onAnchor = cy >= anchor.y && cy <= anchor.y + anchor.height && cx >= anchor.x && cx <= anchor.x + anchor.width;
+    if (inside && !onAnchor) found.push({ el, b });
   }
-  if (!boxes.length) throw new Error(`Couldn't find "${text}" on the page.`);
-  const chosen = pick === "left" ? boxes.sort((a, b) => a.box.x - b.box.x)[0] : pick === "right" ? boxes.sort((a, b) => b.box.x - a.box.x)[0] : pick === "last" ? boxes.at(-1) : boxes[0];
-  await chosen.el.click();
+  if (!found.length) throw new Error(`Couldn't find "${text}" in the picker.`);
+  const order = { first: (a, b) => a.b.y - b.b.y || a.b.x - b.b.x, last: (a, b) => b.b.y - a.b.y || b.b.x - a.b.x, left: (a, b) => a.b.x - b.b.x, right: (a, b) => b.b.x - a.b.x };
+  found.sort(order[pick]);
+  await found[0].el.click();
 }
 
 export async function postSet(product, set, { schedule, go = false } = {}) {
@@ -158,14 +165,15 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
       await sched.scrollIntoViewIfNeeded();
       await sched.click({ force: true });
       await pause(2000);
-      await page.getByText(/^\d{1,2} [A-Z][a-z]{2} 20\d\d$/).first().click();
+      const dateBox = page.getByText(/^\d{1,2} [A-Z][a-z]{2} 20\d\d$/).first();
+      const db = await dateBox.boundingBox();
+      await dateBox.click();
       await pause(1200);
-      // Move the calendar to the right month, then the day (outside days of other months sit at the ends).
+      // Move the calendar to the right month, then the day (other months' days sit at the ends of the grid).
       for (let i = 0; i < 3; i++) {
         const header = page.getByText(new RegExp(`^(${MONTHS.join("|")})$`)).first();
         const shown = MONTHS.indexOf(await header.innerText().catch(() => "")) + 1;
         if (!shown || shown === when.mo) break;
-        // The ">" arrow: the right-most icon on the header's line.
         const hb = await header.boundingBox();
         const icons = await page.locator("svg").evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, w: r.width }; }));
         const arrow = icons.filter((b) => b.w > 0 && Math.abs(b.y - (hb.y + hb.height / 2)) < 20 && b.x > hb.x).sort((a, b) => b.x - a.x)[0];
@@ -173,18 +181,23 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
         await page.mouse.click(arrow.x, arrow.y);
         await pause(800);
       }
-      await clickText(page, String(when.d), when.d >= 20 ? "last" : "first");
+      await clickNear(page, String(when.d), db, when.d >= 20 ? "last" : "first");
       await pause(1200);
-      await page.getByText(/^\d{2}:\d{2}$/).first().click();
+      const timeBox = page.getByText(/^\d{2}:\d{2}$/).first();
+      const tb = await timeBox.boundingBox();
+      await timeBox.click();
       await pause(1200);
-      await clickText(page, String(when.h).padStart(2, "0"), "left");
+      await clickNear(page, String(when.h).padStart(2, "0"), tb, "left");
       await pause(700);
-      await clickText(page, String(when.mi).padStart(2, "0"), "right");
+      await clickNear(page, String(when.mi).padStart(2, "0"), tb, "right");
       await pause(1200);
       await page.keyboard.press("Escape");
       await pause(800);
-      const set = await page.getByText(/^\d{2}:\d{2}$/).first().innerText();
-      if (set !== `${String(when.h).padStart(2, "0")}:${String(when.mi).padStart(2, "0")}`) throw new Error(`The time picker shows ${set}, not ${schedule}. Nothing was posted.`);
+      const dateNow = await page.getByText(/^\d{1,2} [A-Z][a-z]{2} 20\d\d$/).first().innerText();
+      const timeNow = await page.getByText(/^\d{2}:\d{2}$/).first().innerText();
+      const wantDate = `${when.d} ${MONTHS[when.mo - 1].slice(0, 3)} ${when.y}`;
+      const wantTime = `${String(when.h).padStart(2, "0")}:${String(when.mi).padStart(2, "0")}`;
+      if (dateNow !== wantDate || timeNow !== wantTime) throw new Error(`The schedule shows ${dateNow} ${timeNow}, not ${wantDate} ${wantTime}. Nothing was posted.`);
     }
     await page.getByRole("button", { name: when ? "Schedule" : "Post", exact: true }).scrollIntoViewIfNeeded();
     await step("5-ready");
