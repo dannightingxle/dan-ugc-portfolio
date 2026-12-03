@@ -1,7 +1,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { ROOT, config } from "./store.mjs";
-import { captionOf, priceLine } from "./render.mjs";
+import { captionOf, priceLine, pricesOnSlides } from "./render.mjs";
 import { checkAccount, openChrome, pause, snap } from "./browser.mjs";
 
 /* Posting one set through TikTok Studio on the web, in the tool's Chrome:
@@ -143,7 +143,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     const rowText = (await row.innerText()).replace(/\s+/g, " ");
     const shown = /£\s?([\d.]+)/.exec(rowText)?.[1];
     const slides = priceLine(product);
-    if (shown && slides && !slides.includes(shown)) {
+    if (pricesOnSlides() && shown && slides && !slides.includes(shown)) {
       throw new Error(`Price check: your showcase says £${shown} but the slides say "${slides}". Re-check prices and re-render before posting. Nothing was posted.`);
     }
     await row.locator('input[type="radio"], [role="radio"], label').first().click({ force: true });

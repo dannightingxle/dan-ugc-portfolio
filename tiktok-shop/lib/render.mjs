@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
 import { zipSync } from "fflate";
-import { ROOT, memes } from "./store.mjs";
+import { ROOT, config, memes } from "./store.mjs";
 
 // Playwright is loaded with require so a global install (as in Claude's cloud sessions) is found too.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -47,9 +47,9 @@ export function slidesFor(product, set, index) {
     const p = resolveImage(ref, product, set, index);
     return p ? dataUrl(p) : null;
   };
-  const fillPrice = (t) => String(t ?? "").replace("{price}", priceLine(product));
+  const fill = (t) => fillPrice(t, product);
   if ((set.format ?? "meme") === "meme") {
-    set = { ...set, meme: fillPrice(set.meme), deal: fillPrice(set.deal), gift: fillPrice(set.gift), cta: fillPrice(set.cta) };
+    set = { ...set, meme: fill(set.meme), deal: fill(set.deal), gift: fill(set.gift), cta: fill(set.cta) };
     const meme = img("meme");
     const photo = img("photo");
     return [
@@ -86,7 +86,6 @@ export function slidesFor(product, set, index) {
     const bgRef = s.image ?? "black";
     const fit = s.fit ?? (bgRef === "screenshot" ? "screenshot" : bgRef.startsWith("meme") ? "contain" : "cover");
     const texts = [];
-    const fill = (t) => String(t).replace("{price}", priceLine(product));
     if (s.text) texts.push({ text: fill(s.text), at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? 66 });
     if (s.text2) texts.push({ text: fill(s.text2), at: s.at2 ?? 0.7, size: s.size2 ?? 58 });
     const sticker =
@@ -109,8 +108,25 @@ export function slidesFor(product, set, index) {
   });
 }
 
-/** "£14.99 ❌ from £4.34 ✅", or a product's own priceLine. */
-export const priceLine = (p) => p.priceLine ?? (p.wasPrice ? `${p.wasPrice} ❌ now ${p.price} ✅` : p.price ? `Now ${p.price} ✅` : "");
+/** Whether slides show prices. Off by default: prices change hourly, posts go live hours after they're made and stay
+    up for years, and TikTok Shop gives violations for prices that no longer exist. The product link shows the live price. */
+export const pricesOnSlides = () => config().priceOnSlides === true;
+
+/** The price line on a slide ("£14.99 ❌ now £4.34 ✅"), or "" when prices are off. */
+export const priceLine = (p) =>
+  !pricesOnSlides() ? "" : (p.priceLine ?? (p.wasPrice ? `${p.wasPrice} ❌ now ${p.price} ✅` : p.price ? `Now ${p.price} ✅` : ""));
+
+/** Fill {price} in a slide's text. With prices off, a line that was just a price is dropped, and one that was a price
+    pointing down ("{price} 👇👇") becomes "link below 👇👇". */
+export function fillPrice(text, product) {
+  const t = String(text ?? "");
+  if (!t.includes("{price}")) return t;
+  if (pricesOnSlides()) return t.replace("{price}", priceLine(product)).trim();
+  const rest = t.replace("{price}", "").trim();
+  if (/^👇+$/u.test(rest)) return "link below 👇👇";
+  if (!rest || /^[\p{Extended_Pictographic}\s\uFE0F]+$/u.test(rest)) return "";
+  return rest;
+}
 
 export const captionOf = (set) => [set.caption?.trim(), (set.hashtags ?? []).map((h) => `#${h}`).join(" ")].filter(Boolean).join(" ");
 

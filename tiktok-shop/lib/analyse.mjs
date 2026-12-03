@@ -169,17 +169,18 @@ export function templateSets(p, count) {
   const who = p.forWho || "him";
   const he = who === "him" ? "He'll" : who === "her" ? "She'll" : "They'll";
   const memes = [
-    `Me after missing the ${brand} sale last year…`,
-    `Me when I realised the ${brand} ${thing} is on offer again`,
+    `Me after finally getting the ${brand} ${thing}`,
+    `Me when I realised the ${brand} ${thing} is on TikTok Shop`,
     `Me pretending I didn't just buy another ${brand} ${thing}`,
-    `Me telling everyone about the ${brand} deal`,
-    `POV: you finally found the ${brand} ${thing} on sale`,
-    `Me waiting all year for the ${brand} deal to come back`,
-    `Me checking if the ${brand} ${thing} is still this cheap`,
+    `Me telling everyone about the ${brand} ${thing}`,
+    `POV: you finally found the ${brand} ${thing}`,
+    `Me pretending I bought the ${brand} ${thing} as a gift`,
+    `Me checking my ${brand} ${thing} is still in the cupboard`,
   ];
-  const deals = [`Lowest it's been all year 😭`, p.price ? `Only ${p.price} with the voucher 😭` : `This price though 😭`, `Had to share this price 😭`, `Grab the voucher while it's on`, `I had to share this one 😭`];
+  // No prices or sale claims: they go out of date (see priceOnSlides in config.json).
+  const deals = [`Had to share this one 😭`, `Never going back 😭`, `Best thing I've bought this year`, `Everyone's asking where it's from 😭`, `Link's below, you're welcome`];
   const gifts = [`Perfect gift for ${who} 🎁`, `Christmas present sorted 🎁`, `Also makes a great Christmas gift 🎁`, `${he} love this 🎁`];
-  const ctas = [`on sale here 👇👇`, `claim your voucher 👇👇`, `link here 👇👇`, `get yours here 👇`];
+  const ctas = [`get yours here 👇👇`, `link below 👇👇`, `link here 👇👇`, `get yours here 👇`];
   const tags = p.hashtags?.length ? p.hashtags.slice(0, 2) : [cleanTag(brand)];
   return Array.from({ length: count }, (_, i) => ({
     id: newId(),

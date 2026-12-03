@@ -136,4 +136,6 @@ What we've learnt from the accounts doing it (Nov 2026):
 - **When to stop:** 12 posts with nothing over 2k → drop. Anything over 10k → 10 more variations straight away.
 - **Captions:** a few words at most. Hashtags: brand, product type, the moment.
 
+**No prices on slides (default, `"priceOnSlides": false` in config.json).** Prices on TikTok Shop change by the hour (Krispy Kreme whey went £14.49 → £16.99 in an hour on 3 Dec), posts are scheduled hours ahead and stay up for years, and TikTok Shop gives violations for prices that no longer exist (Dan has had them on two-year-old videos). The product link shows the live price. So: no £, no "x% off", no "on sale"/"lowest price"/"voucher" claims in slide text or captions. `{price}` in a slide is dropped (or becomes "link below 👇👇"). Set `priceOnSlides` to true only for a post going up straight away, and then the price is checked against the showcase before posting.
+
 **Keep the account safe:** don't say it's sold out, a pricing mistake or ending when it isn't (TikTok Shop gives violation points for misleading content, and the ASA can act). Our own reaction photos are safer than celebrity stills. Brand product photos are fine for affiliates; other creators' photos aren't. Use a dedicated shop account so the volume doesn't touch the main UGC account. This peaks Black Friday → Christmas.

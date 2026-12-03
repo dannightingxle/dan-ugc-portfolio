@@ -176,7 +176,8 @@ const commands = {
     const sets = (p.sets ?? []).filter((s) => (pickSets ? pickSets.includes(s.id) : opts.all || !s.rendered));
     if (!sets.length) throw new Error(`Nothing to render for ${p.id} (all its sets are rendered - use --all, or add sets).`);
     // Prices move daily (they all jumped back after Cyber Monday): slides that show one need a fresh check.
-    const showsPrice = JSON.stringify(sets).includes("£") || JSON.stringify(sets).includes("{price}") || sets.some((x) => (x.format ?? "meme") === "meme" && !p.screenshot);
+    const { pricesOnSlides } = await import("./lib/render.mjs");
+    const showsPrice = JSON.stringify(sets).includes("£") || (pricesOnSlides() && (JSON.stringify(sets).includes("{price}") || sets.some((x) => (x.format ?? "meme") === "meme" && !p.screenshot)));
     const fresh = p.priceCheckedAt && Date.now() - Date.parse(p.priceCheckedAt) < 24 * 3600e3;
     if (showsPrice && !fresh && !opts.force) throw new Error(`${p.id}'s price hasn't been checked in the last 24 hours. Run: node tiktok-shop/shop.mjs prices  (or --force)`);
     const out = join(ROOT, "out", `${today()}-${p.id}`);
