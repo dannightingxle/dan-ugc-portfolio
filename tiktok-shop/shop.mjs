@@ -15,6 +15,7 @@
    login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
    probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
+   plan       write a day's plan from unposted sets:  plan 2026-12-04 [--per 20] [--from 08:00] [--to 21:30] [--products a,b]
    day        schedule a day's plan:  day <plan.json> [--go]   (plan: [{ "time": "2026-12-03 17:30", "product": "…", "set": "…" }])
    post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 17:30"] [--go]
               (photos, caption, sound, showcase product, schedule; without --go it stops before the final button)
@@ -257,6 +258,35 @@ const commands = {
       fresh.sets.find((s) => s.id === set.id).posted = new Date().toISOString();
       saveProducts(all);
     }
+  },
+
+  async plan() {
+    const date = args[0];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw new Error("Give the date: plan 2026-12-04");
+    const per = Number(opts.per ?? config().perDay);
+    const [fh, fm] = String(opts.from ?? "08:00").split(":").map(Number);
+    const [th, tm] = String(opts.to ?? "21:30").split(":").map(Number);
+    const only = opts.products ? list(opts.products) : null;
+    // Round-robin across the live products, so no product or format bunches up.
+    const live = products().filter((p) => p.status !== "dropped" && (!only || only.includes(p.id)));
+    const queues = live.map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted) }));
+    const picks = [];
+    while (picks.length < per && queues.some((q) => q.sets.length))
+      for (const q of queues) if (q.sets.length && picks.length < per) picks.push({ product: q.p.id, set: q.sets.shift().id });
+    // Spread across the window in 5-minute steps, with a little jitter.
+    const start = fh * 60 + fm;
+    const end = th * 60 + tm;
+    const gap = picks.length > 1 ? (end - start) / (picks.length - 1) : 0;
+    const plan = picks.map((x, i) => {
+      let m = Math.round((start + gap * i + (i && i < picks.length - 1 ? (Math.random() - 0.5) * Math.min(20, gap / 2) : 0)) / 5) * 5;
+      m = Math.min(end, Math.max(start, m));
+      return { time: `${date} ${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, ...x };
+    });
+    const { writeFileSync, mkdirSync } = await import("node:fs");
+    mkdirSync(join(ROOT, "plans"), { recursive: true });
+    writeFileSync(join(ROOT, "plans", `${date}.json`), JSON.stringify(plan, null, 2) + "\n");
+    plan.forEach((x) => console.log(`${x.time.slice(11)}  ${pad(x.product, 32)}${x.set}`));
+    console.log(`\n${plan.length} posts -> tiktok-shop/plans/${date}.json${plan.length < per ? ` (only ${plan.length} unposted sets: write more)` : ""}`);
   },
 
   async day() {
