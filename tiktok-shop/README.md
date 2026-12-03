@@ -44,6 +44,25 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
 | `posted <product> <set> […]` | Marks sets as posted. |
 | `prices` | Re-checks every live product's price on TikTok Shop and updates it. **Run it the morning you post**: prices jumped back after Cyber Monday and move day to day. `render` refuses to draw price slides from a price older than 24 hours. |
 
+## Posting automatically (on Dan's Mac)
+
+The tool posts through TikTok Studio on the web, in its own Chrome window on Dan's Mac (its own profile in `.chrome-profile/`, logged in once as the shop account, kept open). Claude runs it from a session connected to the Mac.
+
+1. `login` - opens that window at TikTok's login; log in as the shop account (QR code from the app is easiest) and leave it open. `whoami` checks which account it's on.
+2. `render <product>` - the slides.
+3. `plan 2026-12-04 [--per 20] [--from 08:00] [--to 21:30]` - a day's schedule from unposted sets, round-robin across products, in `plans/<date>.json`.
+4. `day plans/<date>.json` - a dry run of the first post (fills everything in, stops before the button, leaves the tab open). Then `day plans/<date>.json --go` schedules them all, one at a time with a 40-90 second pause, stopping at the first problem.
+
+Each post: Photos tab → the 3 slides → caption (typed, hashtags included) → a sound (searched by name, rotating through `config.json` → `sounds`) → the product from the showcase by its ID → Schedule (date and time, UK) → Schedule. Before it posts it checks:
+- it's logged in as `config.json` → `handle`, else nothing happens;
+- the product is in the showcase (add it in the TikTok app first);
+- the showcase price matches the price on the slides;
+- the date and time shown are the ones asked for.
+
+Screenshots of every step are saved in `out/browser/`. If TikTok asks for a verification, it stops: Dan does it in that Chrome window and the run is restarted (posted sets are skipped).
+
+Run state (rendered, posted, price checks) lives in `local-state.json` (not in git), so running the tool never changes `products.json`.
+
 ## Files
 
 - `config.json` - our TikTok Shop handle, accounts to watch, finder words, audience, posts per day.
