@@ -12,6 +12,7 @@
    render     draw a product's sets as slides:    render <product> [--all | --sets a,b]
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
+   showcase   check every live product is in the TikTok showcase and take its price from there (on the Mac)
    login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
    probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
@@ -214,6 +215,30 @@ const commands = {
       p.priceCheckedAt = when;
       const now = `${price}${was ? ` (was ${was}, ${i.discountPercent}% off)` : ""}`;
       console.log(`${pad(p.id, 32)}${now}${before !== `${price}${was ? ` (was ${was})` : ""}` ? `   <- changed from ${before}` : ""}`);
+    }
+    saveProducts(all);
+  },
+
+  async showcase() {
+    const { readShowcase } = await import("./lib/showcase.mjs");
+    const all = products();
+    const live = all.filter((p) => p.status !== "dropped" && /\/pdp\/(\d+)/.test(p.url));
+    const found = await readShowcase(live.map((p) => /\/pdp\/(\d+)/.exec(p.url)[1]));
+    const when = new Date().toISOString();
+    for (const p of live) {
+      const row = found[/\/pdp\/(\d+)/.exec(p.url)[1]];
+      if (!row) {
+        console.log(`${pad(p.id, 32)}NOT in the showcase - add it in the TikTok app`);
+        continue;
+      }
+      // The showcase price is what buyers are charged: the slides use it. A "was" price is kept only if it's still higher.
+      const price = `£${row.price}`;
+      const keepWas = p.wasPrice && Number(p.wasPrice.replace(/[^\d.]/g, "")) > Number(row.price);
+      const before = p.price;
+      p.price = price;
+      p.wasPrice = keepWas ? p.wasPrice : "";
+      p.priceCheckedAt = when;
+      console.log(`${pad(p.id, 32)}in showcase, ${price}${p.wasPrice ? ` (was ${p.wasPrice})` : ""}${before !== price ? `   <- was ${before} on the slides` : ""}`);
     }
     saveProducts(all);
   },
