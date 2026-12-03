@@ -209,9 +209,22 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await page.getByRole("button", { name: when ? "Schedule" : "Post", exact: true }).click();
     await pause(6000);
     await step("6-done");
-    // TikTok moves on to the posts list (or shows a confirmation) once it's accepted.
-    ok = !/\/upload/.test(page.url()) || (await page.getByText(/scheduled|posted|uploaded/i).count()) > 0;
+    // TikTok moves on to the Posts list once it's accepted; a scheduled post is listed there with its time.
+    await page.waitForURL(/tiktokstudio\/content/, { timeout: 60_000 }).catch(() => {});
+    ok = /tiktokstudio\/content/.test(page.url());
     if (!ok) throw new Error("TikTok didn't confirm the post - check the tab and tiktok-shop/out/browser/ (it may want a verification).");
+    if (when) {
+      const h12 = ((when.h + 11) % 12) + 1;
+      const label = `${when.d} ${MONTHS[when.mo - 1].slice(0, 3)}, ${h12}:${String(when.mi).padStart(2, "0")} ${when.h < 12 ? "am" : "pm"}`;
+      let listed = false;
+      for (let i = 0; i < 3 && !listed; i++) {
+        await pause(4000);
+        listed = (await page.getByText(label).count()) > 0;
+        if (!listed) await page.reload({ waitUntil: "domcontentloaded" }).catch(() => {});
+      }
+      await step("6-listed");
+      if (!listed) console.log(`(Couldn't see "${label}" in the Posts list yet - TikTok accepted it; check later.)`);
+    }
     console.log(`${when ? "Scheduled" : "Posted"}: ${product.id} / ${set.id}${when ? ` for ${schedule}` : ""}.`);
     return true;
   } catch (e) {
