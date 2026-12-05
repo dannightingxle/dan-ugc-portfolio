@@ -292,7 +292,8 @@ const commands = {
       args.push(join(ROOT, "plans", `${tomorrow}.json`));
       opts.go = true;
       await step(`schedule ${tomorrow}`, () => commands.day());
-      notify(`Tomorrow's posts are scheduled (${tomorrow}).`);
+      const missing = products().filter((x) => x.status !== "dropped" && x.inShowcase === false);
+      notify(`Tomorrow's posts are scheduled (${tomorrow}).${missing.length ? ` Add to your showcase: ${missing.map((x) => `${x.brand} ${x.name}`.trim()).join(", ")}` : ""}`);
     } catch (e) {
       const msg = `The nightly run stopped: ${e.message}`;
       console.error(msg);
@@ -310,6 +311,7 @@ const commands = {
     const when = new Date().toISOString();
     for (const p of live) {
       const row = found[/\/pdp\/(\d+)/.exec(p.url)[1]];
+      p.inShowcase = !!row;
       if (!row) {
         console.log(`${pad(p.id, 32)}NOT in the showcase - add it in the TikTok app`);
         continue;
@@ -376,7 +378,11 @@ const commands = {
     const [th, tm] = String(opts.to ?? "21:30").split(":").map(Number);
     const only = opts.products ? list(opts.products) : null;
     // Round-robin across the live products, so no product or format bunches up.
-    const live = products().filter((p) => p.status !== "dropped" && (!only || only.includes(p.id)));
+    // Products the last showcase check didn't find are left out until they're added in the TikTok app.
+    const all = products().filter((p) => p.status !== "dropped" && (!only || only.includes(p.id)));
+    const missing = all.filter((p) => p.inShowcase === false);
+    if (missing.length) console.log(`Not in your showcase, so not planned: ${missing.map((p) => p.id).join(", ")}`);
+    const live = all.filter((p) => p.inShowcase !== false);
     const queues = live.map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted) }));
     const picks = [];
     while (picks.length < per && queues.some((q) => q.sets.length))

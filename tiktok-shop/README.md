@@ -72,7 +72,9 @@ The Mac has to be on (asleep is fine - the job runs when it wakes) with the tool
 
 `tiktok-shop/.env` (not in git) holds `APIFY_TOKEN=…` and `REPORT_EMAIL=…`; emails go through Apify's Send Email actor.
 
-Run state (rendered, posted, price checks) lives in `local-state.json` (not in git), so running the tool never changes `products.json`.
+Products the last showcase check didn't find are left out of the plan (the run says which to add in the TikTok app).
+
+Run state (rendered, posted, price checks, showcase) lives in `local-state.json` (not in git), so running the tool never changes `products.json`.
 
 ## Files
 
@@ -134,6 +136,7 @@ What we've learnt from the accounts doing it (Nov 2026):
 
 - **@lztzy** (106k followers): ~40 posts a day, all 3-slide meme sets. Most get 200-500 views; about 1 in 10 breaks out (10k-250k). Breakouts: gaming chair 248k, Trespass fleece 66k, Azzaro 57k - gifts for men.
 - **@samcomebackshop** (6.6k followers, a dedicated shop account): ~40 a day, scheduled on the quarter hour. Hits of 1-4.5M on a small account. 60% of posts are marked as ads, and likes are tiny compared with views, so brands look to be paying to push the affiliate posts that sell. Make posts a brand would want to put money behind.
+- **@shoppytokky2** (UK, 12.4k followers, ~10 a day, 35 on Black Friday; 68% marked as ads, so brands are boosting his posts): **2 slides** - a relatable meme or hook, then a cosy at-home product shot with "claim your discount 👇". Best: 580k on a medicube mini gift kit ("Me running to get all the girls in the family this for Xmas…"), 89k/44k on an "I Love You Mummy" book *after* the sales ("From the little one who can't say it yet 🥺"). His price-drop posts mostly got 300-1.5k. Accept brands' ad-authorisation requests: that's free reach.
 - **@nazshopfnds** (~18 a day, posted 1-4am so scheduled; 60% marked as ads): breakouts of 308k and 108k. The 308k one: a text chat as slide 1 ("i literally can't afford a gift for mum rn 😭" / "have you not seen the Christmas gift basket??"), then cosy (AI-looking) Christmas shots of the product, then "here's the discount ⬇️". Sells *a gift for someone*, which works after the sales end.
 - **After Cyber Monday** prices went back up (Trespass £4.34 → £19.49, Myprotein advent £50 → £115.99): lead with the gift, not the price drop, and check prices daily.
 - **Products:** big names at a price that makes people stop - the brand does the work. Pick from `find` by video sales, with commission (0% = no open affiliate plan). Take the screenshot when the voucher, "lowest price" badge and sold count show.
