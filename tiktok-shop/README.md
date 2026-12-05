@@ -63,7 +63,9 @@ Screenshots of every step are saved in `out/browser/`. If TikTok asks for a veri
 
 ### On repeat
 
-`tiktok-shop/scheduler/install.sh` (run once on the Mac) adds two jobs to macOS's scheduler:
+**Run it from the home-folder copy, `~/dansdailydeals`, not from the WorkDrive.** macOS won't let a background job start from an external drive (launchd says "spawn failed", exit 78): that's why nothing posted on Fri 5 / Sat 6 Dec. `~/dansdailydeals` is a git worktree of this repo with its own `.env`, `local-state.json`, `plans/`, `node_modules` and `.chrome-profile`; the jobs run there and its run state is the real one. Update it with `git -C ~/dansdailydeals merge --ff-only <sha>`.
+
+`tiktok-shop/scheduler/install.sh` (run once on the Mac, from `~/dansdailydeals`) adds two jobs to macOS's scheduler:
 
 - **Every evening at 20:00 - `nightly`**: reads the showcase prices, renders every set still to post, plans tomorrow (`perDay` posts, 08:00-21:30, round-robin) and schedules them. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
 - **Monday 07:45 - `report --email`**: the last 7 days by product and format, top and weakest posts, and what to do next. Saved to `out/reports/`. Then open Claude and say "Monday review".
@@ -72,7 +74,7 @@ The Mac has to be on (asleep is fine - the job runs when it wakes) with the tool
 
 `tiktok-shop/.env` (not in git) holds `APIFY_TOKEN=…` and `REPORT_EMAIL=…`; emails go through Apify's Send Email actor.
 
-Products the last showcase check didn't find are left out of the plan (the run says which to add in the TikTok app).
+Products the last showcase check didn't find, or found sold out ("Unavailable", stock 0), are left out of the plan until they're back (the run says which). If one sells out between the check and its post, that post and the product's others that night are skipped and the rest go ahead.
 
 Run state (rendered, posted, price checks, showcase) lives in `local-state.json` (not in git), so running the tool never changes `products.json`.
 

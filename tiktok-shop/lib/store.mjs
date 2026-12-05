@@ -50,7 +50,10 @@ export function products() {
       delete p.priceLine;
     }
     // Whether the last showcase check found it (unknown until the first check).
-    if (state.showcase?.[p.id]) p.inShowcase = state.showcase[p.id].in;
+    if (state.showcase?.[p.id]) {
+      p.inShowcase = state.showcase[p.id].in;
+      p.soldOut = Boolean(state.showcase[p.id].soldOut);
+    }
     for (const s of p.sets ?? []) for (const f of SET_FIELDS) if (state.sets?.[s.id]?.[f] !== undefined) s[f] = state.sets[s.id][f];
   }
   return base;
@@ -64,7 +67,7 @@ export function saveProducts(list, { edit = false } = {}) {
   state.sets ??= {};
   state.showcase ??= {};
   for (const p of list) {
-    if (typeof p.inShowcase === "boolean") state.showcase[p.id] = { in: p.inShowcase, at: new Date().toISOString() };
+    if (typeof p.inShowcase === "boolean") state.showcase[p.id] = { in: p.inShowcase, soldOut: Boolean(p.soldOut), at: new Date().toISOString() };
     if (p.priceCheckedAt) state.products[p.id] = Object.fromEntries(PRICE_FIELDS.map((f) => [f, p[f] ?? ""]));
     for (const s of p.sets ?? []) {
       const v = Object.fromEntries(SET_FIELDS.filter((f) => s[f]).map((f) => [f, s[f]]));
@@ -72,8 +75,8 @@ export function saveProducts(list, { edit = false } = {}) {
     }
   }
   write(LOCAL, state);
-  // inShowcase comes from the showcase check: local state, not product data.
-  const clean = (p) => Object.fromEntries(Object.entries(p).filter(([key]) => key !== "inShowcase"));
+  // inShowcase and soldOut come from the showcase check: local state, not product data.
+  const clean = (p) => Object.fromEntries(Object.entries(p).filter(([key]) => key !== "inShowcase" && key !== "soldOut"));
   if (edit) write("products.json", list.map((p) => ({ ...clean(p), sets: (p.sets ?? []).map((s) => ({ ...s, rendered: null, posted: null })) })));
 }
 export const saveData = (name, data) => write(`data/${name}`, data);

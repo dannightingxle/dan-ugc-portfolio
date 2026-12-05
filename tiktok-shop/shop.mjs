@@ -292,8 +292,11 @@ const commands = {
       args.push(join(ROOT, "plans", `${tomorrow}.json`));
       opts.go = true;
       await step(`schedule ${tomorrow}`, () => commands.day());
-      const missing = products().filter((x) => x.status !== "dropped" && x.inShowcase === false);
-      notify(`Tomorrow's posts are scheduled (${tomorrow}).${missing.length ? ` Add to your showcase: ${missing.map((x) => `${x.brand} ${x.name}`.trim()).join(", ")}` : ""}`);
+      const off = products().filter((x) => x.status !== "dropped" && x.inShowcase === false);
+      const names = (list) => list.map((x) => `${x.brand} ${x.name}`.trim()).join(", ");
+      const missing = off.filter((x) => !x.soldOut);
+      const soldOut = off.filter((x) => x.soldOut);
+      notify(`Tomorrow's posts are scheduled (${tomorrow}).${missing.length ? ` Add to your showcase: ${names(missing)}.` : ""}${soldOut.length ? ` Sold out, left out: ${names(soldOut)}.` : ""}`);
     } catch (e) {
       const msg = `The nightly run stopped: ${e.message}`;
       console.error(msg);
@@ -311,9 +314,15 @@ const commands = {
     const when = new Date().toISOString();
     for (const p of live) {
       const row = found[/\/pdp\/(\d+)/.exec(p.url)[1]];
-      p.inShowcase = !!row;
+      // A sold-out product is still listed but shows "Unavailable" (stock 0): it can't be attached, so it's left out until it's back.
+      p.soldOut = !!row && /\bUnavailable\b/i.test(row.text);
+      p.inShowcase = !!row && !p.soldOut;
       if (!row) {
         console.log(`${pad(p.id, 32)}NOT in the showcase - add it in the TikTok app`);
+        continue;
+      }
+      if (p.soldOut) {
+        console.log(`${pad(p.id, 32)}SOLD OUT (unavailable in the showcase) - left out until it's back`);
         continue;
       }
       // The showcase price is what buyers are charged: the slides use it. A "was" price is kept only if it's still higher.
@@ -381,7 +390,7 @@ const commands = {
     // Products the last showcase check didn't find are left out until they're added in the TikTok app.
     const all = products().filter((p) => p.status !== "dropped" && (!only || only.includes(p.id)));
     const missing = all.filter((p) => p.inShowcase === false);
-    if (missing.length) console.log(`Not in your showcase, so not planned: ${missing.map((p) => p.id).join(", ")}`);
+    if (missing.length) console.log(`Not in your showcase (or sold out), so not planned: ${missing.map((p) => p.id).join(", ")}`);
     const live = all.filter((p) => p.inShowcase !== false);
     const queues = live.map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted) }));
     const picks = [];
