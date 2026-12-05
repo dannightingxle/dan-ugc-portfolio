@@ -69,6 +69,19 @@ async function clickNear(page, text, anchor, pick = "first") {
   await found[0].el.click();
 }
 
+/** An hour or minute in the time picker. Its lists scroll (with 21:45 showing, 08 is out of sight), so pick the
+    option by name (e.g. "Hours 08") and scroll it into view; fall back to looking near the box. */
+async function pickTime(page, list, value, anchor, pick) {
+  const opt = page.getByRole("listbox", { name: list }).getByRole("option", { name: `${list} ${value}`, exact: true });
+  if (await opt.count()) {
+    await opt.first().scrollIntoViewIfNeeded();
+    await pause(300);
+    await opt.first().click();
+    return;
+  }
+  await clickNear(page, value, anchor, pick);
+}
+
 export async function postSet(product, set, { schedule, go = false } = {}) {
   const files = slideFiles(product, set);
   if (!files.length) throw new Error(`Render ${product.id} first (no slides for set ${set.id}).`);
@@ -187,9 +200,9 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
       const tb = await timeBox.boundingBox();
       await timeBox.click();
       await pause(1200);
-      await clickNear(page, String(when.h).padStart(2, "0"), tb, "left");
+      await pickTime(page, "Hours", String(when.h).padStart(2, "0"), tb, "left");
       await pause(700);
-      await clickNear(page, String(when.mi).padStart(2, "0"), tb, "right");
+      await pickTime(page, "Minutes", String(when.mi).padStart(2, "0"), tb, "right");
       await pause(1200);
       await page.keyboard.press("Escape");
       await pause(800);
