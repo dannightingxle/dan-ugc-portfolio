@@ -409,8 +409,13 @@ const commands = {
     const plan = JSON.parse(readFileSync(args[0], "utf8"));
     const go = Boolean(opts.go);
     let done = 0;
+    const gone = new Set(); // products found missing or sold out this run: their other posts are skipped too
     for (const [i, item] of plan.entries()) {
       const { all, p } = findProduct(item.product);
+      if (gone.has(p.id)) {
+        console.log(`(${i + 1}/${plan.length}) ${p.id} / ${item.set}: skipped (not available).`);
+        continue;
+      }
       const set = p.sets.find((s) => s.id === item.set);
       if (!set) throw new Error(`No set ${item.set} on ${p.id}.`);
       if (set.posted) {
@@ -423,9 +428,10 @@ const commands = {
       try {
         ok = await postSet(p, set, { schedule: item.time, go });
       } catch (e) {
-        // A product that's left the showcase is skipped; anything else (a verification, a page that changed) stops the run.
-        if (!/isn't in your showcase/.test(e.message)) throw e;
+        // A product that's left the showcase or sold out is skipped; anything else (a verification, a page that changed) stops the run.
+        if (!/isn't in your showcase|is unavailable in your showcase/.test(e.message)) throw e;
         console.log(`  skipped: ${e.message}`);
+        gone.add(p.id);
         continue;
       }
       if (!go) {

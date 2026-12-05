@@ -154,6 +154,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     const row = page.locator("tr").filter({ hasText: productId }).first();
     if (!(await row.count())) throw new Error(`${product.brand} ${product.name} (${productId}) isn't in your showcase. Add it in the TikTok app first, then run this again.`);
     const rowText = (await row.innerText()).replace(/\s+/g, " ");
+    if (/\bUnavailable\b/i.test(rowText)) throw new Error(`${product.brand} ${product.name} (${productId}) is unavailable in your showcase (sold out or delisted). Nothing was posted.`);
     const shown = /£\s?([\d.]+)/.exec(rowText)?.[1];
     const slides = priceLine(product);
     if (pricesOnSlides() && shown && slides && !slides.includes(shown)) {
