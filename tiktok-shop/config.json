@@ -17,5 +17,13 @@
     "Last Christmas instrumental",
     "Sleigh Ride sped up"
   ],
-  "priceOnSlides": false
+  "priceOnSlides": false,
+  "flash": {
+    "days": [
+      "2026-12-12"
+    ],
+    "perDay": 3,
+    "minDiscount": 15,
+    "hideAfterHours": 48
+  }
 }

@@ -110,7 +110,12 @@ export function slidesFor(product, set, index) {
 
 /** Whether slides show prices. Off by default: prices change hourly, posts go live hours after they're made and stay
     up for years, and TikTok Shop gives violations for prices that no longer exist. The product link shows the live price. */
-export const pricesOnSlides = () => config().priceOnSlides === true;
+let forced = null;
+export const pricesOnSlides = () => forced ?? config().priceOnSlides === true;
+/** Prices on for this run only (the price lane, which checks them right before posting live). */
+export const forcePrices = (on) => {
+  forced = on;
+};
 
 /** The price line on a slide ("£14.99 ❌ now £4.34 ✅"), or "" when prices are off. */
 export const priceLine = (p) =>

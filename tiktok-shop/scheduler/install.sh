@@ -2,6 +2,7 @@
 # Sets up the Mac's scheduler (launchd) for the TikTok Shop tool:
 #   - every evening at 20:00: node tiktok-shop/shop.mjs nightly  (prices, slides, tomorrow's plan, schedules it)
 #   - Monday at 07:45:        node tiktok-shop/shop.mjs report --email
+#   - 09:05, 12:35, 17:05:    node tiktok-shop/shop.mjs flash --go  (price posts, only on config.json flash.days; does nothing otherwise)
 # If the Mac is asleep at those times, macOS runs the job when it wakes.
 # Logs: tiktok-shop/out/logs/. Run again to update; scheduler/uninstall.sh removes both.
 set -e
@@ -35,4 +36,5 @@ PLIST
 
 plist uk.dansdailydeals.nightly "nightly" "<dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>"
 plist uk.dansdailydeals.report "report --email" "<dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>"
+plist uk.dansdailydeals.flash "flash --go" "<array><dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>5</integer></dict><dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>35</integer></dict><dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>5</integer></dict></array>"
 echo "Done. Node: $NODE, repo: $REPO"

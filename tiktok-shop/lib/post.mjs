@@ -250,3 +250,80 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     else await detach();
   }
 }
+
+/** Set one post to "Only me": TikTok Studio, Posts, search its caption, the row's Privacy menu. Checks the row says
+    "Only me" afterwards. Without `go` it opens the menu, saves a screenshot and closes it, changing nothing. */
+export async function hidePost(caption, { go = true } = {}) {
+  const norm = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  const { page, close, detach } = await openChrome();
+  page.on("dialog", (d) => d.accept().catch(() => {}));
+  let ok = false;
+  try {
+    await page.goto("https://www.tiktok.com/", { waitUntil: "domcontentloaded" });
+    await pause(2500);
+    await checkAccount(page, config().handle);
+    const find = async () => {
+      await page.goto("https://www.tiktok.com/tiktokstudio/content", { waitUntil: "domcontentloaded" });
+      await pause(5000);
+      const search = page.getByPlaceholder("Search for post description");
+      await search.fill(caption.split("#")[0].trim().slice(0, 60));
+      await page.keyboard.press("Enter");
+      await pause(4000);
+      const links = page.locator('a[href*="/video/"]');
+      for (let i = 0; i < (await links.count()); i++) {
+        const l = links.nth(i);
+        if (norm(await l.innerText().catch(() => "")) === norm(caption) || norm(await l.getAttribute("aria-label").catch(() => "")) === norm(caption)) return l.getAttribute("href");
+      }
+      // TikTok shortens long captions in the list: fall back to the start of it, if only one post matches.
+      const start = norm(caption).slice(0, 40);
+      const hits = [];
+      for (let i = 0; i < (await links.count()); i++) if (norm(await links.nth(i).innerText().catch(() => "")).startsWith(start)) hits.push(links.nth(i));
+      if (hits.length === 1) return hits[0].getAttribute("href");
+      throw new Error(hits.length ? `${hits.length} posts start "${start}" - not sure which` : `couldn't find the post "${caption}" in TikTok Studio`);
+    };
+    const privacy = /^(Public|Everyone|Friends|Followers|Only me)\b/;
+    // The post's row: the innermost block holding both its link and a Privacy button (found by the link's address,
+    // since a locator inside `has` is matched within each block).
+    const linkTo = (href) => page.locator(`a[href="${href}"]`);
+    const rowOf = (href) => page.locator("div").filter({ has: linkTo(href) }).filter({ has: page.getByRole("button", { name: privacy }) }).last();
+    let href = await find();
+    let link = linkTo(href).first();
+    let row = rowOf(href);
+    await link.hover();
+    await pause(1200);
+    const button = row.getByRole("button", { name: privacy }).first();
+    if (/^Only me/.test(await button.innerText())) {
+      ok = true;
+      return console.log(`Already Only me: "${caption}"`);
+    }
+    await button.click();
+    await pause(1500);
+    await snap(page, "hide-menu");
+    const choice = page.getByRole("option", { name: /Only me/ }).or(page.getByRole("menuitem", { name: /Only me/ })).or(page.getByText("Only me", { exact: true }));
+    if (!(await choice.count())) throw new Error(`no "Only me" in the post's Privacy menu - see the hide-menu screenshot in tiktok-shop/out/browser/`);
+    if (!go) {
+      await page.keyboard.press("Escape");
+      ok = true;
+      return console.log(`Test: the Privacy menu has "Only me" (screenshot saved). Nothing changed.`);
+    }
+    await choice.last().click();
+    await pause(2500);
+    // Some changes ask to confirm.
+    const confirm = page.getByRole("button", { name: /^(Confirm|OK|Change|Save)$/ });
+    if (await confirm.count()) {
+      await confirm.last().click();
+      await pause(2500);
+    }
+    await snap(page, "hide-done");
+    href = await find();
+    row = rowOf(href);
+    if (!/^Only me/.test(await row.getByRole("button", { name: privacy }).first().innerText().catch(() => ""))) {
+      await snap(page, "hide-check");
+      throw new Error(`TikTok still doesn't show "Only me" for "${caption}"`);
+    }
+    ok = true;
+  } finally {
+    if (ok) await close();
+    else await detach();
+  }
+}

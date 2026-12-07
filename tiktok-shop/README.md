@@ -68,6 +68,7 @@ Screenshots of every step are saved in `out/browser/`. If TikTok asks for a veri
 `tiktok-shop/scheduler/install.sh` (run once on the Mac, from `~/dansdailydeals`) adds two jobs to macOS's scheduler:
 
 - **Every evening at 20:00 - `nightly`**: reads the showcase prices, renders every set still to post, plans tomorrow (`perDay` posts, 08:00-21:30, round-robin) and schedules them. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
+- **Sale days, 09:05 / 12:35 / 17:05 - `flash --go`**: one live price post each, only on `flash.days` (see the price lane below). Other days it does nothing.
 - **Monday 07:45 - `report --email`**: the last 7 days by product and format, top and weakest posts, and what to do next. Saved to `out/reports/`. Then open Claude and say "Monday review".
 
 The Mac has to be on (asleep is fine - the job runs when it wakes) with the tool's Chrome window logged in. Logs: `out/logs/`. `scheduler/uninstall.sh` removes both jobs.
@@ -153,5 +154,13 @@ What we've learnt from the accounts doing it (Nov 2026):
 - **Captions:** a few words at most. Hashtags: brand, product type, the moment.
 
 **No prices on slides (default, `"priceOnSlides": false` in config.json).** Prices on TikTok Shop change by the hour (Krispy Kreme whey went £14.49 → £16.99 in an hour on 3 Dec), posts are scheduled hours ahead and stay up for years, and TikTok Shop gives violations for prices that no longer exist (Dan has had them on two-year-old videos). The product link shows the live price. So: no £, no "x% off", no "on sale"/"lowest price"/"voucher" claims in slide text or captions. `{price}` in a slide is dropped (or becomes "link below 👇👇"). Set `priceOnSlides` to true only for a post going up straight away, and then the price is checked against the showcase before posting.
+
+**The price lane (sale days only).** Price posts ("Someone's f\*cked up the price 😭", "£19 ❌ now £12.78 ✅") are sets with `"lane": "flash"`. They are never planned or scheduled ahead: on a day listed in `config.json` → `flash.days` (UK date; 12.12 to start), the scheduler runs `flash --go` at 09:05, 12:35 and 17:05, and each run posts at most one, live:
+- fresh prices for the products with price sets (the shop page for the "was" price, then the showcase for what buyers pay and whether it's in stock);
+- only a product at least `flash.minDiscount`% off (15) - no real discount, no price post;
+- the product with the fewest price posts that day, biggest discount first; at most `flash.perDay` (3) a day;
+- the slides drawn with that price, and checked against the showcase again as it posts;
+- after `flash.hideAfterHours` (48) the nightly run sets it to "Only me" (`hide`). If it can't, it notifies and emails which posts to switch by hand.
+Urgency lines that can't go out of date only ("Order soon for Christmas"), never "almost sold out". On any other day `flash` does nothing. `hide --test "<caption>"` opens a post's Privacy menu and closes it again, changing nothing.
 
 **Keep the account safe:** don't say it's sold out, a pricing mistake or ending when it isn't (TikTok Shop gives violation points for misleading content, and the ASA can act). Our own reaction photos are safer than celebrity stills. Brand product photos are fine for affiliates; other creators' photos aren't. Use a dedicated shop account so the volume doesn't touch the main UGC account. This peaks Black Friday → Christmas.

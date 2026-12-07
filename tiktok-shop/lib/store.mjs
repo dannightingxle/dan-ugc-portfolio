@@ -37,7 +37,8 @@ export const config = () => ({ ...DEFAULT_CONFIG, ...read("config.json", {}) });
    their sets are edited, and travels between machines through git. */
 const LOCAL = "local-state.json";
 const PRICE_FIELDS = ["price", "wasPrice", "priceCheckedAt"];
-const SET_FIELDS = ["rendered", "posted"];
+// hideAt / hidden: a price post (the flash lane) and when it goes, or went, to "Only me".
+const SET_FIELDS = ["rendered", "posted", "hideAt", "hidden"];
 
 export function products() {
   const base = read("products.json", []);
@@ -77,7 +78,8 @@ export function saveProducts(list, { edit = false } = {}) {
   write(LOCAL, state);
   // inShowcase and soldOut come from the showcase check: local state, not product data.
   const clean = (p) => Object.fromEntries(Object.entries(p).filter(([key]) => key !== "inShowcase" && key !== "soldOut"));
-  if (edit) write("products.json", list.map((p) => ({ ...clean(p), sets: (p.sets ?? []).map((s) => ({ ...s, rendered: null, posted: null })) })));
+  const cleanSet = (s) => Object.fromEntries(Object.entries(s).filter(([key]) => !SET_FIELDS.includes(key)));
+  if (edit) write("products.json", list.map((p) => ({ ...clean(p), sets: (p.sets ?? []).map((s) => ({ ...cleanSet(s), rendered: null, posted: null })) })));
 }
 export const saveData = (name, data) => write(`data/${name}`, data);
 export const readData = (name) => read(`data/${name}`, null);

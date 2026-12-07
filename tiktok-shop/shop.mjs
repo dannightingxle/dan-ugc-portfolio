@@ -13,7 +13,9 @@
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
    report     the weekly report (last 7 days, by product and format):  report [--email] [--days 7]
-   nightly    the whole evening run, for the Mac's scheduler: showcase, render, plan tomorrow, schedule it
+   nightly    the whole evening run, for the Mac's scheduler: hide old price posts, showcase, render, plan tomorrow, schedule it
+   flash      the price lane, on sale days only (config.json flash.days): post one price set live now  [--go] [--force]
+   hide       set price posts past their 48 hours to "Only me" in TikTok Studio  [--test "<caption>"]
    showcase   check every live product is in the TikTok showcase and take its price from there (on the Mac)
    login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
@@ -207,7 +209,8 @@ const commands = {
 
   async prices() {
     const all = products();
-    const live = all.filter((p) => p.status !== "dropped" && /\/pdp\/(\d+)/.test(p.url));
+    const only = opts.products ? list(opts.products) : null;
+    const live = all.filter((p) => p.status !== "dropped" && /\/pdp\/(\d+)/.test(p.url) && (!only || only.includes(p.id)));
     const ids = live.map((p) => /\/pdp\/(\d+)/.exec(p.url)[1]);
     const read = (list) => runActor("harshmaur/tiktok-shop-scraper", { startUrls: list, market: "gb", scrapeProductDetails: true }, 240);
     const items = await source(() => read(ids));
@@ -260,10 +263,15 @@ const commands = {
       await fn();
     };
     try {
+      // Price posts past their 48 hours go to "Only me" first; if that fails it says so but the night carries on.
+      await step("hide", () => commands.hide()).catch(async (e) => {
+        notify(`Couldn't hide price posts: ${e.message}`);
+        await sendEmail("TikTok Shop: price posts to hide", `Couldn't set price posts to Only me: ${e.message}`).catch(() => {});
+      });
       await step("showcase", () => commands.showcase());
-      // Fresh slides for every set still to post (a day's files live in out/<date>-<product>/).
+      // Fresh slides for every set still to post (a day's files live in out/<date>-<product>/). Price sets are drawn by flash, on the day.
       for (const p of products().filter((x) => x.status !== "dropped")) {
-        const todo = (p.sets ?? []).filter((x) => !x.posted).map((x) => x.id);
+        const todo = (p.sets ?? []).filter((x) => !x.posted && x.lane !== "flash").map((x) => x.id);
         if (!todo.length) continue;
         args.length = 0;
         args.push(p.id);
@@ -282,7 +290,7 @@ const commands = {
       const inPlan = new Set(plan.map((x) => `${x.product}/${x.set}`));
       const left = products()
         .filter((x) => x.status !== "dropped")
-        .reduce((t, x) => t + (x.sets ?? []).filter((y) => !y.posted && !inPlan.has(`${x.id}/${y.id}`)).length, 0);
+        .reduce((t, x) => t + (x.sets ?? []).filter((y) => !y.posted && y.lane !== "flash" && !inPlan.has(`${x.id}/${y.id}`)).length, 0);
       if (planned < config().perDay || left < config().perDay * 2) {
         const msg = `Running low on posts: ${planned} planned for ${tomorrow}, ${left} unposted sets left after that. Open Claude and ask for more sets.`;
         notify(msg);
@@ -392,7 +400,8 @@ const commands = {
     const missing = all.filter((p) => p.inShowcase === false);
     if (missing.length) console.log(`Not in your showcase (or sold out), so not planned: ${missing.map((p) => p.id).join(", ")}`);
     const live = all.filter((p) => p.inShowcase !== false);
-    const queues = live.map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted) }));
+    // Price sets (lane "flash") are never scheduled ahead: flash posts them live on sale days.
+    const queues = live.map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted && s.lane !== "flash") }));
     const picks = [];
     while (picks.length < per && queues.some((q) => q.sets.length))
       for (const q of queues) if (q.sets.length && picks.length < per) picks.push({ product: q.p.id, set: q.sets.shift().id });
@@ -456,6 +465,84 @@ const commands = {
       if (i < plan.length - 1) await new Promise((r) => setTimeout(r, 40_000 + Math.random() * 50_000));
     }
     console.log(`Scheduled ${done} of ${plan.length}.`);
+  },
+
+  /** The price lane. On a sale day (config.json flash.days, UK date) post ONE price set live, now: only for a product
+      with a real discount (flash.minDiscount %, default 15), its price read fresh from TikTok Shop and the showcase just
+      before, and checked again against the showcase as it posts. At most flash.perDay a day. The scheduler runs it a
+      few times a day; on other days it does nothing. Each goes to "Only me" after flash.hideAfterHours (hide). */
+  async flash() {
+    const f = config().flash ?? {};
+    const londonDay = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+    const day = londonDay(Date.now());
+    if (!(f.days ?? []).includes(day) && !opts.force) return console.log(`${day} isn't a sale day (config.json flash.days) - nothing to do.`);
+    const flashSets = (p) => (p.sets ?? []).filter((s) => s.lane === "flash");
+    const doneToday = products().flatMap((p) => flashSets(p).filter((s) => s.posted && londonDay(s.posted) === day));
+    if (doneToday.length >= (f.perDay ?? 3) && !opts.force) return console.log(`Already ${doneToday.length} price posts today (flash.perDay).`);
+    const cands = products().filter((p) => p.status !== "dropped" && p.inShowcase !== false && flashSets(p).some((s) => !s.posted));
+    if (!cands.length) return console.log("No unposted price sets (lane \"flash\") for live products.");
+    // Fresh prices: the shop page (for the "was" price), then the showcase (what buyers pay, and whether it's in stock).
+    opts.products = cands.map((p) => p.id).join(",");
+    console.log("\n== prices");
+    await commands.prices();
+    console.log("\n== showcase");
+    await commands.showcase();
+    const num = (s) => Number(String(s ?? "").replace(/[^\d.]/g, "")) || 0;
+    const off = (p) => (num(p.wasPrice) > num(p.price) && num(p.price) && !/^from/.test(p.price) ? Math.round((1 - num(p.price) / num(p.wasPrice)) * 100) : 0);
+    const min = f.minDiscount ?? 15;
+    const all = products();
+    const ready = all
+      .filter((p) => cands.some((c) => c.id === p.id) && p.inShowcase !== false && off(p) >= min)
+      // The product with the fewest price posts today, then the biggest discount.
+      .map((p) => ({ p, n: doneToday.filter((s) => flashSets(p).includes(s)).length, off: off(p) }))
+      .sort((a, b) => a.n - b.n || b.off - a.off);
+    if (!ready.length) {
+      const why = all.filter((p) => cands.some((c) => c.id === p.id)).map((p) => `${p.id} ${p.price || "?"}${p.wasPrice ? ` (was ${p.wasPrice})` : ""}`);
+      return console.log(`Nothing ${min}%+ off right now, so no price post: ${why.join(", ")}`);
+    }
+    const { p } = ready[0];
+    const set = flashSets(p).find((s) => !s.posted);
+    const { forcePrices, renderSets, priceLine } = await import("./lib/render.mjs");
+    forcePrices(true);
+    console.log(`\n== ${p.id} / ${set.id}: ${priceLine(p)} (${off(p)}% off)`);
+    await renderSets(p, [set], join(ROOT, "out", `${today()}-${p.id}`));
+    const { postSet } = await import("./lib/post.mjs");
+    const ok = await postSet(p, set, { go: Boolean(opts.go) });
+    if (!ok) return;
+    const now = Date.now();
+    set.rendered = new Date(now).toISOString();
+    set.posted = new Date(now).toISOString();
+    set.hideAt = new Date(now + (f.hideAfterHours ?? 48) * 3600e3).toISOString();
+    saveProducts(all);
+    const when = new Date(set.hideAt).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", hour: "2-digit", minute: "2-digit" });
+    notify(`Price post live: ${p.brand} ${p.name}, ${priceLine(p)}. Goes to Only me ${when}.`);
+  },
+
+  /** Price posts past their hideAt go to "Only me" (TikTok Studio, Posts, the post's Privacy menu). With --test "<caption>"
+      it opens that post's Privacy menu, saves a screenshot and closes it again, changing nothing. */
+  async hide() {
+    const { hidePost } = await import("./lib/post.mjs");
+    if (opts.test) return hidePost(String(opts.test), { go: false });
+    const { captionOf } = await import("./lib/render.mjs");
+    const all = products();
+    const due = all.flatMap((p) => (p.sets ?? []).filter((s) => s.hideAt && !s.hidden && Date.parse(s.hideAt) <= Date.now()).map((s) => ({ p, s })));
+    if (!due.length) return console.log("No price posts due to hide.");
+    const failed = [];
+    for (const { p, s } of due) {
+      try {
+        await hidePost(captionOf(s));
+        s.hidden = new Date().toISOString();
+        saveProducts(all);
+        console.log(`Only me now: ${p.id} / ${s.id}`);
+      } catch (e) {
+        failed.push(`${p.brand} ${p.name} ("${s.caption}"): ${e.message}`);
+      }
+    }
+    if (failed.length) {
+      const msg = `Set these price posts to Only me by hand (TikTok Studio, Posts, Privacy): ${failed.join(" | ")}`;
+      notify(msg);
+      await sendEmail("TikTok Shop: price posts to hide", msg).catch(() => {});
+    }
   },
 
   async posted() {

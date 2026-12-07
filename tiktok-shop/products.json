@@ -1148,6 +1148,74 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "kz9saj",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 Myprotein Impact Whey Krispy Kreme Original Glazed",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "wsx9xr",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on the Krispy Kreme protein 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Doughnut protein for less 🍩 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 Myprotein Impact Whey Krispy Kreme Original Glazed",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
     "priceCheckedAt": "2026-12-02T21:38:46.339Z"
@@ -2038,6 +2106,74 @@
           "neutonic",
           "focuspouches",
           "worklife"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "vihr1j",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 Neutonic Focus Pouches 5 Pack",
+        "hashtags": [
+          "neutonic",
+          "focuspouches",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "982j1x",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on Neutonic pouches 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Focus pouches for less 🧠 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 Neutonic Focus Pouches 5 Pack",
+        "hashtags": [
+          "neutonic",
+          "focuspouches",
+          "1212sale",
+          "tiktokshopdeals"
         ],
         "rendered": null,
         "posted": null
@@ -3102,6 +3238,74 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "s5ll38",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 PS5 Controller Power Bank",
+        "hashtags": [
+          "ps5",
+          "ps5accessories",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "dm0qnq",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on the PS5 charging pack 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "No more dead controllers 🎮 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 PS5 Controller Power Bank",
+        "hashtags": [
+          "ps5",
+          "ps5accessories",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
     "priceCheckedAt": "2026-12-02T21:38:46.339Z"
@@ -4014,6 +4218,74 @@
           "plouise",
           "whatatreat",
           "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "g8ogtb",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 P.Louise What A Treat! Christmas Gift Set",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "8p71n5",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on the P.Louise gift set 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Her present, cheaper 🎁 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 P.Louise What A Treat! Christmas Gift Set",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "1212sale",
+          "tiktokshopdeals"
         ],
         "rendered": null,
         "posted": null
@@ -5193,6 +5465,74 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "afrlo7",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 medicube PDRN Glow Essentials Kit",
+        "hashtags": [
+          "medicube",
+          "kbeauty",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "dy510a",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on the medicube PDRN kit 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "The gift set everyone wants 🎀 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 medicube PDRN Glow Essentials Kit",
+        "hashtags": [
+          "medicube",
+          "kbeauty",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ]
   },
@@ -5498,6 +5838,74 @@
           "tattyteddy",
           "mummy",
           "christmasgift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "3ay245",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 Tatty Teddy I Love You Mummy To The Moon & Back Book",
+        "hashtags": [
+          "tattyteddy",
+          "mummy",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "q2pwih",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on the Tatty Teddy mummy book 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Mum's present sorted 💕 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 Tatty Teddy I Love You Mummy To The Moon & Back Book",
+        "hashtags": [
+          "tattyteddy",
+          "mummy",
+          "1212sale",
+          "tiktokshopdeals"
         ],
         "rendered": null,
         "posted": null
@@ -5821,6 +6229,74 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "9wkx08",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 medicube PDRN Pink Collagen Gel Mask",
+        "hashtags": [
+          "medicube",
+          "kbeauty",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "zdfsmi",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on the medicube pink masks 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Pink gel masks for less 🎀 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 medicube PDRN Pink Collagen Gel Mask",
+        "hashtags": [
+          "medicube",
+          "kbeauty",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ]
   },
@@ -6139,6 +6615,74 @@
           "medicube",
           "giftformum",
           "giftforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "yycp0v",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 76
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Someone's messed up the price 😭 medicube PDRN Collagen Gua Sha Neck Cream",
+        "hashtags": [
+          "medicube",
+          "guasha",
+          "1212sale",
+          "tiktokshopdeals"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "pw4uh2",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "12.12 price drop on the medicube neck cream 😳",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Gua sha neck cream for less 🎀 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 price drop 😳 medicube PDRN Collagen Gua Sha Neck Cream",
+        "hashtags": [
+          "medicube",
+          "guasha",
+          "1212sale",
+          "tiktokshopdeals"
         ],
         "rendered": null,
         "posted": null
