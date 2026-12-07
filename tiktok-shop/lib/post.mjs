@@ -251,8 +251,8 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
   }
 }
 
-/** Set one post to "Only me": TikTok Studio, Posts, search its caption, the row's Privacy menu. Checks the row says
-    "Only me" afterwards. Without `go` it opens the menu, saves a screenshot and closes it, changing nothing. */
+/** Set one post to "Only me" (Studio calls it "Private"): TikTok Studio, Posts, its row's Privacy menu. Checks the row says
+    "Private" afterwards. Without `go` it opens the menu, saves a screenshot and closes it, changing nothing. */
 export async function hidePost(caption, { go = true } = {}) {
   const norm = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
   const { page, close, detach } = await openChrome();
@@ -281,7 +281,9 @@ export async function hidePost(caption, { go = true } = {}) {
       if (hits.length === 1) return hits[0].getAttribute("href");
       throw new Error(hits.length ? `${hits.length} posts start "${start}" - not sure which` : `couldn't find the post "${caption}" in TikTok Studio`);
     };
-    const privacy = /^(Public|Everyone|Friends|Followers|Only me)\b/;
+    // TikTok Studio's Privacy menu: Public / Friends / Private ("Private" is what the app calls "Only me").
+    const privacy = /^(Public|Everyone|Friends|Followers|Only me|Private)\b/;
+    const hidden = /^(Only me|Private)\b/;
     // The post's row: the innermost block holding both its link and a Privacy button (found by the link's address,
     // since a locator inside `has` is matched within each block).
     const linkTo = (href) => page.locator(`a[href="${href}"]`);
@@ -292,19 +294,22 @@ export async function hidePost(caption, { go = true } = {}) {
     await link.hover();
     await pause(1200);
     const button = row.getByRole("button", { name: privacy }).first();
-    if (/^Only me/.test(await button.innerText())) {
+    if (hidden.test(await button.innerText())) {
       ok = true;
-      return console.log(`Already Only me: "${caption}"`);
+      return console.log(`Already private: "${caption}"`);
     }
     await button.click();
     await pause(1500);
     await snap(page, "hide-menu");
-    const choice = page.getByRole("option", { name: /Only me/ }).or(page.getByRole("menuitem", { name: /Only me/ })).or(page.getByText("Only me", { exact: true }));
-    if (!(await choice.count())) throw new Error(`no "Only me" in the post's Privacy menu - see the hide-menu screenshot in tiktok-shop/out/browser/`);
+    const choice = page.getByRole("dialog").getByText(/^(Private|Only me)$/);
+    if (!(await choice.count())) {
+      await page.keyboard.press("Escape");
+      throw new Error(`no "Private" in the post's Privacy menu - see the hide-menu screenshot in tiktok-shop/out/browser/`);
+    }
     if (!go) {
       await page.keyboard.press("Escape");
       ok = true;
-      return console.log(`Test: the Privacy menu has "Only me" (screenshot saved). Nothing changed.`);
+      return console.log(`Test: the post's Privacy menu has "${await choice.first().innerText()}" (screenshot saved). Nothing changed.`);
     }
     await choice.last().click();
     await pause(2500);
@@ -317,9 +322,9 @@ export async function hidePost(caption, { go = true } = {}) {
     await snap(page, "hide-done");
     href = await find();
     row = rowOf(href);
-    if (!/^Only me/.test(await row.getByRole("button", { name: privacy }).first().innerText().catch(() => ""))) {
+    if (!hidden.test(await row.getByRole("button", { name: privacy }).first().innerText().catch(() => ""))) {
       await snap(page, "hide-check");
-      throw new Error(`TikTok still doesn't show "Only me" for "${caption}"`);
+      throw new Error(`TikTok still doesn't show "Private" for "${caption}"`);
     }
     ok = true;
   } finally {
