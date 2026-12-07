@@ -25,9 +25,27 @@ async function running() {
   }
 }
 
-/** Open the tool's Chrome at a page, unless it's already open. Returns true if it started it. */
+/** How many tabs the tool's Chrome has open. */
+async function tabs() {
+  try {
+    return (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).filter((t) => t.type === "page").length;
+  } catch {
+    return 0;
+  }
+}
+
+/** Open the tool's Chrome at a page, unless it's already open. Returns true if it started it. If Chrome is running but
+    its window was closed (on a Mac it keeps running with no window, and then refuses connections with "Browser context
+    management is not supported"), opens a window in it again. */
 export async function startChrome(url = "https://www.tiktok.com/") {
-  if (await running()) return false;
+  if (await running()) {
+    if (!(await tabs())) {
+      spawn(CHROME, [`--user-data-dir=${PROFILE}`, url], { detached: true, stdio: "ignore" }).unref();
+      for (let i = 0; i < 40 && !(await tabs()); i++) await new Promise((r) => setTimeout(r, 250));
+      await new Promise((r) => setTimeout(r, 1500));
+    }
+    return false;
+  }
   mkdirSync(PROFILE, { recursive: true });
   spawn(CHROME, [`--user-data-dir=${PROFILE}`, `--remote-debugging-port=${PORT}`, "--no-first-run", "--no-default-browser-check", url], { detached: true, stdio: "ignore" }).unref();
   for (let i = 0; i < 60 && !(await running()); i++) await new Promise((r) => setTimeout(r, 250));
