@@ -7,7 +7,7 @@ Affiliate slideshows for TikTok Shop UK, made in bulk from code. Separate from C
 - **render** - draws each set as 1080x1920 slides in TikTok Sans (white text, black outline), with the price circled, a slightly different crop per set, and writes a zip, `captions.txt` and a preview sheet.
 - **results** - our own account's posts by product, with what to do next (make more / keep going / drop).
 
-- **post / nightly** - schedules the posts through TikTok Studio in Chrome on Dan's Mac, every evening for the next day, with a weekly report by email (see below).
+- **post / nightly** - schedules the posts through TikTok Studio in Chrome on Dan's Mac, every night at 02:30 for that day, with a weekly report by email (see below).
 
 ## How we work it (Dan + Claude)
 
@@ -67,7 +67,7 @@ Screenshots of every step are saved in `out/browser/`. If TikTok asks for a veri
 
 `tiktok-shop/scheduler/install.sh` (run once on the Mac, from `~/dansdailydeals`) adds two jobs to macOS's scheduler:
 
-- **Every evening at 20:00 - `nightly`**: reads the showcase prices, renders every set still to post, plans tomorrow (`perDay` posts, 08:00-21:30, round-robin) and schedules them. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
+- **Every night at 02:30 - `nightly`**: reads the showcase prices, renders every set still to post, plans that day (`perDay` posts, 08:00-21:30, round-robin) and schedules them. Overnight, so the tool's Chrome doesn't pop up while Dan's using the Mac. If the Mac was asleep, macOS runs it on waking: before noon it still plans that day, starting 40 minutes on; run after noon (by hand) it plans tomorrow. Slots less than 20 minutes away are skipped. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
 - **Sale days, 09:05 / 12:35 / 17:05 - `flash --go`**: one live price post each, only on `flash.days` (see the price lane below). Other days it does nothing.
 - **Monday 07:45 - `report --email`**: the last 7 days by product and format, top and weakest posts, and what to do next. Saved to `out/reports/`. Then open Claude and say "Monday review".
 

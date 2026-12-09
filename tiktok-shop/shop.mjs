@@ -13,7 +13,7 @@
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
    report     the weekly report (last 7 days, by product and format):  report [--email] [--days 7]
-   nightly    the whole evening run, for the Mac's scheduler: hide old price posts, showcase, render, plan tomorrow, schedule it
+   nightly    the overnight run (02:30), for the Mac's scheduler: hide old price posts, showcase, render, plan the day, schedule it
    flash      the price lane, on sale days only (config.json flash.days): post one price set live now  [--go] [--force]
    hide       set price posts past their 48 hours to "Only me" in TikTok Studio  [--test "<caption>"]
    showcase   check every live product is in the TikTok showcase and take its price from there (on the Mac)
@@ -57,6 +57,16 @@ async function sendEmail(subject, text, html) {
   if (!to) return console.log("(No REPORT_EMAIL in tiktok-shop/.env - not emailed.)");
   await runActor("apify/send-mail", { to, subject, text, ...(html ? { html } : {}) }, 120);
   console.log(`Emailed ${to}.`);
+}
+
+/** "YYYY-MM-DD HH:MM" in UK time, `ms` from now (plan times are written this way, so they compare as text). */
+function londonStamp(ms = 0) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(Date.now() + ms))
+      .map((x) => [x.type, x.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
 }
 
 const list = (v) => (typeof v === "string" ? v.split(",").map((x) => x.trim()).filter(Boolean) : []);
@@ -257,7 +267,13 @@ const commands = {
 
   async nightly() {
     // Tomorrow, UK time.
-    const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+    // The day to schedule, UK time. Run before noon (the 02:30 job, or a Mac that slept through it and runs it on
+    // waking) it's today, starting no sooner than 40 minutes from now; run later (by hand, in the evening) it's tomorrow.
+    const now = londonStamp();
+    const sameDay = Number(now.slice(11, 13)) < 12;
+    const tomorrow = sameDay ? now.slice(0, 10) : londonStamp(864e5).slice(0, 10);
+    const soonest = londonStamp(40 * 60e3).slice(11);
+    const startAt = sameDay && soonest > "08:00" ? soonest : "08:00"; // plan rounds to 5-minute steps
     const step = async (name, fn) => {
       console.log(`\n== ${name}`);
       await fn();
@@ -281,6 +297,7 @@ const commands = {
       args.length = 0;
       args.push(tomorrow);
       opts.per = config().perDay;
+      opts.from = startAt;
       // Re-running (after a verification, say) keeps the day's plan; already-scheduled posts are skipped.
       const { readFileSync, existsSync } = await import("node:fs");
       if (existsSync(join(ROOT, "plans", `${tomorrow}.json`))) console.log(`\n== plans/${tomorrow}.json already exists - using it`);
@@ -304,7 +321,7 @@ const commands = {
       const names = (list) => list.map((x) => `${x.brand} ${x.name}`.trim()).join(", ");
       const missing = off.filter((x) => !x.soldOut);
       const soldOut = off.filter((x) => x.soldOut);
-      notify(`Tomorrow's posts are scheduled (${tomorrow}).${missing.length ? ` Add to your showcase: ${names(missing)}.` : ""}${soldOut.length ? ` Sold out, left out: ${names(soldOut)}.` : ""}`);
+      notify(`Posts scheduled for ${tomorrow}.${missing.length ? ` Add to your showcase: ${names(missing)}.` : ""}${soldOut.length ? ` Sold out, left out: ${names(soldOut)}.` : ""}`);
     } catch (e) {
       const msg = `The nightly run stopped: ${e.message}`;
       console.error(msg);
@@ -438,6 +455,11 @@ const commands = {
       if (!set) throw new Error(`No set ${item.set} on ${p.id}.`);
       if (set.posted) {
         console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id}: already posted, skipping.`);
+        continue;
+      }
+      // TikTok schedules 15+ minutes ahead: a slot that's too close (a late or re-run) is skipped.
+      if (item.time < londonStamp(20 * 60e3)) {
+        console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id}: ${item.time} is too soon or past, skipping.`);
         continue;
       }
       console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id} for ${item.time}…`);
