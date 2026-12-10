@@ -12,7 +12,7 @@
     ],
     "commission": 12,
     "status": "testing",
-    "notes": "5 Dec: from @shoppytokky2 (his 580k post was a medicube mini gift kit). Finder: ~$323k video sales in 7 days, 83k sold, 12%. Mini 5-step skincare kit in a gift box, ~£22.",
+    "notes": "5 Dec: from @shoppytokky2 (his 580k post was a medicube mini gift kit). Finder: ~$323k video sales in 7 days, 83k sold, 12%. Mini 5-step skincare kit in a gift box, ~£22. 10 Dec: sold out, not in @deals.with.dan showcase.",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -801,7 +801,7 @@
     ],
     "commission": 10,
     "status": "testing",
-    "notes": "5 Dec: from @shoppytokky2 (89k and 44k views on 4 Dec, after the sales). Finder: ~$41k video sales in 7 days, 7k sold, 10%. Gift book 'from the baby', ~£17.",
+    "notes": "5 Dec: from @shoppytokky2 (89k and 44k views on 4 Dec, after the sales). Finder: ~$41k video sales in 7 days, 7k sold, 10%. Gift book 'from the baby', ~£17. 10 Dec: sold out, not in @deals.with.dan showcase.",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -1046,6 +1046,529 @@
           "mummy",
           "firstchristmas",
           "giftsformum"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "plouise-8-piece-gift-set",
+    "brand": "P.Louise",
+    "name": "There's No Time Like The Present 8-Piece Beauty Gift Set",
+    "url": "https://shop.tiktok.com/gb/pdp/1729946042319411936",
+    "price": "",
+    "wasPrice": "",
+    "forWho": "her",
+    "hashtags": [
+      "plouise"
+    ],
+    "status": "testing",
+    "notes": "10 Dec: #1 UK gift set by video sales on 2 Dec (843 sold that day). Added to @deals.with.dan showcase 10 Dec.",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/plouise-8-piece-gift-set/photo-1.jpg",
+      "assets/plouise-8-piece-gift-set/photo-2.jpg",
+      "assets/plouise-8-piece-gift-set/photo-3.jpg"
+    ],
+    "linkName": "There's No Time Like The Present 8-Piece Beauty Gift Set",
+    "sets": [
+      {
+        "id": "s53qug",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "The gift set every makeup girl is hoping for 🎄",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "8 P.Louise favourites in one box 🎁",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "There's No Time Like The Present ✨",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "the one 🎄",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "christmasgift"
+        ]
+      },
+      {
+        "id": "h9vhbw",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Sending this to him with no context 🙂",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "P.Louise 8-piece gift set 🎀",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "He'll figure it out 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "no context needed",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "christmasgift"
+        ]
+      },
+      {
+        "id": "qykswq",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "If your girlfriend loves P.Louise…",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "…this is your Christmas sorted 🎁",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "8-piece beauty gift set 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "lads, you're welcome",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "christmasgift"
+        ]
+      },
+      {
+        "id": "m3j2lh",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Me buying this 'for my sister' 🤭",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "8 pieces. One box. 🎁",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "P.Louise There's No Time Like The Present ✨",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "for my sister… obviously",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "christmasgift"
+        ]
+      },
+      {
+        "id": "i9i6sl",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Christmas morning but make it glam ✨",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "P.Louise 8-piece gift set 🎄",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Already gift boxed 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "christmas glam",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "christmasgift"
+        ]
+      },
+      {
+        "id": "i6dvci",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Babe 💕",
+              "time": "21:07",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "give me ONE idea for your present"
+                },
+                {
+                  "me": true,
+                  "text": "P.Louise"
+                },
+                {
+                  "me": true,
+                  "text": "the 8 piece one 🎀"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "P.Louise 8-piece gift set 🎀",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "There's No Time Like The Present 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "hint dropped 👀",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "christmasgift"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crystal-xl-lip-oil-gift-set",
+    "brand": "Crystal XL",
+    "name": "Stay Shining Lip Oil PR Gift Set",
+    "url": "https://shop.tiktok.com/gb/pdp/1729946039510473440",
+    "price": "",
+    "wasPrice": "",
+    "forWho": "her",
+    "hashtags": [
+      "crystalxl"
+    ],
+    "status": "testing",
+    "notes": "10 Dec: #4 UK gift set by video sales on 2 Dec (606 sold that day). Added to @deals.with.dan showcase 10 Dec.",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/crystal-xl-lip-oil-gift-set/photo-1.jpg",
+      "assets/crystal-xl-lip-oil-gift-set/photo-2.jpg",
+      "assets/crystal-xl-lip-oil-gift-set/photo-3.jpg"
+    ],
+    "linkName": "Stay Shining Lip Oil PR Gift Set",
+    "sets": [
+      {
+        "id": "74ep4b",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "The lip oil set every girl wants in her stocking 💋",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Crystal XL Stay Shining ✨",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "The PR gift set 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "stocking sorted 💋",
+        "hashtags": [
+          "crystalxl",
+          "lipoil",
+          "giftsforher",
+          "stockingfiller"
+        ]
+      },
+      {
+        "id": "si9k5r",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "POV: you got the PR box without being an influencer",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Crystal XL lip oil PR gift set 💋",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Shine for days ✨",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "PR girlie era",
+        "hashtags": [
+          "crystalxl",
+          "lipoil",
+          "giftsforher"
+        ]
+      },
+      {
+        "id": "kli2es",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Secret Santa that'll actually get used 💋",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Crystal XL lip oils 🎁",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Stay Shining PR Gift Set ✨",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "secret santa win",
+        "hashtags": [
+          "crystalxl",
+          "lipoil",
+          "giftsforher",
+          "secretsanta"
+        ]
+      },
+      {
+        "id": "7liabt",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Me adding this to my list in capitals",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "CRYSTAL XL LIP OIL SET 💋",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Stay Shining PR Gift Set 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "on the list",
+        "hashtags": [
+          "crystalxl",
+          "lipoil",
+          "giftsforher"
+        ]
+      },
+      {
+        "id": "ie708n",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Bestie gift sorted in 2 minutes ✨",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Crystal XL Stay Shining 💋",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Already boxed like a PR package 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "bestie gift",
+        "hashtags": [
+          "crystalxl",
+          "lipoil",
+          "giftsforher"
+        ]
+      },
+      {
+        "id": "0hrmd3",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Glossy lips for the Christmas party 💋",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Crystal XL lip oil set ✨",
+            "at": 0.15,
+            "size": 68
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Stay Shining PR Gift Set 🎄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "party ready",
+        "hashtags": [
+          "crystalxl",
+          "lipoil",
+          "giftsforher",
+          "christmasparty"
         ]
       }
     ]
