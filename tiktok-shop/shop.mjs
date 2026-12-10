@@ -29,13 +29,15 @@
 import { join } from "node:path";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-import { ROOT, config, products, saveProducts, saveData, readData, today, memes } from "./lib/store.mjs";
+import { ROOT, HOME, ACCOUNT, ACCOUNT_FLAG, config, products, saveProducts, saveData, readData, today, memes } from "./lib/store.mjs";
 import { fromDataset, fromFile, profilePosts, runActor, topProducts } from "./lib/apify.mjs";
 
 /** Where the data comes from: a saved file (--from), Apify dataset ids (--dataset a,b), or a fresh Apify run. */
 const source = (fresh) => (opts.from ? Promise.resolve(fromFile(opts.from)) : opts.dataset ? Promise.all(list(opts.dataset).map(fromDataset)).then((x) => x.flat()) : fresh());
 import { accountSummary, foundRow, groupByProduct, k, postsFor, productFromFound, templateSets, toPost, topSounds, verdict } from "./lib/analyse.mjs";
 
+// Each account's results runs are kept apart: data/results/<date>.json for the main one, <account>-<date>.json for others.
+const resultsFile = () => `results/${ACCOUNT ? `${ACCOUNT}-` : ""}${today()}.json`;
 const [cmd, ...rest] = process.argv.slice(2);
 const opts = {};
 const args = [];
@@ -156,7 +158,7 @@ const commands = {
     if (!handle && !opts.from && !opts.dataset) throw new Error("Set handle in tiktok-shop/config.json (or pass --handle).");
     const items = await source(() => profilePosts([handle], Number(opts.per ?? 100)));
     const posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
-    saveData(`results/${today()}.json`, { at: new Date().toISOString(), handle, posts });
+    saveData(resultsFile(), { at: new Date().toISOString(), handle, posts });
     const day = new Date().toDateString();
     console.log(`@${handle}: ${posts.length} posts read, ${posts.filter((p) => new Date(p.postedAt).toDateString() === day).length} today (target ${config().perDay}), ${k(posts.reduce((t, p) => t + p.views, 0))} views\n`);
     const matched = new Set();
@@ -173,7 +175,7 @@ const commands = {
   },
 
   async list() {
-    const res = readData(`results/${today()}.json`);
+    const res = readData(resultsFile());
     for (const p of products()) {
       const sets = p.sets ?? [];
       const ready = [!p.photos?.length && "photos", p.screenshot && !p.priceSpot && "priceSpot"].filter(Boolean);
@@ -209,7 +211,7 @@ const commands = {
     const showsPrice = JSON.stringify(sets).includes("£") || (pricesOnSlides() && (JSON.stringify(sets).includes("{price}") || sets.some((x) => (x.format ?? "meme") === "meme" && !p.screenshot)));
     const fresh = p.priceCheckedAt && Date.now() - Date.parse(p.priceCheckedAt) < 24 * 3600e3;
     if (showsPrice && !fresh && !opts.force) throw new Error(`${p.id}'s price hasn't been checked in the last 24 hours. Run: node tiktok-shop/shop.mjs prices  (or --force)`);
-    const out = join(ROOT, "out", `${today()}-${p.id}`);
+    const out = join(HOME, "out", `${today()}-${p.id}`);
     const { zipPath, sheetPath } = await renderSets(p, sets, out);
     const when = new Date().toISOString();
     for (const s of p.sets) if (sets.some((x) => x.id === s.id)) s.rendered = when;
@@ -255,11 +257,11 @@ const commands = {
     const handle = config().handle;
     const items = await source(() => profilePosts([handle], Number(opts.per ?? 100)));
     const posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
-    saveData(`results/${today()}.json`, { at: new Date().toISOString(), handle, posts });
+    saveData(resultsFile(), { at: new Date().toISOString(), handle, posts });
     const r = buildReport({ handle, posts, products: products(), days: Number(opts.days ?? 7) });
     const { writeFileSync, mkdirSync } = await import("node:fs");
-    mkdirSync(join(ROOT, "out", "reports"), { recursive: true });
-    const file = join(ROOT, "out", "reports", `${today()}.html`);
+    mkdirSync(join(HOME, "out", "reports"), { recursive: true });
+    const file = join(HOME, "out", "reports", `${today()}.html`);
     writeFileSync(file, r.html);
     console.log(r.text + `\n\nSaved: ${file}`);
     if (opts.email) await sendEmail(r.subject, r.text, r.html);
@@ -300,9 +302,9 @@ const commands = {
       opts.from = startAt;
       // Re-running (after a verification, say) keeps the day's plan; already-scheduled posts are skipped.
       const { readFileSync, existsSync } = await import("node:fs");
-      if (existsSync(join(ROOT, "plans", `${tomorrow}.json`))) console.log(`\n== plans/${tomorrow}.json already exists - using it`);
+      if (existsSync(join(HOME, "plans", `${tomorrow}.json`))) console.log(`\n== plans/${tomorrow}.json already exists - using it`);
       else await step(`plan ${tomorrow}`, () => commands.plan());
-      const plan = JSON.parse(readFileSync(join(ROOT, "plans", `${tomorrow}.json`), "utf8"));
+      const plan = JSON.parse(readFileSync(join(HOME, "plans", `${tomorrow}.json`), "utf8"));
       const planned = plan.length;
       const inPlan = new Set(plan.map((x) => `${x.product}/${x.set}`));
       const left = products()
@@ -314,7 +316,7 @@ const commands = {
         await sendEmail("TikTok Shop: running low on posts", msg).catch(() => {});
       }
       args.length = 0;
-      args.push(join(ROOT, "plans", `${tomorrow}.json`));
+      args.push(join(HOME, "plans", `${tomorrow}.json`));
       opts.go = true;
       await step(`schedule ${tomorrow}`, () => commands.day());
       const off = products().filter((x) => x.status !== "dropped" && x.inShowcase === false);
@@ -326,7 +328,7 @@ const commands = {
       const msg = `The nightly run stopped: ${e.message}`;
       console.error(msg);
       notify(msg);
-      await sendEmail("TikTok Shop: the nightly run needs you", `${msg}\n\nIf TikTok wants a verification, do it in the tool's Chrome window, then run:\n  cd "${join(ROOT, "..")}" && node tiktok-shop/shop.mjs nightly\nPosts already scheduled are skipped.`).catch(() => {});
+      await sendEmail("TikTok Shop: the nightly run needs you", `${msg}\n\nIf TikTok wants a verification, do it in the tool's Chrome window, then run:\n  cd "${join(ROOT, "..")}" && node tiktok-shop/shop.mjs nightly${ACCOUNT_FLAG}\nPosts already scheduled are skipped.`).catch(() => {});
       process.exit(1);
     }
   },
@@ -367,7 +369,7 @@ const commands = {
     const started = await startChrome("https://www.tiktok.com/login");
     console.log(
       `${started ? "Opened" : "Using"} the tool's Chrome window. Log in there as @${config().handle || "the shop account"} (scanning the QR code with the TikTok app is easiest), ` +
-        `then leave that window open and run: node tiktok-shop/shop.mjs whoami`,
+        `then leave that window open and run: node tiktok-shop/shop.mjs whoami${ACCOUNT_FLAG}`,
     );
   },
 
@@ -432,8 +434,8 @@ const commands = {
       return { time: `${date} ${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`, ...x };
     });
     const { writeFileSync, mkdirSync } = await import("node:fs");
-    mkdirSync(join(ROOT, "plans"), { recursive: true });
-    writeFileSync(join(ROOT, "plans", `${date}.json`), JSON.stringify(plan, null, 2) + "\n");
+    mkdirSync(join(HOME, "plans"), { recursive: true });
+    writeFileSync(join(HOME, "plans", `${date}.json`), JSON.stringify(plan, null, 2) + "\n");
     plan.forEach((x) => console.log(`${x.time.slice(11)}  ${pad(x.product, 32)}${x.set}`));
     console.log(`\n${plan.length} posts -> tiktok-shop/plans/${date}.json${plan.length < per ? ` (only ${plan.length} unposted sets: write more)` : ""}`);
   },
@@ -527,7 +529,7 @@ const commands = {
     const { forcePrices, renderSets, priceLine } = await import("./lib/render.mjs");
     forcePrices(true);
     console.log(`\n== ${p.id} / ${set.id}: ${priceLine(p)} (${off(p)}% off)`);
-    await renderSets(p, [set], join(ROOT, "out", `${today()}-${p.id}`));
+    await renderSets(p, [set], join(HOME, "out", `${today()}-${p.id}`));
     const { postSet } = await import("./lib/post.mjs");
     const ok = await postSet(p, set, { go: Boolean(opts.go) });
     if (!ok) return;

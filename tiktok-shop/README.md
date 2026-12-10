@@ -79,6 +79,18 @@ Products the last showcase check didn't find, or found sold out ("Unavailable", 
 
 Run state (rendered, posted, price checks, showcase) lives in `local-state.json` (not in git), so running the tool never changes `products.json`.
 
+### More than one account
+
+Each extra TikTok account gets a folder, `accounts/<name>/`, and every command takes `--account <name>` (or `SHOP_ACCOUNT=<name>`). Without it, the tool works on the main account (@dansdailydeals) in `tiktok-shop/` as before.
+
+- `accounts/<name>/config.json` - only what differs from the main `config.json`: at least `handle`, plus `perDay`, `audience`, `sounds`, `flash`… as needed. `chromePort` if there are more than two accounts (main 9333, others 9334 by default).
+- `accounts/<name>/products.json` - that account's products and sets. Assets and memes are shared (`assets/…` paths still work).
+- Its own `local-state.json`, `plans/`, `out/` and `.chrome-profile/` (its own Chrome window and login), all kept out of git.
+
+Setting one up: make the folder and its `config.json`, then `login --account <name>` (log in as that account in the window that opens), `whoami --account <name>`, and `scheduler/install.sh <name>`: its nightly runs at 04:00, its report at 07:55 on Mondays, its flash runs 10 minutes after the main ones. `scheduler/uninstall.sh <name>` removes them.
+
+Each account needs its own niche and its own sets: TikTok Shop treats running several accounts to game the system as manipulation, and copied posts as unoriginal content.
+
 ## Files
 
 - `config.json` - our TikTok Shop handle, accounts to watch, finder words, audience, posts per day.

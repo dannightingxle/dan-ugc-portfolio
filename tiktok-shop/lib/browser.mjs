@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT } from "./store.mjs";
+import { ACCOUNT, HOME, config } from "./store.mjs";
 
 /* The tool's own Chrome on Dan's Mac: an ordinary Chrome window (no
    automation flags) with its own profile in tiktok-shop/.chrome-profile, kept
@@ -12,9 +12,10 @@ import { ROOT } from "./store.mjs";
    structure to out/browser/, so Claude can see what TikTok Studio is showing. */
 
 const { chromium } = createRequire(import.meta.url)("playwright");
-export const PROFILE = join(ROOT, ".chrome-profile");
-export const LOGS = join(ROOT, "out", "browser");
-const PORT = 9333;
+export const PROFILE = join(HOME, ".chrome-profile");
+export const LOGS = join(HOME, "out", "browser");
+// Each account's Chrome listens on its own port, so two can be open at once (config.json → chromePort for an account).
+const PORT = config().chromePort ?? (ACCOUNT ? 9334 : 9333);
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 async function running() {
