@@ -112,3 +112,15 @@ export async function checkAccount(page, want) {
   if (who !== want.toLowerCase()) throw new Error(`Logged in as @${who}, not @${want}. Nothing was posted. Run login and switch accounts in that window.`);
   return who;
 }
+
+/** Close TikTok Studio's first-visit tips ("Got it", the guided tour's overlay) so they don't sit over the buttons. */
+export async function dismissTips(page) {
+  for (let i = 0; i < 5; i++) {
+    const btn = page.getByRole("button", { name: /^(Got it|Skip|Close|Done)$/ });
+    const overlay = page.locator(".react-joyride__overlay");
+    if (!(await btn.count()) && !(await overlay.count())) return;
+    if (await btn.count()) await btn.last().click({ force: true }).catch(() => {});
+    else await page.keyboard.press("Escape").catch(() => {});
+    await pause(700);
+  }
+}

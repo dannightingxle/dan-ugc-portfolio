@@ -2,7 +2,7 @@ import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { HOME, ROOT, config } from "./store.mjs";
 import { makeVideo } from "./video.mjs";
-import { checkAccount, openChrome, pause, snap } from "./browser.mjs";
+import { checkAccount, dismissTips, openChrome, pause, snap } from "./browser.mjs";
 
 /* Reads each product from the showcase as TikTok Studio shows it when
    attaching a product: whether it's there, and its price. Opens a draft photo
@@ -28,6 +28,8 @@ export async function readShowcase(productIds) {
       copyFileSync(picture, join(dir, "1.jpg"));
       await page.locator('input[type="file"]').last().setInputFiles(makeVideo([join(dir, "1.jpg")]));
       await page.getByText(/^Uploaded\b/).first().waitFor({ timeout: 180_000 }).catch(() => {});
+      await pause(2000);
+      await dismissTips(page);
     } else {
       await page.getByRole("tab", { name: "Photos" }).click();
       await pause(1500);

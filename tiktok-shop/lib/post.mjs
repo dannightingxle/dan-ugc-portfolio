@@ -3,7 +3,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { HOME, config } from "./store.mjs";
 import { captionOf, priceLine, pricesOnSlides } from "./render.mjs";
-import { checkAccount, openChrome, pause, snap } from "./browser.mjs";
+import { checkAccount, dismissTips, openChrome, pause, snap } from "./browser.mjs";
 
 /* Posting one set through TikTok Studio on the web, in the tool's Chrome:
    photo post with the 3 slides, caption, a sound, the product from the
@@ -112,6 +112,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
       // Wait for the upload to finish (Studio shows "Uploaded" once it has the whole file).
       await page.getByText(/^Uploaded\b/).first().waitFor({ timeout: 180_000 }).catch(() => console.log("(Didn't see \"Uploaded\" - carrying on.)"));
       await pause(3000);
+      await dismissTips(page);
     } else {
       await page.getByRole("tab", { name: "Photos" }).click();
       await pause(1500);
@@ -124,6 +125,10 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     // 2. The caption, typed; a space after each hashtag closes TikTok's suggestions and keeps the tag as typed.
     const box = page.locator('[contenteditable="true"]').first();
     await box.click();
+    // A video upload starts with its file name in the box ("video"): clear whatever is there first.
+    await page.keyboard.press("Meta+A");
+    await page.keyboard.press("Backspace");
+    await pause(400);
     let afterTag = false;
     for (const part of caption.split(/(#[\p{L}\p{N}_]+)/u).filter(Boolean)) {
       const text = afterTag ? part.replace(/^ /, "") : part;
