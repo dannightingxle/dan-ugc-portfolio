@@ -198,6 +198,12 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
       await sched.scrollIntoViewIfNeeded();
       await sched.click({ force: true });
       await pause(2000);
+      // The first scheduled video on an account asks to let TikTok keep the video until it goes out (Dan agreed, 11 Dec).
+      const keep = page.getByRole("dialog").filter({ hasText: "saved for scheduled posting" });
+      if (await keep.count()) {
+        await keep.getByRole("button", { name: "Allow", exact: true }).click();
+        await pause(2000);
+      }
       const dateBox = page.getByText(/^\d{1,2} [A-Z][a-z]{2} 20\d\d$/).first();
       const db = await dateBox.boundingBox();
       await dateBox.click();
