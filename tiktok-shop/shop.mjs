@@ -610,7 +610,9 @@ const commands = {
       if (has("duration_seconds")) input.duration_seconds = seconds;
       else if (has("duration")) input.duration = seconds;
       if (has("resolution")) input.resolution = opts.resolution ?? "720p";
-      if (has("aspect_ratio")) input.aspect_ratio = "9:16";
+      // Only send an aspect ratio the model takes (Seedance 2.5 only has "adaptive", which follows the photo).
+      const ratios = JSON.stringify(schema ?? {}).match(/"aspect_ratio":\{[^}]*?"enum":\[([^\]]*)\]/)?.[1] ?? "";
+      if (ratios.includes('"9:16"')) input.aspect_ratio = "9:16";
       const file = `clip-${p.clips.length + 1}.mp4`;
       const { cost } = await wivy.generate({ model, mode, input, out: join(dir, file) });
       p.clips.push(`assets/${p.id}/${file}`);

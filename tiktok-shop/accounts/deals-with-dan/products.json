@@ -59,7 +59,9 @@
           "medicube",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "eflxxr",
@@ -97,7 +99,9 @@
           "medicube",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "vhtonk",
@@ -136,7 +140,9 @@
           "giftsforher",
           "christmasgift",
           "secretsanta"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "9eiffq",
@@ -174,7 +180,9 @@
           "medicube",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "ueivo3",
@@ -212,7 +220,9 @@
           "medicube",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "1k3j86",
@@ -264,7 +274,9 @@
           "medicube",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
     ]
   },
@@ -273,7 +285,7 @@
     "brand": "P.Louise",
     "name": "What A Treat! Christmas Gift Set",
     "url": "https://shop.tiktok.com/gb/pdp/1729946952122735328",
-    "price": "£28.00",
+    "price": "£20.00",
     "wasPrice": "£76.00",
     "forWho": "her",
     "hashtags": [
@@ -294,7 +306,7 @@
       "assets/what-a-treat-gift-set/photo-4.jpg",
       "assets/what-a-treat-gift-set/photo-6.jpg"
     ],
-    "priceCheckedAt": "2026-12-02T21:38:46.339Z",
+    "priceCheckedAt": "2026-12-11T10:11:11.631Z",
     "sets": [
       {
         "id": "rwisf3",
@@ -332,7 +344,9 @@
           "plouise",
           "whatatreat",
           "giftsforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "hukxl7",
@@ -370,7 +384,9 @@
           "plouise",
           "whatatreat",
           "giftsforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "x022ej",
@@ -408,7 +424,9 @@
           "plouise",
           "whatatreat",
           "christmaseve"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "m1wwb5",
@@ -446,7 +464,9 @@
           "plouise",
           "whatatreat",
           "giftsformum"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "x4uai6",
@@ -484,7 +504,9 @@
           "plouise",
           "whatatreat",
           "secretsanta"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "fpbyxt",
@@ -528,8 +550,13 @@
           "plouise",
           "whatatreat",
           "giftsforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
+    ],
+    "clips": [
+      "assets/what-a-treat-gift-set/clip-1.mp4"
     ]
   },
   {
@@ -537,7 +564,7 @@
     "brand": "medicube",
     "name": "PDRN Pink Collagen Gel Mask",
     "url": "https://shop.tiktok.com/gb/pdp/1729601143237417460",
-    "price": "",
+    "price": "£11.50",
     "wasPrice": "",
     "forWho": "her",
     "hashtags": [
@@ -592,7 +619,9 @@
           "medicube",
           "giftsforher",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "odc6uk",
@@ -630,7 +659,9 @@
           "medicube",
           "giftsforher",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "2wx2bl",
@@ -669,7 +700,9 @@
           "giftsforher",
           "stockingfiller",
           "girlsnight"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "a704gw",
@@ -707,7 +740,9 @@
           "medicube",
           "giftsforher",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "4xtozg",
@@ -745,7 +780,9 @@
           "medicube",
           "giftsforher",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "klfygs",
@@ -783,8 +820,14 @@
           "medicube",
           "giftsforher",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
+    ],
+    "priceCheckedAt": "2026-12-11T10:11:11.631Z",
+    "clips": [
+      "assets/medicube-pdrn-gel-mask/clip-1.mp4"
     ]
   },
   {
@@ -850,7 +893,9 @@
           "mummy",
           "firstchristmas",
           "giftsformum"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "jfsnw5",
@@ -889,7 +934,9 @@
           "mummy",
           "firstchristmas",
           "giftsformum"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "t2vj2g",
@@ -929,7 +976,9 @@
           "firstchristmas",
           "giftsformum",
           "auntie"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "hmjuny",
@@ -968,7 +1017,9 @@
           "mummy",
           "firstchristmas",
           "giftsformum"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "4c2hlt",
@@ -1007,7 +1058,9 @@
           "mummy",
           "firstchristmas",
           "giftsformum"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "y0h8kk",
@@ -1046,7 +1099,9 @@
           "mummy",
           "firstchristmas",
           "giftsformum"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
     ]
   },
@@ -1055,7 +1110,7 @@
     "brand": "P.Louise",
     "name": "There's No Time Like The Present 8-Piece Beauty Gift Set",
     "url": "https://shop.tiktok.com/gb/pdp/1729946042319411936",
-    "price": "",
+    "price": "£52.00",
     "wasPrice": "",
     "forWho": "her",
     "hashtags": [
@@ -1109,7 +1164,9 @@
           "plouise",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "h9vhbw",
@@ -1147,7 +1204,9 @@
           "plouise",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "qykswq",
@@ -1185,7 +1244,9 @@
           "plouise",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "m3j2lh",
@@ -1223,7 +1284,9 @@
           "plouise",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "i9i6sl",
@@ -1261,7 +1324,9 @@
           "plouise",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "i6dvci",
@@ -1313,8 +1378,15 @@
           "plouise",
           "giftsforher",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
+    ],
+    "priceCheckedAt": "2026-12-11T10:11:11.631Z",
+    "clips": [
+      "assets/plouise-8-piece-gift-set/clip-1.mp4",
+      "assets/plouise-8-piece-gift-set/clip-2.mp4"
     ]
   },
   {
@@ -1322,7 +1394,7 @@
     "brand": "Crystal XL",
     "name": "Stay Shining Lip Oil PR Gift Set",
     "url": "https://shop.tiktok.com/gb/pdp/1729946039510473440",
-    "price": "",
+    "price": "£47.00",
     "wasPrice": "",
     "forWho": "her",
     "hashtags": [
@@ -1377,7 +1449,9 @@
           "lipoil",
           "giftsforher",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "si9k5r",
@@ -1415,7 +1489,9 @@
           "crystalxl",
           "lipoil",
           "giftsforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "kli2es",
@@ -1454,7 +1530,9 @@
           "lipoil",
           "giftsforher",
           "secretsanta"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "7liabt",
@@ -1492,7 +1570,9 @@
           "crystalxl",
           "lipoil",
           "giftsforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "ie708n",
@@ -1530,7 +1610,9 @@
           "crystalxl",
           "lipoil",
           "giftsforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "0hrmd3",
@@ -1569,8 +1651,14 @@
           "lipoil",
           "giftsforher",
           "christmasparty"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
+    ],
+    "priceCheckedAt": "2026-12-11T10:11:11.631Z",
+    "clips": [
+      "assets/crystal-xl-lip-oil-gift-set/clip-1.mp4"
     ]
   }
 ]
