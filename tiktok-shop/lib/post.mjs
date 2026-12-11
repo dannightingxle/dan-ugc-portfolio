@@ -1,6 +1,6 @@
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, config } from "./store.mjs";
+import { HOME, config } from "./store.mjs";
 import { captionOf, priceLine, pricesOnSlides } from "./render.mjs";
 import { checkAccount, openChrome, pause, snap } from "./browser.mjs";
 
@@ -15,7 +15,7 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 
 /** The rendered slides for a set (the newest render). */
 export function slideFiles(product, set) {
-  const out = join(ROOT, "out");
+  const out = join(HOME, "out");
   if (!existsSync(out)) return [];
   const dirs = readdirSync(out)
     .filter((d) => d.endsWith(`-${product.id}`))

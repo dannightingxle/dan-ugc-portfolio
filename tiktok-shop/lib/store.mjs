@@ -7,6 +7,19 @@ import { fileURLToPath } from "node:url";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
+/* Several TikTok accounts: `--account <name>` (or SHOP_ACCOUNT=<name>) runs the tool for accounts/<name>/, which has
+   its own config.json (laid over the main one), products.json, local-state.json, plans/, out/ and Chrome profile.
+   Without it, everything is in tiktok-shop/ itself as before (the main account, @dansdailydeals). Assets, memes,
+   fonts, finder data and .env are shared. */
+const flagAt = process.argv.indexOf("--account");
+export const ACCOUNT = (flagAt > 1 ? process.argv.splice(flagAt, 2)[1] : process.env.SHOP_ACCOUNT) || "";
+if (ACCOUNT && !/^[a-z0-9][a-z0-9_-]*$/i.test(ACCOUNT)) throw new Error(`Bad account name: ${ACCOUNT}`);
+/** Where this account's own files live. */
+export const HOME = ACCOUNT ? join(ROOT, "accounts", ACCOUNT) : ROOT;
+if (ACCOUNT && !existsSync(join(HOME, "config.json"))) throw new Error(`No account "${ACCOUNT}": make accounts/${ACCOUNT}/config.json first (see README).`);
+/** The flag to pass on to commands that run again for this account. */
+export const ACCOUNT_FLAG = ACCOUNT ? ` --account ${ACCOUNT}` : "";
+
 // Settings that stay on this machine only (APIFY_TOKEN=…), from tiktok-shop/.env, which git ignores.
 if (existsSync(join(ROOT, ".env")))
   for (const line of readFileSync(join(ROOT, ".env"), "utf8").split("\n")) {
@@ -14,11 +27,16 @@ if (existsSync(join(ROOT, ".env")))
     if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
   }
 
-const read = (file, fallback) => (existsSync(join(ROOT, file)) ? JSON.parse(readFileSync(join(ROOT, file), "utf8")) : fallback);
-const write = (file, data) => {
-  mkdirSync(dirname(join(ROOT, file)), { recursive: true });
-  writeFileSync(join(ROOT, file), JSON.stringify(data, null, 2) + "\n");
+const readIn = (dir, file, fallback) => (existsSync(join(dir, file)) ? JSON.parse(readFileSync(join(dir, file), "utf8")) : fallback);
+const writeIn = (dir, file, data) => {
+  mkdirSync(dirname(join(dir, file)), { recursive: true });
+  writeFileSync(join(dir, file), JSON.stringify(data, null, 2) + "\n");
 };
+// Shared files (data/, memes/) are in tiktok-shop/; the account's own (products, run state) in HOME.
+const read = (file, fallback) => readIn(ROOT, file, fallback);
+const write = (file, data) => writeIn(ROOT, file, data);
+const readOwn = (file, fallback) => readIn(HOME, file, fallback);
+const writeOwn = (file, data) => writeIn(HOME, file, data);
 
 export const DEFAULT_CONFIG = {
   handle: "",
@@ -30,7 +48,8 @@ export const DEFAULT_CONFIG = {
   perDay: 20,
 };
 
-export const config = () => ({ ...DEFAULT_CONFIG, ...read("config.json", {}) });
+// An account's config.json is laid over the main one, so it only needs what differs (handle, perDay, audience, sounds…).
+export const config = () => ({ ...DEFAULT_CONFIG, ...read("config.json", {}), ...(ACCOUNT ? readOwn("config.json", {}) : {}) });
 /* What the tool records as it runs (when a set was rendered or posted, the
    latest price check) goes in local-state.json, which git ignores, so running
    it never changes products.json: that only changes when the products or
@@ -41,8 +60,8 @@ const PRICE_FIELDS = ["price", "wasPrice", "priceCheckedAt"];
 const SET_FIELDS = ["rendered", "posted", "hideAt", "hidden"];
 
 export function products() {
-  const base = read("products.json", []);
-  const state = read(LOCAL, { products: {}, sets: {} });
+  const base = readOwn("products.json", []);
+  const state = readOwn(LOCAL, { products: {}, sets: {} });
   for (const p of base) {
     const local = state.products?.[p.id];
     // A local price check wins when it's newer than the one in products.json.
@@ -63,7 +82,7 @@ export function products() {
 /** Save what running the tool changed (prices, rendered, posted) to local-state.json. With `edit`, the products
     themselves changed too (added, new sets): products.json is rewritten as well. */
 export function saveProducts(list, { edit = false } = {}) {
-  const state = read(LOCAL, { products: {}, sets: {} });
+  const state = readOwn(LOCAL, { products: {}, sets: {} });
   state.products ??= {};
   state.sets ??= {};
   state.showcase ??= {};
@@ -75,11 +94,11 @@ export function saveProducts(list, { edit = false } = {}) {
       if (Object.keys(v).length) state.sets[s.id] = v;
     }
   }
-  write(LOCAL, state);
+  writeOwn(LOCAL, state);
   // inShowcase and soldOut come from the showcase check: local state, not product data.
   const clean = (p) => Object.fromEntries(Object.entries(p).filter(([key]) => key !== "inShowcase" && key !== "soldOut"));
   const cleanSet = (s) => Object.fromEntries(Object.entries(s).filter(([key]) => !SET_FIELDS.includes(key)));
-  if (edit) write("products.json", list.map((p) => ({ ...clean(p), sets: (p.sets ?? []).map((s) => ({ ...cleanSet(s), rendered: null, posted: null })) })));
+  if (edit) writeOwn("products.json", list.map((p) => ({ ...clean(p), sets: (p.sets ?? []).map((s) => ({ ...cleanSet(s), rendered: null, posted: null })) })));
 }
 export const saveData = (name, data) => write(`data/${name}`, data);
 export const readData = (name) => read(`data/${name}`, null);
