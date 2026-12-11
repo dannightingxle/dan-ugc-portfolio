@@ -1,3 +1,4 @@
+import { makeVideo } from "./video.mjs";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { HOME, config } from "./store.mjs";
@@ -90,6 +91,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
   const when = schedule ? parseWhen(schedule) : null;
   const caption = captionOf(set);
   const sound = soundFor(product, set);
+  const asVideo = config().postAs === "video";
   const { page, close, detach } = await openChrome();
   const step = (n) => snap(page, `${set.id}-${n}`);
   page.on("dialog", (d) => d.accept().catch(() => {}));
@@ -100,14 +102,23 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await pause(2500);
     console.log(`Logged in as @${await checkAccount(page, config().handle)}.`);
 
-    // 1. The slides, as a photo post.
+    // 1. The slides, as a photo post - or, for an account that can only tag products on videos (config.json
+    //    "postAs": "video"), as a short video made from them (lib/video.mjs).
     await page.goto(UPLOAD, { waitUntil: "domcontentloaded" });
     await pause(4000);
-    await page.getByRole("tab", { name: "Photos" }).click();
-    await pause(1500);
-    await page.locator('input[type="file"]').last().setInputFiles(files);
-    await page.getByRole("button", { name: "Add sound" }).waitFor({ timeout: 90_000 });
-    await pause(3000);
+    if (asVideo) {
+      await page.locator('input[type="file"]').last().setInputFiles([makeVideo(files)]);
+      await page.locator('[contenteditable="true"]').first().waitFor({ timeout: 90_000 });
+      // Wait for the upload to finish (Studio shows "Uploaded" once it has the whole file).
+      await page.getByText(/^Uploaded\b/).first().waitFor({ timeout: 180_000 }).catch(() => console.log("(Didn't see \"Uploaded\" - carrying on.)"));
+      await pause(3000);
+    } else {
+      await page.getByRole("tab", { name: "Photos" }).click();
+      await pause(1500);
+      await page.locator('input[type="file"]').last().setInputFiles(files);
+      await page.getByRole("button", { name: "Add sound" }).waitFor({ timeout: 90_000 });
+      await pause(3000);
+    }
     await step("1-uploaded");
 
     // 2. The caption, typed; a space after each hashtag closes TikTok's suggestions and keeps the tag as typed.
@@ -126,8 +137,11 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await pause();
     await step("2-caption");
 
-    // 3. The sound: search, use the top result.
-    if (sound) {
+    // 3. The sound: search, use the top result. (A video post may not offer "Add sound" on this page: then it goes up
+    //    with its own silent track and the run says so.)
+    const canAddSound = !asVideo || (await page.getByRole("button", { name: "Add sound" }).count()) > 0;
+    if (sound && !canAddSound) console.log(`(No "Add sound" for this video post - ${set.id} goes up without "${sound}".)`);
+    if (sound && canAddSound) {
       await page.getByRole("button", { name: "Add sound" }).click();
       await pause(2500);
       const search = page.getByPlaceholder("Search sounds");

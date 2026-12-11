@@ -4,5 +4,6 @@
   "perDay": 6,
   "flash": {
     "days": []
-  }
+  },
+  "postAs": "video"
 }

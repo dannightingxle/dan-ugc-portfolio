@@ -1,5 +1,7 @@
+import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { ROOT, config } from "./store.mjs";
+import { HOME, ROOT, config } from "./store.mjs";
+import { makeVideo } from "./video.mjs";
 import { checkAccount, openChrome, pause, snap } from "./browser.mjs";
 
 /* Reads each product from the showcase as TikTok Studio shows it when
@@ -17,11 +19,21 @@ export async function readShowcase(productIds) {
     await checkAccount(page, config().handle);
     await page.goto("https://www.tiktok.com/tiktokstudio/upload", { waitUntil: "domcontentloaded" });
     await pause(4000);
-    await page.getByRole("tab", { name: "Photos" }).click();
-    await pause(1500);
-    // Any picture will do: the draft is thrown away.
-    await page.locator('input[type="file"]').last().setInputFiles(join(ROOT, "assets", "neutonic-blue-raspberry-cans", "photo-1.jpg"));
-    await page.getByRole("button", { name: "Add sound" }).waitFor({ timeout: 90_000 });
+    // Any picture will do: the draft is thrown away. An account that posts videos (config.json "postAs") gets a short
+    // video of that picture, since only video posts offer it the product link.
+    const picture = join(ROOT, "assets", "neutonic-blue-raspberry-cans", "photo-1.jpg");
+    if (config().postAs === "video") {
+      const dir = join(HOME, "out", "showcase-check");
+      mkdirSync(dir, { recursive: true });
+      copyFileSync(picture, join(dir, "1.jpg"));
+      await page.locator('input[type="file"]').last().setInputFiles(makeVideo([join(dir, "1.jpg")]));
+      await page.getByText(/^Uploaded\b/).first().waitFor({ timeout: 180_000 }).catch(() => {});
+    } else {
+      await page.getByRole("tab", { name: "Photos" }).click();
+      await pause(1500);
+      await page.locator('input[type="file"]').last().setInputFiles(picture);
+      await page.getByRole("button", { name: "Add sound" }).waitFor({ timeout: 90_000 });
+    }
     await pause(2500);
     await page.getByRole("button", { name: "Add", exact: true }).click();
     await pause(2000);

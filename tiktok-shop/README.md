@@ -89,6 +89,8 @@ Each extra TikTok account gets a folder, `accounts/<name>/`, and every command t
 
 Setting one up: make the folder and its `config.json`, then `login --account <name>` (log in as that account in the window that opens), `whoami --account <name>`, and `scheduler/install.sh <name>`: its nightly runs at 04:00, its report at 07:55 on Mondays, its flash runs 10 minutes after the main ones. `scheduler/uninstall.sh <name>` removes them.
 
+An account whose posts can only tag products on videos (TikTok rolls product links on photo posts out account by account) sets `"postAs": "video"`: each set's slides go up as a ~9-second video (slow zoom, `video.mp4` next to the slides, made with ffmpeg-static), and the showcase check uses a video draft too. The sound is picked as for photos when Studio offers "Add sound" for the video; otherwise it goes up silent and the run says so.
+
 Each account needs its own niche and its own sets: TikTok Shop treats running several accounts to game the system as manipulation, and copied posts as unoriginal content.
 
 ## Files
