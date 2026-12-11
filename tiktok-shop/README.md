@@ -50,7 +50,7 @@ The tool posts through TikTok Studio on the web, in its own Chrome window on Dan
 
 1. `login` - opens that window at TikTok's login; log in as the shop account (QR code from the app is easiest) and leave it open. `whoami` checks which account it's on.
 2. `render <product>` - the slides.
-3. `plan 2026-12-04 [--per 20] [--from 08:00] [--to 21:30]` - a day's schedule from unposted sets, round-robin across products, in `plans/<date>.json`.
+3. `plan 2026-12-04 [--per 20] [--from 12:00] [--to 23:30]` - a day's schedule (the window defaults to `config.json` → `window`, 12:00-23:30) from unposted sets, round-robin across products, in `plans/<date>.json`.
 4. `day plans/<date>.json` - a dry run of the first post (fills everything in, stops before the button, leaves the tab open). Then `day plans/<date>.json --go` schedules them all, one at a time with a 40-90 second pause, stopping at the first problem.
 
 Each post: Photos tab → the 3 slides → caption (typed, hashtags included) → a sound (searched by name, rotating through `config.json` → `sounds`) → the product from the showcase by its ID → Schedule (date and time, UK) → Schedule. Before it posts it checks:
@@ -67,8 +67,8 @@ Screenshots of every step are saved in `out/browser/`. If TikTok asks for a veri
 
 `tiktok-shop/scheduler/install.sh` (run once on the Mac, from `~/dansdailydeals`) adds two jobs to macOS's scheduler:
 
-- **Every night at 02:30 - `nightly`**: reads the showcase prices, renders every set still to post, plans that day (`perDay` posts, 08:00-21:30, round-robin) and schedules them. Overnight, so the tool's Chrome doesn't pop up while Dan's using the Mac. If the Mac was asleep, macOS runs it on waking: before noon it still plans that day, starting 40 minutes on; run after noon (by hand) it plans tomorrow. Slots less than 20 minutes away are skipped. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
-- **Sale days, 09:05 / 12:35 / 17:05 - `flash --go`**: one live price post each, only on `flash.days` (see the price lane below). Other days it does nothing.
+- **Every night at 02:30 - `nightly`**: reads the showcase prices, renders every set still to post, plans that day (`perDay` posts across `config.json` → `window`, 12:00-23:30 since 11 Dec, round-robin) and schedules them. Overnight, so the tool's Chrome doesn't pop up while Dan's using the Mac. If the Mac was asleep, macOS runs it on waking: before noon it still plans that day, starting 40 minutes on; run after noon (by hand) it plans tomorrow. Slots less than 20 minutes away are skipped. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
+- **Sale days, 09:05 / 11:05 / 13:35 / 16:05 / 18:35 / 20:35 - `flash --go`**: one live price post each, only on `flash.days` (see the price lane below). Other days it does nothing.
 - **Monday 07:45 - `report --email`**: the last 7 days by product and format, top and weakest posts, and what to do next. Saved to `out/reports/`. Then open Claude and say "Monday review".
 
 The Mac has to be on (asleep is fine - the job runs when it wakes) with the tool's Chrome window logged in. Logs: `out/logs/`. `scheduler/uninstall.sh` removes both jobs.
@@ -131,7 +131,18 @@ Run state (rendered, posted, price checks, showcase) lives in `local-state.json`
 
 Two more slide types (from @nazshopfnds' 308k post): `"chat": { "name": "Mum ❤️", "messages": [{ "me": true, "text": "what do I get…" }, { "me": false, "text": "…" }] }` draws a text conversation (generic look, no app branding), and `"notify": { "from": "Mum", "text": "Don't spend much on me this year love x" }` lays a phone notification over the slide's photo.
 
-Slide fields: `{price}` in a text is replaced with the price line. `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `product`, `fill`, `screenshot`; picked by default), `photoAt` (product fit: where the photo sits), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
+**`"format": "duo"`** - two slides, the @shoppytokky2 way (580k on a medicube kit, 257k on Philips OneBlade heads): a **landscape** meme (1600x900) with one big line, then a cosy product photo with the gift line and the call to action. Set `memeFile` to a landscape picture in `memes/`.
+
+```json
+{ "id": "d1", "format": "duo", "memeFile": "running-car-park.jpg",
+  "meme": "Me running to get all the girls in the family this for Xmas…",
+  "gift": "The PERFECT stocking filler 🎁", "cta": "link below 👇👇👇",
+  "caption": "", "hashtags": ["medicube", "giftforher", "christmas"] }
+```
+
+**Two doors** (@shoppytokky2, 340k and 103k): a `slides` set whose first slide is a doors picture (`memes/doors-*.jpg`) with a line over each door, using `texts`: `{ "image": "meme:doors-dad.jpg", "texts": [{ "text": "Getting her a boring gift she'll forget…", "at": 0.36, "x": 0.3, "width": 0.36 }, { "text": "Getting her a gift she'll never forget", "at": 0.36, "x": 0.71, "width": 0.36 }] }`.
+
+Slide fields: `{price}` in a text is replaced with the price line. `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `product`, `fill`, `screenshot`; picked by default), `photoAt` (product fit: where the photo sits), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `texts` (extra lines, each with `text`, `at`, `x` = 0-1 across, `width` = 0-1 to wrap in, `size`, `box`), `box`/`box2` (white text on a red label, the shop "Someone's…" look), `landscape` (a 1600x900 slide), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
 
 ## Playbook
 
@@ -155,10 +166,10 @@ What we've learnt from the accounts doing it (Nov 2026):
 
 **No prices on slides (default, `"priceOnSlides": false` in config.json).** Prices on TikTok Shop change by the hour (Krispy Kreme whey went £14.49 → £16.99 in an hour on 3 Dec), posts are scheduled hours ahead and stay up for years, and TikTok Shop gives violations for prices that no longer exist (Dan has had them on two-year-old videos). The product link shows the live price. So: no £, no "x% off", no "on sale"/"lowest price"/"voucher" claims in slide text or captions. `{price}` in a slide is dropped (or becomes "link below 👇👇"). Set `priceOnSlides` to true only for a post going up straight away, and then the price is checked against the showcase before posting.
 
-**The price lane (sale days only).** Price posts ("Someone's f\*cked up the price 😭", "£19 ❌ now £12.78 ✅") are sets with `"lane": "flash"`. They are never planned or scheduled ahead: on a day listed in `config.json` → `flash.days` (UK date; 12.12 to start), the scheduler runs `flash --go` at 09:05, 12:35 and 17:05, and each run posts at most one, live:
+**The price lane (sale days only).** Price posts ("Someone's f\*cked up the price 😭", "£19 ❌ now £12.78 ✅") are sets with `"lane": "flash"`. They are never planned or scheduled ahead: on a day listed in `config.json` → `flash.days` (UK date; 12.12 to start), the scheduler runs `flash --go` at 09:05, 11:05, 13:35, 16:05, 18:35 and 20:35, and each run posts at most one, live (`flash.perDay`, 6):
 - fresh prices for the products with price sets (the shop page for the "was" price, then the showcase for what buyers pay and whether it's in stock);
 - only a product at least `flash.minDiscount`% off (15) - no real discount, no price post;
-- the product with the fewest price posts that day, biggest discount first; at most `flash.perDay` (3) a day;
+- the product with the fewest price posts that day, biggest discount first; at most `flash.perDay` (6) a day;
 - the slides drawn with that price, and checked against the showcase again as it posts;
 - after `flash.hideAfterHours` (48) the nightly run sets it to "Only me" (`hide`). If it can't, it notifies and emails which posts to switch by hand.
 Urgency lines that can't go out of date only ("Order soon for Christmas"), never "almost sold out". On any other day `flash` does nothing. `hide --test "<caption>"` opens a post's Privacy menu and closes it again, changing nothing.

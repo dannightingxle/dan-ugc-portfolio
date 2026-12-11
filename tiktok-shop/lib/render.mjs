@@ -40,7 +40,8 @@ function resolveImage(ref, product, set, index) {
   return abs;
 }
 
-/** A set as slide descriptions. Formats: "meme" (the 3-slide default) or "slides" (each slide written out). */
+/** A set as slide descriptions. Formats: "meme" (the 3-slide default), "duo" (landscape meme + product photo) or
+    "slides" (each slide written out; a slide can be "landscape": true). */
 export function slidesFor(product, set, index) {
   const seed = set.id;
   const img = (ref) => {
@@ -82,18 +83,43 @@ export function slidesFor(product, set, index) {
       },
     ];
   }
+  if (set.format === "duo") {
+    // Two slides, as @shoppytokky2 does it: a landscape meme with one big line, then a cosy product photo with the gift
+    // line and the call to action. The meme is set.memeFile (in memes/), else the set's turn through memes.json.
+    const meme = img("meme");
+    const photo = img("photo");
+    return [
+      meme
+        ? { bg: meme, width: 1600, height: 900, fit: "cover", zoom: 1 + rand(seed, 1) * 0.04, shiftX: 0.5, texts: [{ text: fill(set.meme), at: 0.5, size: 78, width: 0.8 }] }
+        : { bg: photo, fit: "product", photoAt: 0.58, zoom: 0.86 + rand(seed, 1) * 0.06, texts: [{ text: fill(set.meme), at: 0.17, size: 70 }] },
+      {
+        bg: img(`photo:${(index + 1) % Math.max(1, product.photos?.length ?? 1)}`) ?? photo,
+        fit: "cover",
+        photoAt: 0.5,
+        zoom: 1 + rand(seed, 5) * 0.08,
+        shiftX: rand(seed, 6),
+        texts: [
+          { text: fill(set.gift), at: 0.14 + rand(seed, 11) * 0.04, size: 62 },
+          { text: fill(set.cta), at: 0.8 + rand(seed, 12) * 0.04, size: 56 },
+        ],
+      },
+    ];
+  }
   return (set.slides ?? []).map((s, i) => {
     const bgRef = s.image ?? "black";
     const fit = s.fit ?? (bgRef === "screenshot" ? "screenshot" : bgRef.startsWith("meme") ? "contain" : "cover");
     const texts = [];
-    if (s.text) texts.push({ text: fill(s.text), at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? 66 });
-    if (s.text2) texts.push({ text: fill(s.text2), at: s.at2 ?? 0.7, size: s.size2 ?? 58 });
+    if (s.text) texts.push({ text: fill(s.text), at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? 66, box: s.box, x: s.x, width: s.width });
+    if (s.text2) texts.push({ text: fill(s.text2), at: s.at2 ?? 0.7, size: s.size2 ?? 58, box: s.box2, x: s.x2, width: s.width2 });
+    // Any number of extra lines, each placed anywhere: [{ text, at, x, width, size, box }] (e.g. a label over each of two doors).
+    for (const t of s.texts ?? []) texts.push({ ...t, text: fill(t.text), size: t.size ?? 52 });
     const sticker =
       s.sticker && product.screenshot && product.priceBar
         ? { src: img("screenshot"), crop: { y0: product.priceBar[0], y1: product.priceBar[1] }, at: typeof s.sticker === "object" ? (s.sticker.at ?? 0.32) : 0.32, width: 0.82 }
         : null;
     return {
       bg: img(bgRef),
+      ...(s.landscape ? { width: 1600, height: 900 } : {}),
       fit,
       zoom: 1 + rand(seed, 20 + i) * 0.05,
       shiftX: rand(seed, 40 + i),
@@ -187,7 +213,12 @@ export async function renderSets(product, sets, outDir) {
           const img = new Image();
           img.src = src;
           await img.decode();
-          ctx.drawImage(img, gap + i * (tw + gap), gap + r * (th + gap), tw, th);
+          // Landscape slides sit whole in their cell, letterboxed, as TikTok shows them.
+          const k = Math.min(tw / img.width, th / img.height);
+          const w = img.width * k, h = img.height * k;
+          ctx.fillStyle = "#000";
+          ctx.fillRect(gap + i * (tw + gap), gap + r * (th + gap), tw, th);
+          ctx.drawImage(img, gap + i * (tw + gap) + (tw - w) / 2, gap + r * (th + gap) + (th - h) / 2, w, h);
         }
       return c.toDataURL("image/jpeg", 0.8);
     }, thumbs);

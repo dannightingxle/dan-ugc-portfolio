@@ -20,7 +20,7 @@
    login      open the tool's own Chrome window (its own profile) at TikTok's login - on the Mac
    whoami     which TikTok account that Chrome profile is logged in as
    probe      open a page in that Chrome and save a screenshot + its structure:  probe [url] [--wait 8]
-   plan       write a day's plan from unposted sets:  plan 2026-12-04 [--per 20] [--from 08:00] [--to 21:30] [--products a,b]
+   plan       write a day's plan from unposted sets:  plan 2026-12-04 [--per 20] [--from 12:00] [--to 23:30] (default: config.json window) [--products a,b]
    day        schedule a day's plan:  day <plan.json> [--go]   (plan: [{ "time": "2026-12-03 17:30", "product": "…", "set": "…" }])
    post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 17:30"] [--go]
               (photos, caption, sound, showcase product, schedule; without --go it stops before the final button)
@@ -273,7 +273,8 @@ const commands = {
     const sameDay = Number(now.slice(11, 13)) < 12;
     const tomorrow = sameDay ? now.slice(0, 10) : londonStamp(864e5).slice(0, 10);
     const soonest = londonStamp(40 * 60e3).slice(11);
-    const startAt = sameDay && soonest > "08:00" ? soonest : "08:00"; // plan rounds to 5-minute steps
+    const [winFrom] = config().window ?? ["08:00"];
+    const startAt = sameDay && soonest > winFrom ? soonest : winFrom; // plan rounds to 5-minute steps
     const step = async (name, fn) => {
       console.log(`\n== ${name}`);
       await fn();
@@ -408,8 +409,11 @@ const commands = {
     const date = args[0];
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw new Error("Give the date: plan 2026-12-04");
     const per = Number(opts.per ?? config().perDay);
-    const [fh, fm] = String(opts.from ?? "08:00").split(":").map(Number);
-    const [th, tm] = String(opts.to ?? "21:30").split(":").map(Number);
+    // The posting window: config.json "window" (["12:00", "23:30"]: afternoons and evenings, when the accounts we learn
+    // from post), unless --from / --to say otherwise.
+    const [wf, wt] = config().window ?? ["08:00", "21:30"];
+    const [fh, fm] = String(opts.from ?? wf).split(":").map(Number);
+    const [th, tm] = String(opts.to ?? wt).split(":").map(Number);
     const only = opts.products ? list(opts.products) : null;
     // Round-robin across the live products, so no product or format bunches up.
     // Products the last showcase check didn't find are left out until they're added in the TikTok app.

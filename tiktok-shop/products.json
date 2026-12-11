@@ -428,6 +428,20 @@
     ],
     "sets": [
       {
+        "id": "tokhmf",
+        "format": "duo",
+        "memeFile": "running-park.jpg",
+        "meme": "Me running to get the gym lad this for Xmas…",
+        "gift": "Stocking filler sorted 🍩",
+        "cta": "link below 👇👇👇",
+        "caption": "Gym lad, sorted 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftforhim"
+        ]
+      },
+      {
         "id": "j1s6fu",
         "format": "slides",
         "slides": [
@@ -534,6 +548,49 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "as0g5b",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-her.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting him socks again…",
+                "at": 0.13,
+                "x": 0.41,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting him the protein that tastes like Krispy Kreme",
+                "at": 0.13,
+                "x": 0.61,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "The gym lad's Christmas sorted 🎁",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Not socks this year 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftforhim"
+        ]
       },
       {
         "id": "we30j1",
@@ -1160,7 +1217,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -1194,7 +1252,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on the Krispy Kreme protein 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -1722,6 +1781,20 @@
       "assets/neutonic-focus-pouches/photo-2.jpg"
     ],
     "sets": [
+      {
+        "id": "qpql1y",
+        "format": "duo",
+        "memeFile": "running-park.jpg",
+        "meme": "Me running to get the whole office these for Secret Santa…",
+        "gift": "Secret Santa sorted 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Secret Santa, sorted 🧠",
+        "hashtags": [
+          "neutonic",
+          "focuspouches",
+          "secretsanta"
+        ]
+      },
       {
         "id": "v38r68",
         "format": "meme",
@@ -2599,7 +2672,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -2633,7 +2707,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on Neutonic pouches 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -3868,6 +3943,20 @@
     ],
     "sets": [
       {
+        "id": "g9gbz3",
+        "format": "duo",
+        "memeFile": "running-park.jpg",
+        "meme": "Me running to get the gamer in the house this for Xmas…",
+        "gift": "Stocking filler sorted 🎮",
+        "cta": "link below 👇👇👇",
+        "caption": "The gamer's stocking, sorted 🎮",
+        "hashtags": [
+          "ps5",
+          "giftforhim",
+          "stockingfiller"
+        ]
+      },
+      {
         "id": "veebkb",
         "format": "slides",
         "slides": [
@@ -3970,6 +4059,49 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "q9m1go",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-her.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting him another hoodie…",
+                "at": 0.13,
+                "x": 0.41,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting him the thing that ends the charging cable fights",
+                "at": 0.13,
+                "x": 0.61,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Peace in the house this Christmas 🎁",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Ends the cable fights 🎮",
+        "hashtags": [
+          "ps5",
+          "giftforhim",
+          "stockingfiller"
+        ]
       },
       {
         "id": "a5aw25",
@@ -4708,7 +4840,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -4742,7 +4875,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on the PS5 charging pack 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -5757,6 +5891,20 @@
     ],
     "sets": [
       {
+        "id": "ll9gaq",
+        "format": "duo",
+        "memeFile": "running-bags.jpg",
+        "meme": "Me running to get every girl in my life the P.Louise box…",
+        "gift": "The gift every makeup girl wants 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Every girl in my life, sorted 🎀",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftforher"
+        ]
+      },
+      {
         "id": "5hzv7h",
         "format": "slides",
         "slides": [
@@ -5863,6 +6011,49 @@
         "posted": null
       },
       {
+        "id": "dv9i25",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-him.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting her a boring gift she'll forget…",
+                "at": 0.13,
+                "x": 0.42,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting her a gift she'll never forget",
+                "at": 0.13,
+                "x": 0.66,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "The gift she's been dropping hints about 🎁",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "She'll never forget this one 🥹",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftforher"
+        ]
+      },
+      {
         "id": "1ixu5f",
         "format": "meme",
         "meme": "Lads when she opens a present you actually put thought into",
@@ -5895,6 +6086,20 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "p5ruh9",
+        "format": "duo",
+        "memeFile": "gasp-phone.jpg",
+        "meme": "My girlfriend when she sees what I got her for Xmas…",
+        "gift": "Boyfriend of the year 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Boyfriend of the year 🎁",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftforher"
+        ]
       },
       {
         "id": "pe774g",
@@ -6652,7 +6857,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -6687,7 +6893,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on the P.Louise gift set 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -8874,7 +9081,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -8908,7 +9116,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on the medicube PDRN kit 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -8959,6 +9168,20 @@
     ],
     "linkName": "Mummy I Love You To The Moon",
     "sets": [
+      {
+        "id": "6acztu",
+        "format": "duo",
+        "memeFile": "dad-happy-tears.jpg",
+        "meme": "Dads after watching her open this on Xmas morning…",
+        "gift": "From the little one who can't say it yet 🥹",
+        "cta": "link below 👇👇👇",
+        "caption": "From the little one 🥹",
+        "hashtags": [
+          "tattyteddy",
+          "mummy",
+          "christmasgift"
+        ]
+      },
       {
         "id": "1jcm53",
         "format": "slides",
@@ -9022,6 +9245,49 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "totpal",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-him.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting your baby mum a boring gift she'll forget…",
+                "at": 0.13,
+                "x": 0.42,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting her a gift she'll never forget",
+                "at": 0.13,
+                "x": 0.66,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "From the little one who can't say it yet 🥹",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Her first Christmas as a mum 🥹",
+        "hashtags": [
+          "tattyteddy",
+          "mummy",
+          "christmasgift"
+        ]
       },
       {
         "id": "qads38",
@@ -9250,7 +9516,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -9284,7 +9551,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on the Tatty Teddy mummy book 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -9333,6 +9601,20 @@
     ],
     "linkName": "PDRN Pink Collagen Gel Mask",
     "sets": [
+      {
+        "id": "nxk6s3",
+        "format": "duo",
+        "memeFile": "running-bags.jpg",
+        "meme": "Me running to get all the girls in the family these for Xmas…",
+        "gift": "The PERFECT stocking filler 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Every girl in the family, sorted 🎀",
+        "hashtags": [
+          "medicube",
+          "giftforher",
+          "christmas"
+        ]
+      },
       {
         "id": "5mzzq3",
         "format": "slides",
@@ -9396,6 +9678,49 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "z5atf9",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-her.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting her another candle she'll forget…",
+                "at": 0.13,
+                "x": 0.41,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting her the skincare she'll actually use",
+                "at": 0.13,
+                "x": 0.61,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Look how cute they are 🥹",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Not another candle 😂",
+        "hashtags": [
+          "medicube",
+          "giftforher",
+          "christmas"
+        ]
       },
       {
         "id": "pbk27e",
@@ -9466,6 +9791,20 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "1ijpee",
+        "format": "duo",
+        "memeFile": "gasp-phone.jpg",
+        "meme": "Her when she realises what's in her stocking this year…",
+        "gift": "Stocking filler sorted 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Her stocking this year 🎀",
+        "hashtags": [
+          "medicube",
+          "giftforher",
+          "christmas"
+        ]
       },
       {
         "id": "092gl2",
@@ -9638,7 +9977,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -9672,7 +10012,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on the medicube pink masks 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -10135,6 +10476,20 @@
     "linkName": "PDRN Gua Sha Neck Cream",
     "sets": [
       {
+        "id": "4918we",
+        "format": "duo",
+        "memeFile": "running-bags.jpg",
+        "meme": "Me running to get my mum and nan this for Xmas…",
+        "gift": "The gift she'd never buy herself 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Mum and nan, sorted 🎀",
+        "hashtags": [
+          "medicube",
+          "giftforher",
+          "christmas"
+        ]
+      },
+      {
         "id": "kms707",
         "format": "slides",
         "slides": [
@@ -10197,6 +10552,49 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "ybjj03",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-him.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting your mum a box of chocolates again…",
+                "at": 0.13,
+                "x": 0.42,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting her the gift she'll show all her friends",
+                "at": 0.13,
+                "x": 0.66,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Perfect gift for mum 🎁",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Mum's gift this year 🥹",
+        "hashtags": [
+          "medicube",
+          "giftformum",
+          "christmas"
+        ]
       },
       {
         "id": "u7mcju",
@@ -10439,7 +10837,8 @@
             "photoAt": 0.6,
             "text": "Someone's f*cked up the price 😭",
             "at": 0.17,
-            "size": 76
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:1",
@@ -10473,7 +10872,8 @@
             "photoAt": 0.6,
             "text": "12.12 price drop on the medicube neck cream 😳",
             "at": 0.17,
-            "size": 72
+            "size": 68,
+            "box": true
           },
           {
             "image": "photo:0",
@@ -10907,6 +11307,618 @@
         ],
         "rendered": null,
         "posted": null
+      }
+    ]
+  },
+  {
+    "id": "philips-oneblade-360-face",
+    "brand": "Philips",
+    "name": "OneBlade 360 Face",
+    "url": "https://shop.tiktok.com/gb/pdp/1729429537605651873",
+    "price": "£44.99",
+    "forWho": "him",
+    "hashtags": [
+      "philips",
+      "oneblade"
+    ],
+    "commission": 9,
+    "status": "testing",
+    "photos": [
+      "assets/philips-oneblade-360-face/photo-1.jpg",
+      "assets/philips-oneblade-360-face/photo-2.jpg",
+      "assets/philips-oneblade-360-face/photo-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "pbco4o",
+        "format": "duo",
+        "memeFile": "running-park.jpg",
+        "meme": "Me running to get the lads the OneBlade for Xmas…",
+        "gift": "The gift he'll actually use every day 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Every lad in the family, sorted 🎁",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
+      },
+      {
+        "id": "idkfel",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-her.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting him socks and a mug again…",
+                "at": 0.13,
+                "x": 0.41,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting him the OneBlade he keeps hinting about",
+                "at": 0.13,
+                "x": 0.61,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Perfect gift for him 🎁",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Not socks this year 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
+      },
+      {
+        "id": "l8cv4z",
+        "format": "duo",
+        "memeFile": "dad-happy-tears.jpg",
+        "meme": "Dads on Xmas morning when they open the OneBlade…",
+        "gift": "Dad's gift sorted 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Dad's gift, sorted 🎁",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
+      },
+      {
+        "id": "6xmxos",
+        "format": "meme",
+        "meme": "Me when I realise I can get dad, the brother AND the boyfriend the same gift",
+        "deal": "",
+        "gift": "Gift for him sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Three lads, one gift 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
+      },
+      {
+        "id": "4ufb2p",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-santa.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting him another aftershave set…",
+                "at": 0.13,
+                "x": 0.38,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting him the shaver every lad wants",
+                "at": 0.13,
+                "x": 0.66,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "His gift this year 🎁",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
+      },
+      {
+        "id": "ndql26",
+        "format": "meme",
+        "meme": "The boyfriend when he finds the OneBlade under the tree",
+        "deal": "",
+        "gift": "Boyfriend gift sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Boyfriend gift, sorted 🎁",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
+      },
+      {
+        "id": "m7gvvb",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 68,
+            "box": true
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 on the OneBlade 360 🎁",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "1212"
+        ]
+      },
+      {
+        "id": "d65kvd",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 68,
+            "box": true
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "OneBlade 360 for Christmas 🎁",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "babyliss-curl-creator",
+    "brand": "BaByliss",
+    "name": "Curl Creator",
+    "url": "https://shop.tiktok.com/gb/pdp/1729946309593700664",
+    "price": "£37.50",
+    "wasPrice": "£80.00",
+    "forWho": "her",
+    "hashtags": [
+      "babyliss",
+      "curlcreator"
+    ],
+    "commission": 14,
+    "status": "testing",
+    "photos": [
+      "assets/babyliss-curl-creator/photo-1.jpg",
+      "assets/babyliss-curl-creator/photo-2.jpg",
+      "assets/babyliss-curl-creator/photo-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "fw1rwd",
+        "format": "duo",
+        "memeFile": "running-bags.jpg",
+        "meme": "Me running to get my sister the BaByliss Curl Creator for Xmas…",
+        "gift": "The gift she'll use every morning 🎀",
+        "cta": "link below 👇👇👇",
+        "caption": "Sister's gift, sorted 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "yctw5e",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-him.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting her a boring gift she'll forget…",
+                "at": 0.13,
+                "x": 0.42,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting her a gift she'll never forget",
+                "at": 0.13,
+                "x": 0.66,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Curls in minutes 🎀",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "She'll never forget this one 🥹",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "uthygc",
+        "format": "duo",
+        "memeFile": "gasp-phone.jpg",
+        "meme": "Her when she opens the Curl Creator on Xmas morning…",
+        "gift": "Perfect gift for her 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Her face on Xmas morning 🥹",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "vevalf",
+        "format": "meme",
+        "meme": "Me after finding the gift that does her curls for her",
+        "deal": "",
+        "gift": "Gift for her sorted 🎀",
+        "cta": "link here 👇👇",
+        "caption": "Gift for her, sorted 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "51bovf",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-santa.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting her another candle…",
+                "at": 0.13,
+                "x": 0.38,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting her the curler that does it for her",
+                "at": 0.13,
+                "x": 0.66,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Gift for her sorted 🎀",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Not another candle 😂",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "90n7ka",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 68,
+            "box": true
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 on the BaByliss Curl Creator 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "1212"
+        ]
+      },
+      {
+        "id": "aig73q",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 68,
+            "box": true
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "BaByliss Curl Creator for Christmas 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftforher"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "babyliss-big-hair",
+    "brand": "BaByliss",
+    "name": "Big Hair Rotating Dryer Brush",
+    "url": "https://shop.tiktok.com/gb/pdp/1729865144677472568",
+    "price": "£30.00",
+    "wasPrice": "£50.00",
+    "forWho": "her",
+    "hashtags": [
+      "babyliss",
+      "bighair"
+    ],
+    "commission": 8,
+    "status": "testing",
+    "photos": [
+      "assets/babyliss-big-hair/photo-1.jpg",
+      "assets/babyliss-big-hair/photo-2.jpg",
+      "assets/babyliss-big-hair/photo-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "rq7cfp",
+        "format": "duo",
+        "memeFile": "running-bags.jpg",
+        "meme": "Me running to get all the girls in the family the BaByliss Big Hair…",
+        "gift": "Salon blow-dry at home 🎀",
+        "cta": "link below 👇👇👇",
+        "caption": "Every girl in the family, sorted 🎀",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "l1yllm",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:doors-him.jpg",
+            "landscape": true,
+            "fit": "cover",
+            "texts": [
+              {
+                "text": "Getting her chocolates again…",
+                "at": 0.13,
+                "x": 0.42,
+                "width": 0.24,
+                "size": 46
+              },
+              {
+                "text": "Getting her a salon blow-dry every morning",
+                "at": 0.13,
+                "x": 0.66,
+                "width": 0.24,
+                "size": 46
+              }
+            ]
+          },
+          {
+            "image": "photo",
+            "fit": "cover",
+            "text": "Perfect gift for her 🎁",
+            "at": 0.15,
+            "size": 62,
+            "text2": "link below 👇👇👇",
+            "at2": 0.82,
+            "size2": 56
+          }
+        ],
+        "caption": "Better than chocolates 😂",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "rqg2wt",
+        "format": "duo",
+        "memeFile": "gasp-phone.jpg",
+        "meme": "Her when she sees the BaByliss Big Hair under the tree…",
+        "gift": "Gift for her sorted 🎁",
+        "cta": "link below 👇👇👇",
+        "caption": "Her face on Xmas morning 🥹",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "clzuw2",
+        "format": "meme",
+        "meme": "Mum when she gets the blow-dry brush everyone's on about",
+        "deal": "",
+        "gift": "Gift for mum sorted 🎀",
+        "cta": "link here 👇👇",
+        "caption": "Mum's gift, sorted 🎀",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftformum"
+        ]
+      },
+      {
+        "id": "v2oz10",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 68,
+            "box": true
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "12.12 on the BaByliss Big Hair 🎀",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "1212"
+        ]
+      },
+      {
+        "id": "e5siq7",
+        "format": "slides",
+        "lane": "flash",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Someone's f*cked up the price 😭",
+            "at": 0.17,
+            "size": 68,
+            "box": true
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.55,
+            "text": "{price}",
+            "at": 0.15,
+            "size": 76,
+            "text2": "Order soon for Christmas 🎄👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "BaByliss Big Hair for Christmas 🎀",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftforher"
+        ]
       }
     ]
   }

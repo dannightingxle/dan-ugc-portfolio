@@ -3,7 +3,7 @@
 #   - every night at 02:30:   node tiktok-shop/shop.mjs nightly  (prices, slides, that day's plan, schedules it -
 #                             overnight so the tool's Chrome isn't popping up while Dan's using the Mac)
 #   - Monday at 07:45:        node tiktok-shop/shop.mjs report --email
-#   - 09:05, 12:35, 17:05:    node tiktok-shop/shop.mjs flash --go  (price posts, only on config.json flash.days; does nothing otherwise)
+#   - 09:05, 11:05, 13:35, 16:05, 18:35, 20:35: node tiktok-shop/shop.mjs flash --go  (price posts, only on config.json flash.days; does nothing otherwise)
 # If the Mac is asleep at those times, macOS runs the job when it wakes.
 # Logs: tiktok-shop/out/logs/. Run again to update; scheduler/uninstall.sh removes both.
 set -e
@@ -37,5 +37,5 @@ PLIST
 
 plist uk.dansdailydeals.nightly "nightly" "<dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>30</integer></dict>"
 plist uk.dansdailydeals.report "report --email" "<dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>45</integer></dict>"
-plist uk.dansdailydeals.flash "flash --go" "<array><dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>5</integer></dict><dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>35</integer></dict><dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>5</integer></dict></array>"
+plist uk.dansdailydeals.flash "flash --go" "<array><dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>5</integer></dict><dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>5</integer></dict><dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>35</integer></dict><dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>5</integer></dict><dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>35</integer></dict><dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>35</integer></dict></array>"
 echo "Done. Node: $NODE, repo: $REPO"

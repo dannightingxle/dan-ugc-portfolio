@@ -4,7 +4,9 @@
    { bg: "<image data URL>" | null, fit: "contain" | "cover" | "fill" | "product" | "screenshot",
      photoAt,                            // product fit: where the photo sits (0-1 down the frame)
      zoom, shiftX,                       // small per-set variation
-     texts: [{ text, at, size }],        // at = 0-1 down the frame
+     width, height,                      // canvas size: 1080 x 1920 by default; 1600 x 900 for a landscape meme slide
+     texts: [{ text, at, size, x, width, box }],  // at = 0-1 down the frame; x = 0-1 across (centre); width = 0-1 of the
+                                         // frame to wrap in; box = white text on a red label (the shop "Someone's…" look)
      circle: { x, y } | null,            // red ring + arrow, as 0-1 of the picture
      sticker: { src, crop: {y0, y1}, at, width } | null  // a band of a picture (the shop price bar) laid on top
      chat: { name, time, color, messages: [{ me, text }] }  // a text conversation filling the slide
@@ -13,8 +15,8 @@
 
    Text is TikTok Sans, white with a black outline, like text added in the app. */
 
-const W = 1080;
-const H = 1920;
+let W = 1080;
+let H = 1920;
 const FONT = "TikTok Sans";
 const RED = "#f0261d";
 
@@ -49,9 +51,10 @@ function wrap(ctx, text, max) {
   return lines;
 }
 
-function caption(ctx, text, y, size) {
+function caption(ctx, text, y, size, opt = {}) {
   if (!text || !String(text).trim()) return;
-  const max = W - 160;
+  const cx = W * (opt.x ?? 0.5);
+  const max = opt.width ? W * opt.width : W - 160;
   const font = (s) => `700 ${s}px "${FONT}", "Helvetica Neue", Arial, sans-serif`;
   ctx.font = font(size);
   let lines = wrap(ctx, text, max);
@@ -60,18 +63,33 @@ function caption(ctx, text, y, size) {
     ctx.font = font(size);
     lines = wrap(ctx, text, max);
   }
-  const lh = size * 1.18;
+  const lh = size * (opt.box ? 1.3 : 1.18);
   const top = Math.min(H - 80 - (lines.length - 1) * lh, Math.max(80, y - ((lines.length - 1) * lh) / 2));
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
   ctx.miterLimit = 2;
+  if (opt.box) {
+    // One red label behind all the lines, like TikTok's "Label" text style.
+    const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + size * 0.9;
+    const h = lines.length * lh + size * 0.35;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.25)";
+    ctx.shadowBlur = 16;
+    ctx.beginPath();
+    ctx.roundRect(cx - w / 2, top - lh / 2 - size * 0.18, w, h, size * 0.28);
+    ctx.fillStyle = RED;
+    ctx.fill();
+    ctx.restore();
+  }
   lines.forEach((l, i) => {
-    ctx.strokeStyle = "#000";
-    ctx.lineWidth = size * 0.16;
-    ctx.strokeText(l, W / 2, top + i * lh);
+    if (!opt.box) {
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = size * 0.16;
+      ctx.strokeText(l, cx, top + i * lh);
+    }
     ctx.fillStyle = "#fff";
-    ctx.fillText(l, W / 2, top + i * lh);
+    ctx.fillText(l, cx, top + i * lh);
   });
 }
 
@@ -225,6 +243,8 @@ function drawNotify(ctx, n) {
 
 /** Returns the slide as a JPEG data URL. */
 window.drawSlide = async function drawSlide(spec, seed) {
+  W = spec.width ?? 1080;
+  H = spec.height ?? 1920;
   const c = document.createElement("canvas");
   c.width = W;
   c.height = H;
@@ -318,7 +338,7 @@ window.drawSlide = async function drawSlide(spec, seed) {
     if (typeof t.at === "number") y = H * t.at;
     else if (t.at === "price" && spot) y = Math.max(220, Math.min(spot.y - 520, H * 0.36));
     else y = area.height < H * 0.9 ? area.top + area.height * 0.62 : H * 0.45;
-    caption(ctx, t.text, y, t.size ?? 66);
+    caption(ctx, t.text, y, t.size ?? 66, t);
   }
   return c.toDataURL("image/jpeg", 0.9);
 };

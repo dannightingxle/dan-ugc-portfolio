@@ -10,6 +10,10 @@
   "sortBy": "videoRevenue",
   "audience": "UK men, dads and people buying gifts for them",
   "perDay": 30,
+  "window": [
+    "12:00",
+    "23:30"
+  ],
   "sounds": [
     "One More Sleep Leona Lewis",
     "Rockin Around The Christmas Tree slowed",
@@ -22,7 +26,7 @@
     "days": [
       "2026-12-12"
     ],
-    "perDay": 3,
+    "perDay": 6,
     "minDiscount": 15,
     "hideAfterHours": 48
   }
