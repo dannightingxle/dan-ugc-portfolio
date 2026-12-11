@@ -108,7 +108,8 @@ export function memes() {
   const labelled = read("memes/memes.json", []);
   const files = existsSync(join(ROOT, "memes")) ? readdirSync(join(ROOT, "memes")).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)) : [];
   const known = new Set(labelled.map((m) => m.file));
-  return [...labelled.filter((m) => files.includes(m.file)), ...files.filter((f) => !known.has(f)).map((file) => ({ file, label: "" }))];
+  // doors-*.jpg are the two-doors backgrounds: used by name ("meme:doors-her.jpg"), never picked in the meme rotation.
+  return [...labelled.filter((m) => files.includes(m.file)), ...files.filter((f) => !known.has(f) && !/^doors-/i.test(f)).map((file) => ({ file, label: "" }))];
 }
 
 export const today = () => new Date().toISOString().slice(0, 10);
