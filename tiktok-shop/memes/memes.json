@@ -1,9 +1,6 @@
 [
-  { "file": "running-bags.jpg", "label": "woman running across a supermarket car park with shopping bags (landscape, AI)" },
-  { "file": "running-park.jpg", "label": "man in a white shirt sprinting happily across a park (landscape, AI)" },
-  { "file": "dad-happy-tears.jpg", "label": "man on the sofa on Christmas morning, grinning with happy tears (landscape, AI)" },
-  { "file": "gasp-phone.jpg", "label": "woman gasping at her phone by the Christmas tree (landscape, AI)" },
-  { "file": "doors-santa.jpg", "label": "two doors, plain vs gold Christmas door, Santa deciding (landscape, AI; texts over doors at x 0.38 / 0.71)" },
-  { "file": "doors-him.jpg", "label": "two doors, dull wood vs gold, a man deciding (landscape, AI; texts at x 0.42 / 0.66)" },
-  { "file": "doors-her.jpg", "label": "two doors, grey vs gold with a wreath, a woman deciding (landscape, AI; texts at x 0.39 / 0.62, width 0.2)" }
+  {"file": "running-bags.jpg", "label": "woman running across a supermarket car park with shopping bags (landscape, AI)"},
+  {"file": "running-park.jpg", "label": "man in a white shirt sprinting happily across a park (landscape, AI)"},
+  {"file": "dad-happy-tears.jpg", "label": "man on the sofa on Christmas morning, grinning with happy tears (landscape, AI)"},
+  {"file": "gasp-phone.jpg", "label": "woman gasping at her phone by the Christmas tree (landscape, AI)"}
 ]
