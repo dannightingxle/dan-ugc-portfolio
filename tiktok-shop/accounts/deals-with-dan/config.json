@@ -6,5 +6,6 @@
     "days": []
   },
   "postAs": "video",
-  "clipModel": "grok-imagine-video-1.5"
+  "clipModel": "grok-imagine-video-1.5",
+  "useClips": false
 }

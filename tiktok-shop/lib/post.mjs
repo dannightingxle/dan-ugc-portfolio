@@ -108,7 +108,8 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await pause(4000);
     if (asVideo) {
       // The product's AI clips (from `clip`), one per set in turn, as the middle shot; none yet → slides only.
-      const clips = (product.clips ?? []).map((c) => join(ROOT, c)).filter((c) => existsSync(c));
+      // config.json "useClips": false turns the AI clips off (videos are then slides only).
+      const clips = (config().useClips === false ? [] : product.clips ?? []).map((c) => join(ROOT, c)).filter((c) => existsSync(c));
       const idx = Math.max(0, (product.sets ?? []).findIndex((s) => s.id === set.id));
       await page.locator('input[type="file"]').last().setInputFiles([makeVideo(files, { clip: clips.length ? clips[idx % clips.length] : null })]);
       await page.locator('[contenteditable="true"]').first().waitFor({ timeout: 90_000 });
