@@ -1,0 +1,39 @@
+{
+  "style": "Same stylised 3D cartoon render as the reference sheet (soft clay / game-engine look, chunky sculpted hair, big expressive eyes, soft global illumination). Keep the character's face, hair colour and clothes exactly as on the reference sheet. Simple cosy UK home or location set. Vertical 9:16 frame, character framed for a phone screen. No text, no captions, no logos, no watermark.",
+  "medicube": {
+    "sheet": "c54fde08-d038-46cd-9289-dc6d9766e506",
+    "product": "60f69ed8-3cb0-46b7-a468-0ec044b5c4e0",
+    "realPhoto": "work/medicube-product.jpg",
+    "realPhoto2": "../../assets/medicube-pdrn-gel-mask/photo-2.jpg",
+    "shots": [
+      {"id":"m1","from":0.0,"to":3.5,"img":"Medium close-up at a family dining table: the young nurse from the sheet (auburn hair, teal scrubs) sits slumped, very tired with dark puffy red-rimmed eyes and dry blotchy red cheeks. Her mum from the sheet (grey bob, purple cardigan) sits beside her, leaning in, looking worried.","move":"The mum leans closer and asks a worried question; the daughter blinks slowly and looks up, exhausted. Gentle slow push-in."},
+      {"id":"m2","from":3.5,"to":6.3,"img":"A long hospital corridor at dawn, pale pink-orange light through big windows. The nurse from the sheet in teal scrubs trudges towards camera, shoulders slumped, exhausted, holding a takeaway coffee cup.","move":"She trudges slowly towards camera, yawning. Camera slowly tracks back."},
+      {"id":"m3","from":6.3,"to":10.1,"img":"A small UK bedroom at night, lamp off, blue moonlight. The young woman from the sheet, now in pastel pyjamas, is asleep in bed. Right next to the bed an old white panel radiator glows warm orange with visible wavy heat shimmer drifting over her face.","move":"Heat shimmer ripples from the radiator over her sleeping face; she shifts in her sleep. Slow push-in towards her face."},
+      {"id":"m4","from":10.1,"to":13.5,"img":"Extreme macro close-up cutaway in cartoon style: a patch of soft pink cartoon cheek skin filling the frame against a warm orange background, with tiny water droplets evaporating up off it as little white puffs and the surface starting to wrinkle like a raisin.","move":"Little droplets evaporate upward as the skin slowly wrinkles and dries like a raisin. Very slow push-in."},
+      {"id":"m5","from":13.5,"to":16.1,"img":"In the bedroom in daylight: the young woman from the sheet in pyjamas, and her friend (new character in the same style: short black bob, mustard yellow jumper) hands her the pink medicube PDRN Pink Collagen Gel Mask box exactly as in the product reference photo (pale pink box, black medicube logo, pink sheets). The box is held clearly towards camera.","product":true,"move":"The friend holds the pink box out with a knowing smile; the woman takes it, curious. Gentle camera drift."},
+      {"id":"m6","from":19.6,"to":22.0,"img":"Bathroom mirror at night: the young woman from the sheet in pastel pyjamas smoothing a translucent pink jelly sheet mask onto her face with both hands, pleased.","move":"She smooths the pink jelly mask over her cheeks with her fingertips. Slow push-in."},
+      {"id":"m7","from":22.0,"to":24.8,"img":"Morning sunlight in the bedroom: the young woman from the sheet sits up in bed in pastel pyjamas, the face mask now completely clear and transparent, and peels it off to reveal smooth glowing dewy skin. She is delighted.","move":"She peels the clear mask off and her skin glows; she smiles widely. Gentle push-in."},
+      {"id":"m8","from":24.8,"to":30.4,"img":"A cosy family Christmas dinner in a UK dining room, crackers and a roast on the table, fairy lights. The young woman from the sheet (auburn hair, now a festive green jumper) with glowing smooth skin, smiling. Her mum from the sheet leans right in close to her face, eyes wide, amazed.","move":"The mum leans right in, squinting at her daughter's face in amazement, then asks a question; the daughter grins. Slow push-in."}
+    ],
+    "real": [{"id":"P1","from":16.1,"to":19.6,"photo":"realPhoto"},{"id":"P2","from":30.4,"to":33.6,"photo":"realPhoto2"}],
+    "end": 33.6
+  },
+  "plouise": {
+    "sheet": "7aff976b-c059-40d2-858a-d092ebb7e6ed",
+    "product": "287562a7-59bc-4257-bf55-8f52f047ceb1",
+    "realPhoto": "../../assets/plouise-8-piece-gift-set/photo-1.jpg",
+    "realPhoto2": "../../assets/plouise-8-piece-gift-set/photo-2.jpg",
+    "shots": [
+      {"id":"p1","from":0.0,"to":5.97,"img":"Inside a petrol station shop at night under harsh fluorescent lights, tinsel on the shelves: the boyfriend from the sheet (dark hair, stubble, navy hoodie) looks panicked, grabbing a sad little candle in a glass jar off a shelf.","move":"He panics, looks left and right, then grabs the candle and stares at it doubtfully. Gentle handheld push-in."},
+      {"id":"p2","from":5.97,"to":10.1,"img":"A cosy UK living room with a decorated Christmas tree and fairy lights: the blonde woman from the sheet in her red jumper sits on the sofa holding up her phone, giving a sly, scheming smile to camera.","move":"She raises an eyebrow and gives a sly scheming smile, waggling her phone. Slow push-in."},
+      {"id":"p3","from":10.1,"to":13.0,"img":"The same living room: a phone lies face-up on the arm of the sofa, its screen glowing (screen content not readable). The boyfriend from the sheet in his navy hoodie leans over the sofa, peering down at it, curious.","move":"He leans in and squints at the phone screen, then his eyes widen. Slow push-in."},
+      {"id":"p4","from":13.0,"to":16.0,"img":"The P.Louise gift set exactly as in the product reference photo - the white cylindrical vanity case with gold zip, gold embroidered horses and gold 'Pb' heart, with its white and pale-blue make-up and skincare boxes and tubes - sitting on a wooden coffee table in the cosy living room next to the Christmas tree, soft fairy-light glow.","product":true,"move":"Slow push-in on the gift set as fairy lights twinkle."},
+      {"id":"p5","from":20.46,"to":23.6,"img":"Christmas morning by the tree, warm light: the boyfriend from the sheet in pyjamas and his hoodie proudly hands the blonde woman from the sheet (in Christmas pyjamas) a big wrapped present with a red bow.","move":"He hands over the present with a proud grin; she takes it, excited. Gentle camera drift."},
+      {"id":"p6","from":23.6,"to":26.4,"img":"Christmas morning by the tree: the blonde woman from the sheet in Christmas pyjamas screams with joy, both hands on her cheeks, mouth wide open, torn wrapping paper flying around her.","move":"She screams with delight, bouncing, wrapping paper fluttering. Slight camera shake."},
+      {"id":"p7","from":26.4,"to":31.2,"img":"The living room on Christmas morning: the sister from the sheet (curly dark hair, green jumper) asks the boyfriend from the sheet a question; he sits on the sofa with his arms folded, shrugging smugly.","move":"The sister asks, pointing; he shrugs smugly and says something modest. Slow push-in."},
+      {"id":"p8","from":31.2,"to":33.8,"img":"Close-up of the blonde woman from the sheet in Christmas pyjamas looking straight into the camera with a deadpan, unimpressed raised eyebrow, the Christmas tree softly blurred behind.","move":"She turns her eyes slowly to camera with a deadpan raised eyebrow. Very slow push-in."}
+    ],
+    "real": [{"id":"P1","from":16.0,"to":20.46,"photo":"realPhoto"},{"id":"P2","from":33.8,"to":38.06,"photo":"realPhoto2"}],
+    "end": 38.06
+  }
+}
