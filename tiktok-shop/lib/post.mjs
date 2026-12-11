@@ -145,11 +145,37 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await pause();
     await step("2-caption");
 
-    // 3. The sound: search, use the top result. (A video post may not offer "Add sound" on this page: then it goes up
-    //    with its own silent track and the run says so.)
-    const canAddSound = !asVideo || (await page.getByRole("button", { name: "Add sound" }).count()) > 0;
-    if (sound && !canAddSound) console.log(`(No "Add sound" for this video post - ${set.id} goes up without "${sound}".)`);
-    if (sound && canAddSound) {
+    // 3. The sound: search, use the top result.
+    if (sound && asVideo) {
+      // A video's sound goes on in Studio's editor: Sounds → search → the top result's "+" → Save. The video's own
+      // track is silent, so the song is all you hear. If nothing is found it goes up silent and says so.
+      await page.getByRole("button", { name: "Sounds" }).first().click();
+      await pause(4000);
+      await dismissTips(page);
+      const search = page.getByPlaceholder("Search sounds");
+      await search.click();
+      await search.pressSequentially(sound, { delay: 45 });
+      await page.keyboard.press("Enter");
+      await pause(5000);
+      const hit = page.getByRole("listitem").filter({ hasText: /\d\d:\d\d · / }).first();
+      if (await hit.count()) {
+        const name = (await hit.innerText()).replace(/\s+/g, " ").trim();
+        await hit.hover();
+        await pause(500);
+        await hit.getByRole("button").last().click();
+        await pause(3500);
+        await dismissTips(page);
+        await step("3-sound");
+        await page.getByRole("button", { name: "Save", exact: true }).click();
+        await pause(6000);
+        console.log(`Sound: ${name}`);
+      } else {
+        console.log(`(No sound found for "${sound}" - ${set.id} goes up without one.)`);
+        await page.getByRole("button", { name: "Cancel", exact: true }).click().catch(() => {});
+        await pause(2000);
+      }
+    }
+    if (sound && !asVideo) {
       await page.getByRole("button", { name: "Add sound" }).click();
       await pause(2500);
       const search = page.getByPlaceholder("Search sounds");
