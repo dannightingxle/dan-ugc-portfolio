@@ -1,0 +1,76 @@
+{
+ "product": "plouise-8-piece-gift-set",
+ "photo": "assets/plouise-8-piece-gift-set/photo-1.jpg",
+ "sheetId": "7aff976b-c059-40d2-858a-d092ebb7e6ed",
+ "productLook": "a white cylindrical vanity case with a gold zip and a short white handle, gold embroidered horses and a gold heart badge on the front, with small white and pale-blue make-up and skincare items around it (a lip oil, a lip serum tube, an eye cream, a sheet mask sachet, cleansing wipes, a small highlighter pot). White, pale blue and gold only.",
+ "vo": "Every Christmas, her boyfriend panics on the twenty-third and buys her a candle from the petrol station. To be fair, it's a nice candle. Lasts about a week. This year she dropped a hint. Not a subtle one. She left her phone open on this. The P.Louise eight-piece gift set. A proper vanity case with eight bits of make-up and skincare inside, so it's still on her dressing table in March. Christmas morning, she actually screams. Her sister asks where he found it. He says he just knew. He did not just know. Order soon for Christmas. Tap the basket before he forgets again.",
+ "shots": [
+  {
+   "id": "p1",
+   "at": "",
+   "reuse": "research/zach/work/plouise/p1-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "q1",
+   "at": "To be fair",
+   "img": "A cosy UK living room windowsill in the evening: a small candle in a plain glass jar burning, and the blonde woman from the sheet in her red jumper leaning in to sniff it, mildly impressed, eyebrows raised.",
+   "move": "The candle flame flickers; she leans in, sniffs, and gives a small fair-enough nod."
+  },
+  {
+   "id": "p2",
+   "at": "This year she",
+   "reuse": "research/zach/work/plouise/p2-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "p3",
+   "at": "She left her",
+   "reuse": "research/zach/work/plouise/p3-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "pp1",
+   "at": "The P.Louise",
+   "product": true,
+   "img": "The cosy living room with a decorated Christmas tree: the P.Louise vanity case gift set sits on the wooden coffee table, large in frame, glowing softly in the fairy lights; the boyfriend from the sheet (dark hair, stubble, navy hoodie) kneels beside it, staring at it, impressed.",
+   "move": "Fairy lights twinkle; the boyfriend leans in towards the gift set with wide eyes and a slow nod."
+  },
+  {
+   "id": "pp2",
+   "at": "A proper vanity",
+   "product": true,
+   "img": "A pretty dressing table with a mirror and fairy lights: the white vanity case with gold zip sits open on the table with its make-up and skincare items lined up beside it; the blonde woman from the sheet in a cosy pink jumper dabs a little highlighter on her cheek, pleased.",
+   "move": "She dabs highlighter on her cheekbone and admires herself in the mirror, smiling; the fairy lights twinkle."
+  },
+  {
+   "id": "p6",
+   "at": "Christmas morning",
+   "reuse": "research/zach/work/plouise/p6-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "p7",
+   "at": "Her sister asks",
+   "img": "",
+   "move": "The sister asks, pointing; he shrugs smugly and says something modest. Slow push-in."
+  },
+  {
+   "id": "p8",
+   "at": "He did not",
+   "img": "",
+   "move": "She turns her eyes slowly to camera with a deadpan raised eyebrow. Very slow push-in."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The white P.Louise vanity case with gold zip, gold horses and gold heart, with a few of its white and pale-blue items beside it, sitting on a cosy dressing table in the lower half of the frame, slightly left of centre, twinkly warm fairy lights and a small Christmas tree softly blurred behind. Empty soft-focus space in the top third.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in and slight drift."
+ }
+}

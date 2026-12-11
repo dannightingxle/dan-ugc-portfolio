@@ -36,6 +36,12 @@ else if (cmd === "quote" || cmd === "run") {
   const quote = (await api("POST", "/quotes", { model, mode, input })).json.data ?? {};
   console.error(`quote ${model}/${mode}: max ${quote.maximum}`);
   if (cmd === "quote") process.exit(0);
+  // Spending cap for a batch: BUDGET_SINCE (ISO time) + BUDGET_MAX (USD). Refuses a run that would go over.
+  if (process.env.BUDGET_SINCE && process.env.BUDGET_MAX) {
+    const spent = readFileSync(SPEND, "utf8").trim().split("\n").map((l) => JSON.parse(l))
+      .filter((r) => r.at >= process.env.BUDGET_SINCE).reduce((t, r) => t + Number(r.cost || 0), 0);
+    if (spent + Number(quote.maximum) > Number(process.env.BUDGET_MAX)) throw new Error(`BUDGET: spent ${spent.toFixed(3)}, this run ${quote.maximum}, cap ${process.env.BUDGET_MAX}`);
+  }
   const req = (await api("POST", "/requests", { quoteId: quote.id ?? quote.quoteId, maximum: quote.maximum }, { "Idempotency-Key": randomUUID() })).json.data ?? {};
   for (let i = 0; ; i++) {
     const { json, res } = await api("GET", `/requests/${req.id}`);

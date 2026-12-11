@@ -1,0 +1,90 @@
+{
+ "product": "medicube-pdrn-gel-mask",
+ "photo": "research/zach/work/medicube-product.jpg",
+ "sheetId": "c54fde08-d038-46cd-9289-dc6d9766e506",
+ "productLook": "a flat pale-pink square box with '4EA' in pink at the top right, and pale-pink flat foil sachets, each with the black 'medicube' logo with a small square cross symbol, the words 'PDRN PINK COLLAGEN GEL MASK', and a soft pink jelly mask pictured on it. Pale pink everywhere, black logo. The masks themselves are translucent pink jelly sheet masks.",
+ "vo": "Her mum asked if she'd been crying. She hadn't. Three night shifts in a row, the heating on all night, and her skin was drying out like a raisin. Her night cream wasn't bad. Smelled lovely. Gone by two in the morning. So her mate gave her this. The medicube pink collagen gel mask. It goes on pink before bed, and once it's turned clear, it's soaked in. Next family dinner, her mum leans right in. \"What have you done to your face?\" Over three hundred thousand sold. Four in a box, so one goes in her stocking. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "m1",
+   "at": "",
+   "reuse": "research/zach/work/medicube/m1-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "m2",
+   "at": "Three night",
+   "reuse": "research/zach/work/medicube/m2-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "m3",
+   "at": "the heating",
+   "reuse": "research/zach/work/medicube/m3-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "m4",
+   "at": "like a raisin",
+   "reuse": "research/zach/work/medicube/m4-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "n1",
+   "at": "Her night cream",
+   "img": "Her bedroom at night, warm lamp light: the young woman from the sheet (auburn hair) in pastel pyjamas sits on the edge of her bed rubbing night cream from a small round white jar onto her cheeks, sniffing it happily.",
+   "move": "She rubs the cream into her cheeks, then lifts the jar and sniffs it with a happy little smile."
+  },
+  {
+   "id": "n2",
+   "at": "Gone by two",
+   "img": "The same bedroom at 2am, dark blue moonlight, the radiator glowing orange: the young woman from the sheet sits up in bed wide awake, touching her dry tight cheek with her fingertips, grumpy.",
+   "move": "She sits up, touches her dry cheek and frowns grumpily, then flops back onto the pillow."
+  },
+  {
+   "id": "mp1",
+   "at": "So her mate",
+   "product": true,
+   "img": "In her bedroom in daylight: her friend (new character in the same style: short black bob, mustard yellow jumper) hands the young woman from the sheet (auburn hair, pastel pyjamas) the pale pink medicube gel mask box, held up clearly towards camera between them.",
+   "move": "The friend holds the pink box out with a knowing grin; the woman takes it with both hands and looks at it, curious."
+  },
+  {
+   "id": "mp2",
+   "at": "It goes on",
+   "product": true,
+   "img": "Bathroom mirror at night: the young woman from the sheet in pastel pyjamas has a translucent pink jelly sheet mask on her face and holds up one pale pink medicube mask sachet next to her face, smiling at the mirror.",
+   "move": "She smooths the pink jelly mask on her cheek with one hand and gives a pleased little wiggle, holding the sachet up."
+  },
+  {
+   "id": "m7",
+   "at": "and once it's",
+   "reuse": "research/zach/work/medicube/m7-wan-1.mp4",
+   "img": "",
+   "move": ""
+  },
+  {
+   "id": "m8",
+   "at": "Next family dinner",
+   "img": "",
+   "move": "The mum leans right in, squinting at her daughter's face in amazement, then asks a question; the daughter grins. Slow push-in."
+  },
+  {
+   "id": "mp3",
+   "at": "Over three hundred",
+   "product": true,
+   "img": "A cosy UK living room at Christmas, fairy lights: the young woman from the sheet (auburn hair, festive green jumper) holds the pale pink medicube box of four masks and slips one pink mask sachet into a red Christmas stocking hanging on the fireplace.",
+   "move": "She slides one pink sachet into the red stocking and pats it, smiling, the fairy lights twinkling."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The pale pink medicube gel mask box and two pink sachets sitting on a cosy bedroom dressing table, in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in and slight drift around the box."
+ }
+}
