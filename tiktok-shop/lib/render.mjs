@@ -106,7 +106,7 @@ export function slidesFor(product, set, index) {
     ];
   }
   return (set.slides ?? []).map((s, i) => {
-    const bgRef = s.image ?? "black";
+    const bgRef = s.split ? "black" : (s.image ?? "black");
     const fit = s.fit ?? (bgRef === "screenshot" ? "screenshot" : bgRef.startsWith("meme") ? "contain" : "cover");
     const texts = [];
     if (s.text) texts.push({ text: fill(s.text), at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? 66, box: s.box, x: s.x, width: s.width });
@@ -127,6 +127,8 @@ export function slidesFor(product, set, index) {
       photoAt: s.photoAt,
       chat: s.chat ?? null,
       notify: s.notify ?? null,
+      // "mine's better": two pictures stacked, e.g. ["grey", "photo:1"]; "grey" (or any "#rrggbb") is a flat panel.
+      split: s.split ? s.split.map((ref) => (ref === "grey" || ref.startsWith("#") ? { bg: null, color: ref === "grey" ? null : ref } : { bg: img(ref) })) : null,
       circle: s.circle ? (product.priceSpot ?? null) : null,
       sticker,
       texts,

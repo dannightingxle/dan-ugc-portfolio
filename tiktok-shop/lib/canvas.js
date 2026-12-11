@@ -11,6 +11,8 @@
      sticker: { src, crop: {y0, y1}, at, width } | null  // a band of a picture (the shop price bar) laid on top
      chat: { name, time, color, messages: [{ me, text }] }  // a text conversation filling the slide
      notify: { from, text, time, at, color }               // a phone notification banner
+     split: [{ bg, color }, { bg, color }] | null  // the "mine's better" comparison: two halves stacked (top / bottom),
+                                         // each a whole photo on a blurred copy of itself, or a flat colour when bg is null
    }
 
    Text is TikTok Sans, white with a black outline, like text added in the app. */
@@ -257,7 +259,42 @@ window.drawSlide = async function drawSlide(spec, seed) {
   let area = { top: 0, height: H };
   let spot = null;
 
-  if (img && spec.fit === "contain") {
+  if (spec.split) {
+    // Two halves, top and bottom, split by a white line: the "boring gift" (often a flat grey panel with a big emoji
+    // drawn as text) against our product.
+    for (const [i, half] of spec.split.entries()) {
+      const top = i * (H / 2);
+      const hh = H / 2;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, top, W, hh);
+      ctx.clip();
+      const im = half.bg ? await load(half.bg) : null;
+      if (!im) {
+        ctx.fillStyle = half.color ?? "#77787b";
+        ctx.fillRect(0, top, W, hh);
+      } else {
+        const sb = Math.max(W / im.width, hh / im.height) * 1.15;
+        ctx.filter = "blur(40px) brightness(0.55)";
+        ctx.drawImage(im, (W - im.width * sb) / 2, top + (hh - im.height * sb) / 2, im.width * sb, im.height * sb);
+        ctx.filter = "none";
+        // A little below the middle of its half, leaving room for a label above it.
+        const s = Math.min((W * 0.8) / im.width, (hh * 0.74) / im.height) * zoom;
+        const w = im.width * s;
+        const h = im.height * s;
+        const y = top + hh * 0.56 - h / 2;
+        ctx.shadowColor = "rgba(0,0,0,0.4)";
+        ctx.shadowBlur = 40;
+        ctx.beginPath();
+        ctx.roundRect((W - w) / 2, y, w, h, 28);
+        ctx.clip();
+        ctx.drawImage(im, (W - w) / 2, y, w, h);
+      }
+      ctx.restore();
+    }
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, H / 2 - 5, W, 10);
+  } else if (img && spec.fit === "contain") {
     const s = Math.min(W / img.width, H / img.height) * zoom;
     const w = img.width * s;
     const h = img.height * s;

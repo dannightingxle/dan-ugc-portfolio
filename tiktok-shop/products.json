@@ -1753,6 +1753,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "yln66x",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:1"
+            ],
+            "texts": [
+              {
+                "text": "Gym boyfriend gift: who did it better?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🧦",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Novelty gym socks 🧦",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "Krispy Kreme protein 🍩",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "The socks were a laugh for 5 minutes…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "this he'll drink every day after the gym 🍩",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "10/10 gym boyfriend gift 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Gym socks vs Krispy Kreme protein 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftforhim"
+        ]
       }
     ],
     "priceCheckedAt": "2026-12-02T21:38:46.339Z"
@@ -3710,6 +3777,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "ify9zg",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:1"
+            ],
+            "texts": [
+              {
+                "text": "What's better for the desk-job dad?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "☕",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Another mug ☕",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "Focus pouches 🧠",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "He's got a cupboard full of mugs…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "these fit in his pocket for the 3pm slump 🧠",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Desk-job dad's stocking 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Mug vs focus pouches 🧠",
+        "hashtags": [
+          "neutonic",
+          "focuspouches",
+          "stockingfiller"
+        ]
       }
     ],
     "priceCheckedAt": "2026-12-02T21:38:46.339Z"
@@ -5859,6 +5993,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "4lj35n",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:2"
+            ],
+            "texts": [
+              {
+                "text": "What did you get the gamer?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🎟️",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Another game voucher 😐",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "Never-dies controller 🎮",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Controller dies mid-game every night…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "this keeps it going for hours 🎮",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Gamer's present: sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Voucher vs never-dies controller 🎮",
+        "hashtags": [
+          "ps5",
+          "gaming",
+          "giftforhim"
+        ]
       }
     ],
     "priceCheckedAt": "2026-12-02T21:38:46.339Z"
@@ -7893,6 +8094,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "965hwa",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:0"
+            ],
+            "texts": [
+              {
+                "text": "What did you get her for Christmas?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🧦🧦",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "What he got her 😐",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "What she actually wanted 😍",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:3",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Socks end up in a drawer by Boxing Day…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "this she'll open on Christmas morning and use all January 🎀",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:5",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Her stocking: sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Socks vs this 🎀",
+        "hashtags": [
+          "plouise",
+          "whatatreat",
+          "giftforher"
+        ]
       }
     ],
     "priceCheckedAt": "2026-12-02T21:38:46.339Z"
@@ -9139,6 +9407,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "giauxu",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:1"
+            ],
+            "texts": [
+              {
+                "text": "What's better for your sister: this or this?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "💐",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Flowers (dead by Friday) 🥀",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "The medicube kit 🎀",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Flowers last about 5 days…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "this kit lasts her well into the new year 🫶",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Sister's present: sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Flowers vs the medicube kit 🎀",
+        "hashtags": [
+          "medicube",
+          "kbeauty",
+          "giftforher"
+        ]
       }
     ]
   },
@@ -9574,6 +9909,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "a13lt4",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:1"
+            ],
+            "texts": [
+              {
+                "text": "From the little one: what did they get Mummy?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🖍️",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "A drawing on the fridge 🖍️",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "A book she'll keep forever 🥹",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "The drawing comes down in January…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "this she'll read to them every bedtime 🥹",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Mummy's first Christmas present 💕",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Drawing vs the moon & back book 🥹",
+        "hashtags": [
+          "tattyteddy",
+          "mummy",
+          "christmas"
+        ]
       }
     ]
   },
@@ -10447,6 +10849,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "47bhk2",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:0"
+            ],
+            "texts": [
+              {
+                "text": "Be honest, what did you get your girlfriend?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🕯️",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Another candle 😴",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "Overnight glow masks ✨",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "A candle is gone in a week…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "she'll wake up glowing with these all winter ✨",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "10/10 boyfriend gift 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Candle vs glow masks ✨",
+        "hashtags": [
+          "medicube",
+          "giftforher",
+          "christmas"
+        ]
       }
     ]
   },
@@ -11307,6 +11776,73 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "pfgdpv",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:0"
+            ],
+            "texts": [
+              {
+                "text": "What did you get your mum this year?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🧣",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Another scarf 😐",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "Her new nightly ritual 💆‍♀️",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "She's already got 12 scarves…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "this she'll use every single night 💆‍♀️",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:3",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Mum's pamper present 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Scarf vs gua sha cream 💆‍♀️",
+        "hashtags": [
+          "medicube",
+          "giftformum",
+          "christmas"
+        ]
       }
     ]
   },
@@ -11534,6 +12070,73 @@
           "oneblade",
           "giftforhim"
         ]
+      },
+      {
+        "id": "61elrn",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:0"
+            ],
+            "texts": [
+              {
+                "text": "What did you get him for Christmas?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🧴",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Aftershave gift set 😴",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "OneBlade 360 🪒",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "He's got 3 unopened aftershave sets…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "he'll use this every morning 🪒",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "His present: sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Aftershave set vs OneBlade 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftforhim"
+        ]
       }
     ]
   },
@@ -11748,6 +12351,73 @@
           "curlcreator",
           "giftforher"
         ]
+      },
+      {
+        "id": "xqks0n",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:0"
+            ],
+            "texts": [
+              {
+                "text": "Who got her the better gift?",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🍫",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Box of chocs 🍫",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "Salon curls at home 💇‍♀️",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Chocolates are gone by the 26th…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "she'll have salon curls for every night out 💇‍♀️",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Gift she'll actually use 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Chocs vs salon curls 💇‍♀️",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftforher"
+        ]
       }
     ]
   },
@@ -11914,6 +12584,73 @@
           }
         ],
         "caption": "BaByliss Big Hair for Christmas 🎀",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftforher"
+        ]
+      },
+      {
+        "id": "4yfxxf",
+        "format": "slides",
+        "slides": [
+          {
+            "split": [
+              "grey",
+              "photo:0"
+            ],
+            "texts": [
+              {
+                "text": "Last year's gift vs this year's gift",
+                "at": 0.08,
+                "size": 60
+              },
+              {
+                "text": "🛁",
+                "at": 0.25,
+                "size": 220
+              },
+              {
+                "text": "Bath set (again) 🫧",
+                "at": 0.43,
+                "size": 56
+              },
+              {
+                "text": "VS",
+                "at": 0.5,
+                "size": 60,
+                "box": true
+              },
+              {
+                "text": "Blow-dry at home 💁‍♀️",
+                "at": 0.565,
+                "size": 56
+              }
+            ]
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "She's still got last year's bath set…",
+            "at": 0.15,
+            "size": 64,
+            "text2": "this gives her a bouncy blow-dry every morning 💁‍♀️",
+            "at2": 0.86,
+            "size2": 56
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Upgrade her Christmas 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Bath set vs Big Hair 💁‍♀️",
         "hashtags": [
           "babyliss",
           "bighair",

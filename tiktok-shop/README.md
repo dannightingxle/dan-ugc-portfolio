@@ -41,6 +41,7 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
 | `list` | Our products, their sets, and what each still needs. |
 | `templates <product> [--count 10]` | Adds meme-format sets from templates (quick filler; Claude-written sets are better). |
 | `render <product> [--all \| --sets a,b]` | Draws the sets not yet rendered → `out/<date>-<product>/` (slides, `captions.txt`, zip, `preview.jpg`). |
+| `winners [--days 14] [--min 3000] [--fresh] [--json]` | Our sets that broke out (from the latest `results`/`report` run, or `--fresh`), with how many versions of each are written and how many more to write (10 for 10k+, 5 for 3k+). |
 | `posted <product> <set> […]` | Marks sets as posted. |
 | `prices` | Re-checks every live product's price on TikTok Shop and updates it. **Run it the morning you post**: prices jumped back after Cyber Monday and move day to day. `render` refuses to draw price slides from a price older than 24 hours. |
 
@@ -158,6 +159,19 @@ Two more slide types (from @nazshopfnds' 308k post): `"chat": { "name": "Mum ❤
 
 **Two doors** (@shoppytokky2, 340k and 103k): a `slides` set whose first slide is a doors picture with a line over each door, using `texts`: `{ "image": "meme:doors-him.jpg", "landscape": true, "fit": "cover", "texts": [{ "text": "Getting her a boring gift she'll forget…", "at": 0.13, "x": 0.42, "width": 0.24, "size": 46 }, { "text": "Getting her a gift she'll never forget", "at": 0.13, "x": 0.66, "width": 0.24, "size": 46 }] }`. The door pictures are kept out of `memes.json` so meme sets never pick them; their label spots: doors-santa x 0.38 / 0.71, doors-him x 0.42 / 0.66, doors-her x 0.39 / 0.62 (width 0.2).
 
+**"Mine's better"** (@trenton.giles17: 10m views on "What did you get your girlfriend for Christmas?", split screen, one gift against another): a `slides` set whose first slide is two pictures stacked with `split`, the usual boring gift as a flat grey panel with a big emoji, our product underneath, a question hook on top and a red VS on the line. Slide 2 names the boring gift's flaw and the fix ("A candle is gone in a week…" / "she'll wake up glowing with these all winter ✨"); slide 3 is the gift line and "link below 👇👇". No prices.
+
+```json
+{ "split": ["grey", "photo:0"], "texts": [
+    { "text": "Be honest, what did you get your girlfriend?", "at": 0.08, "size": 60 },
+    { "text": "🕯️", "at": 0.25, "size": 220 },
+    { "text": "Another candle 😴", "at": 0.43, "size": 56 },
+    { "text": "VS", "at": 0.5, "size": 60, "box": true },
+    { "text": "Overnight glow masks ✨", "at": 0.565, "size": 56 } ] }
+```
+
+`split` takes two picture references (top, bottom); `"grey"` or a `"#rrggbb"` is a flat panel. Hooks that worked for him: "What did you get her/him for Christmas?", "Who got her the better gift?", "What's better, this or this?", "Last year's gift vs this year's gift".
+
 Slide fields: `{price}` in a text is replaced with the price line. `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `product`, `fill`, `screenshot`; picked by default), `photoAt` (product fit: where the photo sits), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `texts` (extra lines, each with `text`, `at`, `x` = 0-1 across, `width` = 0-1 to wrap in, `size`, `box`), `box`/`box2` (white text on a red label, the shop "Someone's…" look), `landscape` (a 1600x900 slide), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
 
 ## Playbook
@@ -178,6 +192,7 @@ What we've learnt from the accounts doing it (Nov 2026):
   - The price bar as a sticker on a real product photo instead of its own slide.
 - **Volume:** 5-15 posts per product, every one a different meme, line and sound. Spread them through the day.
 - **When to stop:** 12 posts with nothing over 2k → drop. Anything over 10k → 10 more variations straight away.
+- **Remake winners first** (@trenton.giles17: "one viral video can turn into 10"). Before writing new sets, run `winners`: for each set it lists, write the versions it asks for, a copy of the set with `"variantOf": "<set id>"`, the same product, format and pictures, and a new hook / first line and caption (each caption must differ, so the report can tell them apart). Then try the winning format on similar products. Fresh product sets come after that.
 - **Captions:** a few words at most. Hashtags: brand, product type, the moment.
 
 **No prices on slides (default, `"priceOnSlides": false` in config.json).** Prices on TikTok Shop change by the hour (Krispy Kreme whey went £14.49 → £16.99 in an hour on 3 Dec), posts are scheduled hours ahead and stay up for years, and TikTok Shop gives violations for prices that no longer exist (Dan has had them on two-year-old videos). The product link shows the live price. So: no £, no "x% off", no "on sale"/"lowest price"/"voucher" claims in slide text or captions. `{price}` in a slide is dropped (or becomes "link below 👇👇"). Set `priceOnSlides` to true only for a post going up straight away, and then the price is checked against the showcase before posting.

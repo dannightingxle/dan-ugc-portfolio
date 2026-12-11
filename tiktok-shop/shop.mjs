@@ -13,6 +13,8 @@
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
    report     the weekly report (last 7 days, by product and format):  report [--email] [--days 7]
+   winners    our sets that broke out, and how many more versions of each to write:  winners [--days 14] [--min 3000] [--fresh] [--json]
+              (from the latest saved results/report run; --fresh reads the account again on Apify)
    nightly    the overnight run (02:30), for the Mac's scheduler: hide old price posts, showcase, render, plan the day, schedule it
    flash      the price lane, on sale days only (config.json flash.days): post one price set live now  [--go] [--force]
    hide       set price posts past their 48 hours to "Only me" in TikTok Studio  [--test "<caption>"]
@@ -269,6 +271,64 @@ const commands = {
     writeFileSync(file, r.html);
     console.log(r.text + `\n\nSaved: ${file}`);
     if (opts.email) await sendEmail(r.subject, r.text, r.html);
+  },
+
+  async winners() {
+    // Remake what works (@trenton.giles17: one viral post turned into 10): each set that broke out gets new versions
+    // with the same product and format and a new hook. A version carries "variantOf": "<set id>".
+    const { readdirSync } = await import("node:fs");
+    const { matchPosts, formatOf } = await import("./lib/report.mjs");
+    const handle = config().handle;
+    let posts;
+    if (opts.fresh || opts.from || opts.dataset) {
+      const items = await source(() => profilePosts([handle], Number(opts.per ?? 100)));
+      posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
+      saveData(resultsFile(), { at: new Date().toISOString(), handle, posts });
+    } else {
+      const prefix = ACCOUNT ? `${ACCOUNT}-` : "";
+      let files = [];
+      try {
+        files = readdirSync(join(HOME, "data", "results")).filter((f) => (ACCOUNT ? f.startsWith(prefix) : /^\d{4}-/.test(f))).sort();
+      } catch {}
+      if (!files.length) throw new Error("No saved results yet: run `results` or `report` first, or pass --fresh.");
+      posts = readData(`results/${files.at(-1)}`).posts;
+      console.log(`From data/results/${files.at(-1)}`);
+    }
+    const days = Number(opts.days ?? 14);
+    const min = Number(opts.min ?? 3000);
+    const since = Date.now() - days * 864e5;
+    const all = products();
+    const rows = matchPosts(posts.filter((p) => Date.parse(p.postedAt) >= since), all).filter((r) => r.set && r.post.views >= min);
+    // A version that broke out counts for the set it came from.
+    const rootOf = (product, set) => (set.variantOf ? (product.sets.find((s) => s.id === set.variantOf) ?? set) : set);
+    const best = new Map();
+    for (const r of rows) {
+      const root = rootOf(r.product, r.set);
+      const key = `${r.product.id}/${root.id}`;
+      if (!best.has(key) || best.get(key).post.views < r.post.views) best.set(key, { ...r, set: root, hit: r.set });
+    }
+    const out = [...best.values()]
+      .sort((a, b) => b.post.views - a.post.views)
+      .map((r) => {
+        const written = r.product.sets.filter((s) => s.variantOf === r.set.id);
+        const target = r.post.views >= 10_000 ? 10 : 5;
+        return {
+          product: r.product.id,
+          set: r.set.id,
+          format: formatOf(r.set),
+          views: r.post.views,
+          url: r.post.url,
+          versions: written.length,
+          unposted: written.filter((s) => !s.posted).length,
+          writeMore: Math.max(0, target - written.length),
+          original: r.set,
+        };
+      });
+    if (opts.json) return console.log(JSON.stringify(out, null, 2));
+    if (!out.length) return console.log(`No set over ${k(min)} views in the last ${days} days.`);
+    for (const w of out)
+      console.log(`${k(w.views).padStart(6)}  ${w.product} / ${w.set} (${w.format})  ${w.versions} versions so far -> write ${w.writeMore} more   ${w.url}`);
+    console.log(`\nWrite each new version as a copy of the set with "variantOf": "<set id>", the same product, format and look, and a new hook/first line (and new captions). \`winners --json\` prints the original sets.`);
   },
 
   async nightly() {

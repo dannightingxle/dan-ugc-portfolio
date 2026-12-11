@@ -10,6 +10,7 @@ export function formatOf(set) {
   if (!set) return "unknown";
   if ((set.format ?? "meme") === "meme") return "meme";
   const slides = set.slides ?? [];
+  if (slides.some((s) => s.split)) return "mine's better";
   if (slides.some((s) => s.chat)) return "text chat";
   if (slides.some((s) => s.notify)) return "notification";
   return "list / hook";
