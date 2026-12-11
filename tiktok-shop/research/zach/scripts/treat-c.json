@@ -1,0 +1,68 @@
+{
+ "product": "what-a-treat-gift-set",
+ "photo": "research/zach/work/refs/treat-gumdrop.jpg",
+ "productLook": "a pale-blue and white gift box with gold script lettering and little carousel horse drawings, and five pale-blue and white beauty items: a lip duo in a small pale-blue box, a white hand cream tube, a small white hand sanitiser spray, a little blue lip balm pot on a gold keyring, and a pale-blue sheet mask sachet with a heart on it. Pale blue, white and gold only.",
+ "cast": "MISS PATEL: British Indian woman, early 30s, shoulder-length black hair with a fringe, rust orange corduroy dress over a cream top. ALFIE: boy aged 6, messy sandy hair, red school jumper. ALFIE'S MUM: mid 30s, dark blonde ponytail, green parka.",
+ "vo": "Alfie's teacher got eleven mugs last Christmas. Eleven. To be fair, they were lovely mugs. She only has one mouth. So this year, Alfie's mum's done something different. The P.Louise What A Treat gift set. Five treats in one festive box: a lip duo, hand cream, hand sanitiser, a keyring lip balm and a sheet mask, all in Iced Gumdrop. And if you've ever met a class of six-year-olds, you'll know about the hand sanitiser. Last day of term, Miss Patel opens it, and hugs Alfie. Alfie says, it was my idea. It was not his idea. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "t1",
+   "at": "",
+   "img": "A primary school classroom with paper snowflakes: the teacher with a black fringe and rust orange dress stands behind a desk completely covered in lots of different plain colourful mugs, smiling politely but overwhelmed.",
+   "move": "She looks along the row of mugs and her polite smile wobbles."
+  },
+  {
+   "id": "t2",
+   "at": "To be fair",
+   "img": "A staff room: the teacher with a black fringe and rust orange dress tries to hold too many plain colourful mugs at once, hooked on every finger, sipping from one.",
+   "move": "She sips from one mug while the others wobble on her fingers."
+  },
+  {
+   "id": "tp1",
+   "at": "So this",
+   "product": true,
+   "img": "A cosy kitchen: the mum with the dark blonde ponytail and green parka holds up the closed pale-blue What A Treat gift box, front facing us, large in frame, with a clever smile; the small sandy-haired boy in a red school jumper looks up at it. Only the box: no loose items.",
+   "move": "Mum gives a clever smile; the boy bounces on his toes. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "tp2",
+   "at": "Five treats",
+   "product": true,
+   "img": "On a wooden kitchen table with fairy lights: the pale-blue What A Treat gift box with its five pale-blue and white items neatly lined up in front of it. No people.",
+   "move": "Slow push-in along the items as the fairy lights twinkle. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "tp2b",
+   "at": "a keyring lip",
+   "product": true,
+   "img": "Close-up on a wooden kitchen table with fairy lights: the little round blue lip balm in its small white cube-shaped holder on a gold keyring, and the pale-blue heart sheet mask sachet, exactly as in the product photo, the closed gift box behind. No people, nothing else.",
+   "move": "Slow push-in; the keyring glints in the fairy lights. The products keep exactly the same shape and nothing new appears."
+  },
+  {
+   "id": "t3",
+   "at": "And if you've",
+   "img": "A chaotic primary school classroom: several six-year-olds in red jumpers with painty, gluey, sticky hands held up proudly; the teacher with a black fringe and rust orange dress stands in the middle, eyes wide.",
+   "move": "The children wave their sticky hands; the teacher leans back slowly."
+  },
+  {
+   "id": "tp3",
+   "at": "Last day",
+   "product": true,
+   "img": "The classroom at Christmas: the teacher with a black fringe and rust orange dress kneels, holding the closed pale-blue What A Treat gift box in one arm and hugging the small sandy-haired boy in a red school jumper with the other, touched.",
+   "move": "She hugs the boy tighter and beams. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "t4",
+   "at": "Alfie says",
+   "img": "Close-up of the small sandy-haired boy in a red school jumper, hands on hips, chin up, extremely proud of himself; behind him his mum with the dark blonde ponytail and green parka raises one eyebrow.",
+   "move": "The boy nods proudly; behind him mum slowly raises an eyebrow."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The pale-blue What A Treat gift box with its five pale-blue and white beauty items arranged in front of it, sitting on a cosy table in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product."
+ }
+}

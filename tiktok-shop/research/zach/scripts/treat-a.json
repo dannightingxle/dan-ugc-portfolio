@@ -1,0 +1,69 @@
+{
+ "product": "what-a-treat-gift-set",
+ "photo": "research/zach/work/refs/treat-gumdrop.jpg",
+ "productLook": "a pale-blue and white gift box with gold script lettering and little carousel horse drawings, and five pale-blue and white beauty items: a lip duo in a small pale-blue box, a white hand cream tube, a small white hand sanitiser spray, a little blue lip balm pot on a gold keyring, and a pale-blue sheet mask sachet with a heart on it. Pale blue, white and gold only.",
+ "cast": "CHLOE: British woman, mid 20s, high brown ponytail, lilac jumper. JANET: woman in her late 50s, neat silver-blonde bun, glasses on a chain, navy cardigan over a white blouse.",
+ "vo": "Chloe pulls Janet from accounts in Secret Santa. Nobody knows anything about Janet. Last year someone panicked and got her a mug. To be fair, it was a nice mug. Janet keeps her pens in it. This year, Chloe's got her the P.Louise What A Treat gift set. Five little treats in a festive box: a lip duo, hand cream, hand sanitiser, a keyring lip balm and a sheet mask, all in Iced Gumdrop. Janet opens it at her desk, goes very quiet, then clips the lip balm straight onto her keys. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "j1",
+   "at": "",
+   "img": "A bright UK open-plan office with tinsel on the desks: Chloe unfolds a small folded paper slip from a Santa hat and looks at it, eyes wide, worried.",
+   "move": "Chloe unfolds the slip, reads it, and her eyes go wide."
+  },
+  {
+   "id": "j2",
+   "at": "Nobody knows",
+   "img": "Janet sits very upright at her tidy desk in accounts, typing on a calculator, face completely unreadable.",
+   "move": "Janet taps the calculator, glances up blankly over her glasses, then back down."
+  },
+  {
+   "id": "j3",
+   "at": "Last year",
+   "img": "Close-up of Janet's desk: a plain white mug stuffed full of pens; Janet's hand drops one more pen into it.",
+   "move": "Janet's hand drops a pen into the mug; she straightens it neatly."
+  },
+  {
+   "id": "jp1",
+   "at": "This year",
+   "product": true,
+   "img": "Chloe at her desk holds up the pale-blue What A Treat gift box, large in frame, grinning, very pleased with herself.",
+   "move": "Chloe holds the box up and gives a pleased little shimmy."
+  },
+  {
+   "id": "jp2",
+   "at": "Five little",
+   "product": true,
+   "img": "On an office desk: the pale-blue What A Treat gift box open, with its five pale-blue and white beauty items arranged in front of it.",
+   "move": "Slow push-in over the five items as the office lights glint off them."
+  },
+  {
+   "id": "jp2b",
+   "at": "a keyring lip balm",
+   "product": true,
+   "img": "Close-up on an office desk: the little blue lip balm pot on its gold keyring and the pale-blue heart sheet mask sachet from the What A Treat set, the open gift box behind.",
+   "move": "Slow push-in; the keyring swings gently and the office lights glint."
+  },
+  {
+   "id": "j4",
+   "at": "Janet opens",
+   "product": true,
+   "img": "Janet at her desk with the open pale-blue gift box, holding the little blue lip balm on its gold keyring, very quiet, a tiny softening in her face.",
+   "move": "Janet looks at the box in silence, then slowly picks up the keyring lip balm."
+  },
+  {
+   "id": "j5",
+   "at": "then clips",
+   "img": "Close-up of Janet (silver-blonde bun, glasses on a chain, navy cardigan) holding up her bunch of keys; clipped to them on a gold keyring is the little round blue lip balm in its small white cube-shaped holder, exactly as in the product photo. A small, secret smile. No other products in the shot.",
+   "move": "She gives the keys a gentle jingle and a small smile appears. The product keeps exactly the same shape and size the whole time; it does not open, grow, change or split, and nothing new appears.",
+   "product": true
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The pale-blue What A Treat gift box with its five pale-blue and white beauty items arranged in front of it, sitting on a cosy table in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product."
+ }
+}

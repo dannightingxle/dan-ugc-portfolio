@@ -23,15 +23,18 @@ MOVE_TAIL = (" Smooth natural character motion; camera steady with a slow, smoot
 def sh(*a, **k): return subprocess.run(list(a), check=True, **k)
 def wivy(*a):
     r = subprocess.run(["node", "--env-file=.env", f"{Z}/make/wivy.mjs", *a], capture_output=True, text=True)
-    if r.returncode: raise RuntimeError(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "wivy failed")
+    if r.returncode:
+        errs = [l for l in r.stderr.splitlines() if l.startswith("Error") or "BUDGET" in l]
+        raise RuntimeError((errs[0] if errs else r.stderr.strip()[-300:])[:400])
     return r.stdout.strip()
-def run_model(model, mode, inp, outbase, tries=2):
+def run_model(model, mode, inp, outbase, tries=3):
     json.dump(inp, open(outbase + ".json", "w"))
     for t in range(tries):
         try: return wivy("run", model, mode, outbase + ".json", outbase)
         except RuntimeError as e:
             print("  !", os.path.basename(outbase), e)
             if "BUDGET" in str(e) or t == tries - 1: raise
+            import time; time.sleep(8 * (t + 1))
 def upload(path, cache=f"{Z}/work/uploads.json"):
     c = json.load(open(cache)) if os.path.exists(cache) else {}
     key = f"{path}:{os.path.getmtime(path):.0f}"
@@ -90,7 +93,7 @@ def kf_one(s, sid, pid):
 def stage_kf(only=None):
     sid, pid = sheet_id(), product_id()
     shots = [s for s in SP["shots"] + [SP["end"]] if not only or s["id"] in only]
-    with ThreadPoolExecutor(6) as ex: list(ex.map(lambda s: kf_one(s, sid, pid), shots))
+    with ThreadPoolExecutor(4) as ex: list(ex.map(lambda s: kf_one(s, sid, pid), shots))
     sheet_kf()
 
 def anim_one(s, d):
@@ -103,7 +106,7 @@ def anim_one(s, d):
 def stage_anim(only=None):
     _, spans, _ = timeline()
     jobs = [(s, b - a) for s, (a, b) in zip(SP["shots"] + [SP["end"]], spans) if not only or s["id"] in only]
-    with ThreadPoolExecutor(8) as ex: list(ex.map(lambda j: anim_one(*j), jobs))
+    with ThreadPoolExecutor(4) as ex: list(ex.map(lambda j: anim_one(*j), jobs))
 
 def sheet_kf():  # contact sheet of keyframes, to check the product looks right before animating
     ims = [f"{W}/{s['id']}-kf-1.png" for s in SP["shots"] + [SP["end"]] if os.path.exists(f"{W}/{s['id']}-kf-1.png")]

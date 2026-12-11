@@ -1,0 +1,61 @@
+{
+ "product": "what-a-treat-gift-set",
+ "photo": "research/zach/work/refs/treat-wcr.jpg",
+ "productLook": "a cream and soft-pink gift box with gold script lettering and little carousel horse drawings, and exactly five items in cream, soft pink and gold: a lip duo in a small pink box, a cream hand cream tube, a cream shampoo bottle, a small round cream body scrub pot, and a pink sheet mask sachet with a heart on it. No keyring, no spray.",
+ "cast": "LAUREN: British woman, mid 30s, choppy brown bob, denim shirt. HER MUM: early 60s, short curly white hair, red cardigan.",
+ "vo": "Lauren's mum says she doesn't want anything for Christmas. She says it every year. To be fair, she means it. She's also still using hand cream from twenty nineteen. So Lauren's got her this. The P.Louise What A Treat gift set. A festive box with five treats: a lip duo, hand cream, shampoo, a body scrub and a sheet mask, all in White Chocolate Raspberry. Boxing Day, her mum's on the sofa in the sheet mask, telling everyone she didn't want anything. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "l1",
+   "at": "",
+   "img": "A cosy UK kitchen: Lauren's mum waves both hands firmly, shaking her head, as if saying 'I don't want anything'; Lauren leans on the counter.",
+   "move": "Mum waves her hands and shakes her head firmly; Lauren raises her eyebrows."
+  },
+  {
+   "id": "l2",
+   "at": "She says it",
+   "img": "Lauren leans on the kitchen counter, rolling her eyes with a fond, knowing smile, arms folded.",
+   "move": "Lauren rolls her eyes and smiles fondly."
+  },
+  {
+   "id": "l3",
+   "at": "She's also",
+   "img": "A bathroom shelf: Lauren's mum squeezes the last bit out of a very old, flattened, rolled-up hand cream tube with great determination.",
+   "move": "She squeezes the flat tube hard and a tiny dot of cream comes out; she looks satisfied."
+  },
+  {
+   "id": "lp1",
+   "at": "So Lauren's",
+   "product": true,
+   "img": "Lauren (choppy brown bob, denim shirt) in a cosy living room holds up the closed cream and pink What A Treat gift box, front towards us, large in frame, smiling. Only the box: no loose items.",
+   "move": "Lauren gives a knowing smile and tilts her head. The product keeps exactly the same shape and size the whole time; it does not open, grow, change or split, and nothing new appears."
+  },
+  {
+   "id": "lp2",
+   "at": "A festive box",
+   "product": true,
+   "img": "On a coffee table next to the Christmas tree: the cream and pink What A Treat gift box open with its five beauty items arranged in front of it.",
+   "move": "Slow push-in over the five items as the fairy lights twinkle."
+  },
+  {
+   "id": "lp2b",
+   "at": "a body scrub",
+   "product": true,
+   "img": "Close-up on a coffee table: the small round cream body scrub pot and the pink heart sheet mask sachet from the What A Treat set, the closed gift box behind, fairy lights. Nothing else on the table.",
+   "move": "Slow push-in; the fairy lights twinkle and glint on the pot."
+  },
+  {
+   "id": "l4",
+   "at": "Boxing Day",
+   "img": "Boxing Day in a cosy living room: Lauren's mum sits on the sofa wearing a pale pink sheet mask, holding a cup of tea, talking to the family and waving a hand dismissively; Lauren laughs beside her.",
+   "move": "Mum talks and waves her hand airily in the sheet mask; Lauren laughs."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The cream and pink What A Treat gift box with its five beauty items arranged in front of it, sitting on a cosy table in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product."
+ }
+}

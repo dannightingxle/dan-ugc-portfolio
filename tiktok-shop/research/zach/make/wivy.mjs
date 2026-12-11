@@ -10,7 +10,16 @@ import { runtime, uploadImage } from "../../../lib/wivy.mjs";
 
 const BASE = (process.env.WIVY_API_BASE || "https://wivy.ai").replace(/\/$/, "") + "/api/v1";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// Reads (GET) are retried on 429/5xx/network errors: giving up on a poll loses a job that has already been paid for,
+// and the retry then pays for it again (the likely cause of ~$1.83 of unlogged charges on 11 Dec 2026).
 async function api(method, path, body, headers = {}) {
+  if (method !== "GET") return apiOnce(method, path, body, headers);
+  for (let t = 0; ; t++) {
+    try { return await apiOnce(method, path, body, headers); }
+    catch (e) { if (t >= 12 || /HTTP 4(?!29)/.test(e.message)) throw e; await sleep(5000 + 3000 * t); }
+  }
+}
+async function apiOnce(method, path, body, headers = {}) {
   const res = await fetch(BASE + path, {
     method,
     headers: { Authorization: `Bearer ${process.env.WIVY_API_KEY}`, ...(body ? { "Content-Type": "application/json" } : {}), ...headers },

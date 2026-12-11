@@ -1,0 +1,74 @@
+{
+ "product": "medicube-pdrn-gel-mask",
+ "photo": "research/zach/work/medicube-product.jpg",
+ "productLook": "a flat pale-pink square box with '4EA' in pink at the top right, and pale-pink flat foil sachets, each with the black 'medicube' logo with a small square cross symbol, the words 'PDRN PINK COLLAGEN GEL MASK', and a soft pink jelly mask pictured on it. Pale pink everywhere, black logo. The masks themselves are translucent pink jelly sheet masks.",
+ "cast": "GEMMA: Black British woman, early 30s, long box braids, orange jumper. SHAZ: white British woman, mid 30s, messy blonde top knot, big gold hoop earrings, cream cardigan.",
+ "vo": "Gemma's work wife Shaz sits right next to the office radiator. By December, her cheeks are tight, flaky and red. She's got a big tub of moisturiser in her drawer. Smells nice. Lasts till about eleven. So for Christmas, Gemma's getting her this. The medicube pink collagen gel mask. Four masks in a box. It goes on pink at night, and once it's turned clear, it's soaked in. Monday morning, Shaz walks in and the whole office asks what she's had done. Over three hundred and forty thousand sold. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "g1",
+   "at": "",
+   "img": "A UK open-plan office in winter: the white woman with a messy blonde top knot, big gold hoop earrings and a cream cardigan (Shaz) sits at her desk squashed right next to a big white radiator glowing hot with wavy heat shimmer; the Black woman with long box braids and an orange jumper (Gemma) at the next desk glances over.",
+   "move": "Heat shimmers off the radiator; Shaz fans her face with a folder."
+  },
+  {
+   "id": "g2",
+   "at": "By December",
+   "img": "Close-up of Shaz at her desk touching her dry, flaky, red cheeks with her fingertips, unhappy.",
+   "move": "She touches her flaky cheek and grimaces."
+  },
+  {
+   "id": "g3",
+   "at": "She's got",
+   "img": "Shaz pulls a big round tub of moisturiser out of her desk drawer and scoops some onto her fingers, sniffing it happily.",
+   "move": "She scoops the cream, sniffs it with a happy smile, and rubs it on her cheeks."
+  },
+  {
+   "id": "g4",
+   "at": "Lasts till",
+   "img": "The same office later in the morning: the white woman with a messy blonde top knot, big gold hoop earrings and a cream cardigan (Shaz) sits at her desk right next to the glowing radiator, poking her tight dry cheek with a frown. Only her in the shot.",
+   "move": "She pokes her tight cheek and frowns; the heat shimmers beside her."
+  },
+  {
+   "id": "gp1",
+   "at": "So for Christmas",
+   "product": true,
+   "img": "By the office Christmas tree: the Black woman with long box braids and an orange jumper (Gemma) hands the white woman with a messy blonde top knot, big gold hoop earrings and a cream cardigan (Shaz) the pale pink medicube gel mask box, held up clearly towards camera between them.",
+   "move": "Gemma holds out the pink box with a grin; Shaz takes it with both hands, curious."
+  },
+  {
+   "id": "gp1b",
+   "at": "Four masks",
+   "product": true,
+   "img": "Close-up on a desk: the pale pink medicube box open, four pale pink mask sachets fanned out in front of it.",
+   "move": "Shaz's fingers fan the four sachets out; slow push-in."
+  },
+  {
+   "id": "gp2",
+   "at": "It goes on",
+   "product": true,
+   "img": "A bathroom at night: the white woman with a messy blonde top knot, big gold hoop earrings and a cream cardigan (Shaz) has a translucent pink jelly sheet mask on her face and holds up one pale pink medicube mask sachet beside her face, pleased. Only her in the shot.",
+   "move": "She smooths the pink jelly mask on her cheek and gives a pleased little wiggle."
+  },
+  {
+   "id": "g5",
+   "at": "Monday morning",
+   "img": "Monday morning in the office: the white woman with a messy blonde top knot, big gold hoop earrings and a cream cardigan (Shaz) walks in with glowing smooth dewy skin, beaming, top knot bouncing; colleagues at their desks turn their heads to stare, amazed.",
+   "move": "Shaz strides in beaming; the colleagues turn to stare, mouths open."
+  },
+  {
+   "id": "gp3",
+   "at": "Over three hundred",
+   "product": true,
+   "img": "the white woman with a messy blonde top knot, big gold hoop earrings and a cream cardigan (Shaz) sits at her desk proudly holding the pale pink medicube box next to her glowing face; behind her, the Black woman with long box braids and an orange jumper (Gemma) gives a thumbs up.",
+   "move": "Shaz holds the box by her cheek and grins; Gemma gives a thumbs up."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The flat pale pink medicube box standing upright with its flat printed front exactly as in the product photo (black medicube logo, the smooth folded pink jelly sheet artwork, '4EA' top right), and two pale pink sachets lying in front of it, on a cosy table in the lower half of the frame, slightly left of centre, twinkly warm fairy lights and a small Christmas tree softly blurred behind. The box front is flat printed card: no face, no sculpted shape on it. Empty soft-focus space in the top third.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product."
+ }
+}

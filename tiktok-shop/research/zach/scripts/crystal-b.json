@@ -1,0 +1,62 @@
+{
+ "product": "crystal-xl-lip-oil-gift-set",
+ "photo": "research/zach/work/refs/crystal.jpg",
+ "productLook": "a tall, straight cylindrical gift tube covered all over in sparkly cream-gold glitter, the same width all the way down, with a plain flat glitter lid (nothing on top of it) and a shiny gold crown-shaped band around it just below the lid, with one small gold heart in the middle of the crown; and slim lip oil tubes with little gold crown collars, in nude, peach, pink and berry shades. Cream glitter, gold and pink only.",
+ "cast": "TOM: lanky British man, early 30s, ginger hair and beard, green checked flannel shirt. JESS: Black British woman, early 30s, curly hair in a high puff, mustard yellow cardigan.",
+ "vo": "Tom thought lip oil was just one thing. Then his girlfriend Jess explained tinted versus glitter for eleven minutes. To be fair to Tom, he did listen. Mostly. So this Christmas, he's covered both. The Crystal XL Stay Shining lip oil set. Ten lip oils in a glittery tower with a gold crown on top. Five tinted for every day, five glitter for nights out. Christmas morning, Jess opens it and goes very quiet. Then she starts explaining which one's which. Tom settles in. Eleven minutes, minimum. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "b1",
+   "at": "",
+   "img": "A cosy UK living room in the evening: Jess on the sofa holds up two lip oil tubes, explaining passionately with big gestures; Tom beside her nods with a slightly glazed look.",
+   "move": "Jess gestures with the two lip oils, talking excitedly; Tom nods slowly, eyes glazing over."
+  },
+  {
+   "id": "b2",
+   "at": "To be fair",
+   "img": "Close-up of Tom on the sofa nodding politely while his eyes drift sideways towards a football match on the TV.",
+   "move": "Tom nods politely, then his eyes slide sideways to the TV, then snap back."
+  },
+  {
+   "id": "bp1",
+   "at": "So this Christmas",
+   "product": true,
+   "img": "Tom in a cosy bedroom holds the closed glitter gift tube upright in both hands, large in frame, chuffed with himself. Nothing else on display: no tray, no loose lip oils, no other boxes.",
+   "move": "Tom gives a proud, chuffed grin and raises his eyebrows. The product keeps exactly the same shape and size the whole time; it does not open, grow, change or split, and nothing new appears."
+  },
+  {
+   "id": "bp1b",
+   "at": "Ten lip oils",
+   "product": true,
+   "img": "Close-up of the sparkly cream-gold glitter lip oil tower on a table with fairy lights, its gold crown rim gleaming, Tom's hand placing a red bow on top.",
+   "move": "Tom's hand places the bow on top; the glitter and gold crown sparkle as the camera pushes in."
+  },
+  {
+   "id": "bp2",
+   "at": "Five tinted",
+   "product": true,
+   "img": "A wooden table with fairy lights: the glitter tower opened, ten crown-capped lip oils lined up in front, half soft nude and pink tinted shades, half sparkly glitter shades.",
+   "move": "Slow push-in along the row of lip oils as the glitter ones sparkle in the fairy lights."
+  },
+  {
+   "id": "b3",
+   "at": "Christmas morning",
+   "product": true,
+   "img": "Christmas morning by the tree: Jess in Christmas pyjamas sits cross-legged holding the glitter gift tube in her lap with its flat lid lifted off in her other hand, lip oils standing inside the tube, completely silent, eyes huge.",
+   "move": "Jess stares into the tube in quiet amazement, then looks up slowly. The product keeps its shape."
+  },
+  {
+   "id": "b4",
+   "at": "Then she starts",
+   "img": "The living room on Christmas morning: Jess sits on the sofa holding up lip oils one by one, explaining animatedly; Tom sinks back into the armchair with a mug of tea, settling in contentedly.",
+   "move": "Jess holds up one lip oil then another, explaining; Tom sips his tea and settles deeper into the chair."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The sparkly cream-gold glitter lip oil tower with its ten crown-capped lip oils fanned out in front of it, sitting on a cosy table in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product. The product keeps exactly the same shape and size the whole time; it does not open, grow, change or split, and nothing new appears."
+ }
+}

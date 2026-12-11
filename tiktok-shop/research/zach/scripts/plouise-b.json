@@ -1,0 +1,74 @@
+{
+ "product": "plouise-8-piece-gift-set",
+ "photo": "assets/plouise-8-piece-gift-set/photo-1.jpg",
+ "productLook": "a white cylindrical vanity case with a gold zip and a short white handle, gold embroidered horses and a gold heart badge on the front, with small white and pale-blue make-up and skincare items around it (a lip oil, a lip serum tube, an eye cream, a sheet mask sachet, cleansing wipes, a small highlighter pot). White, pale blue and gold only.",
+ "cast": "MEGAN: British girl, about 19, long straight black hair, white hoodie. NAN: woman in her 80s, tight white perm, fluffy pink cardigan, pearl necklace. MUM: mid 40s, auburn ponytail, grey jumper.",
+ "vo": "Every year, Megan's nan gets her the same bath bomb set. To be fair, they're lovely bath bombs. Megan lives in a flat with no bath. So this year, her mum's had a word. The P.Louise eight-piece gift set. Eight bits of make-up and skincare, from a lip serum to an eye cream to a highlighter, all zipped into an embroidered case. Christmas morning, Megan doesn't put it down. Nan asks if it's better than the bath bombs. Megan says yes. Nan is still a bit offended. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "k1",
+   "at": "",
+   "img": "A cosy UK living room at Christmas: Nan proudly hands Megan a small box of colourful bath bombs; Megan smiles politely.",
+   "move": "Nan holds out the box proudly; Megan takes it with a polite smile."
+  },
+  {
+   "id": "k2",
+   "at": "Megan lives",
+   "img": "A tiny UK flat bathroom with only a narrow shower cubicle and no bath: Megan holds a box of bath bombs and shrugs at the shower.",
+   "move": "Megan looks at the shower, then at the bath bombs, and shrugs."
+  },
+  {
+   "id": "k3",
+   "at": "So this year",
+   "img": "A cosy kitchen: Mum leans in and quietly talks to Nan, who listens and nods slowly with raised eyebrows.",
+   "move": "Mum talks quietly; Nan nods slowly, eyebrows raised."
+  },
+  {
+   "id": "kp1",
+   "at": "The P.Louise",
+   "product": true,
+   "img": "Under a Christmas tree: the white P.Louise vanity case with gold zip, gold horses and gold heart sits large in frame, with a red ribbon, glowing in the fairy lights.",
+   "move": "Fairy lights twinkle and the camera pushes in slowly on the case."
+  },
+  {
+   "id": "kp2",
+   "at": "Eight bits",
+   "product": true,
+   "img": "A dressing table with a mirror and fairy lights: the white vanity case sits open with its white and pale-blue make-up and skincare items lined up beside it; Megan dabs highlighter on her cheek, delighted.",
+   "move": "Megan dabs highlighter on her cheekbone and admires herself, smiling."
+  },
+  {
+   "id": "kp2b",
+   "at": "all zipped",
+   "product": true,
+   "img": "Close-up: hands zipping the gold zip closed on the white P.Louise vanity case with gold horses and a gold heart, on a dressing table with fairy lights.",
+   "move": "The hands pull the gold zip slowly around the case; fairy lights twinkle."
+  },
+  {
+   "id": "k4",
+   "at": "Christmas morning",
+   "product": true,
+   "img": "Christmas morning on the sofa: Megan in Christmas pyjamas hugs the white vanity case tight, beaming.",
+   "move": "Megan hugs the case and rocks side to side happily."
+  },
+  {
+   "id": "k5",
+   "at": "Nan asks",
+   "img": "The living room on Christmas morning: Nan (tight white perm, fluffy pink cardigan, pearls) in her armchair asks a hopeful question to the teenage girl with long straight black hair and a fringe (Megan, in red Christmas pyjamas), who sits on the sofa nodding enthusiastically. Only these two people.",
+   "move": "Nan asks hopefully; Megan nods enthusiastically."
+  },
+  {
+   "id": "k6",
+   "at": "Nan is still",
+   "img": "Close-up of Nan in her armchair with arms folded, lips pursed, a little offended, by the Christmas tree.",
+   "move": "Nan folds her arms tighter and purses her lips, then sniffs."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The white P.Louise vanity case with gold zip, gold horses and gold heart, with a few of its white and pale-blue items beside it, sitting on a cosy table in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product."
+ }
+}

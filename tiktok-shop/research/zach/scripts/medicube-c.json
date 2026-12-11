@@ -1,0 +1,67 @@
+{
+ "product": "medicube-pdrn-gel-mask",
+ "photo": "research/zach/work/medicube-product.jpg",
+ "productLook": "a flat pale-pink square box with '4EA' in pink at the top right, and pale-pink flat foil sachets, each with the black 'medicube' logo with a small square cross symbol, the words 'PDRN PINK COLLAGEN GEL MASK', and a soft pink jelly mask pictured on it. Pale pink everywhere, black logo. The masks themselves are translucent pink jelly sheet masks.",
+ "cast": "HOLLY: white British woman, about 32, long wavy strawberry-blonde hair in a loose plait, sage green dressing gown over a white T-shirt. BEN: her husband, mid 30s, short black hair, stubble, navy T-shirt. BABY: a small baby in a yellow sleepsuit.",
+ "vo": "Holly's skincare routine used to be seven steps. Then she had a baby. Now it's a wet wipe. To be fair to the wet wipe, it's always there. But it isn't doing much for her skin. So Ben's got her this for Christmas. The medicube pink collagen gel mask. One step. It goes on pink before bed, and once it's turned clear, it's soaked in. Four in a box, so that's four nights off. Boxing Day, Holly catches herself in the mirror and actually stops. Over three hundred thousand sold. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "h1",
+   "at": "",
+   "img": "A neat bathroom shelf lined with seven pretty plain unbranded skincare bottles; the woman with the strawberry-blonde plait (Holly) happily pats cream onto her face in the mirror, fresh and rested.",
+   "move": "She pats her cheeks happily and reaches for the next bottle."
+  },
+  {
+   "id": "h2",
+   "at": "Then she",
+   "img": "A messy living room at dawn: the woman with the strawberry-blonde plait, now frazzled in her sage green dressing gown, hair coming loose, holds a baby in a yellow sleepsuit on her hip and wipes her own face with a wet wipe.",
+   "move": "She bounces the baby and wearily wipes her face with the wet wipe."
+  },
+  {
+   "id": "h3",
+   "at": "But it isn't",
+   "img": "Close-up of the woman with the loose strawberry-blonde plait looking at her dull, tired, dry cheeks in a hallway mirror, unimpressed.",
+   "move": "She prods her dry cheek and sighs."
+  },
+  {
+   "id": "hp1",
+   "at": "So Ben's",
+   "product": true,
+   "img": "By the Christmas tree: the man with short black hair and a navy T-shirt (Ben), baby in a yellow sleepsuit on one arm, hands the pale pink medicube box, front facing us and large in frame, to the woman with the strawberry-blonde plait.",
+   "move": "He holds out the box with a warm smile; she puts a hand on her heart. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "hp2",
+   "at": "It goes on",
+   "product": true,
+   "img": "Bathroom at night, soft light: the woman with the strawberry-blonde plait in her sage green dressing gown wears a translucent pink jelly sheet mask, eyes closed in bliss, holding one pale pink medicube sachet. Only her in the shot.",
+   "move": "She breathes out slowly and her shoulders drop, blissful. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "h4",
+   "at": "Four in",
+   "img": "A dim cosy bedroom: the man with short black hair (Ben) tiptoes out carrying the sleeping baby in a yellow sleepsuit, finger to his lips, while the woman with the strawberry-blonde plait lies asleep in bed, peaceful.",
+   "move": "He tiptoes slowly towards the door, rocking the baby."
+  },
+  {
+   "id": "h5",
+   "at": "Boxing Day",
+   "img": "A hallway with Christmas garland: the woman with the strawberry-blonde plait, baby in a yellow sleepsuit on her hip, stops dead in front of the mirror, amazed at her smooth, glowing skin.",
+   "move": "She walks past, stops, leans back to the mirror and touches her glowing cheek, delighted."
+  },
+  {
+   "id": "hp3",
+   "at": "Over three hundred",
+   "product": true,
+   "img": "On a hallway table with fairy lights: the pale pink medicube box standing upright, front facing us, with pale pink sachets lying in front of it. No people.",
+   "move": "Slow push-in as the fairy lights twinkle. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The flat pale pink medicube box standing upright with its flat printed front exactly as in the product photo (black medicube logo, the smooth folded pink jelly sheet artwork, '4EA' top right), and two pale pink sachets lying in front of it, on a cosy table in the lower half of the frame, slightly left of centre, twinkly warm fairy lights and a small Christmas tree softly blurred behind. The box front is flat printed card: no face, no sculpted shape on it. Empty soft-focus space in the top third.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product."
+ }
+}

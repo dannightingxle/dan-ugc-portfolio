@@ -1,0 +1,67 @@
+{
+ "product": "crystal-xl-lip-oil-gift-set",
+ "photo": "research/zach/work/refs/crystal.jpg",
+ "productLook": "a tall, straight cylindrical gift tube covered all over in sparkly cream-gold glitter, the same width all the way down, with a plain flat glitter lid (nothing on top of it) and a shiny gold crown-shaped band around it just below the lid, with one small gold heart in the middle of the crown; and slim lip oil tubes with little gold crown collars, in nude, peach, pink and berry shades. Cream glitter, gold and pink only.",
+ "cast": "DAWN: Black British woman, mid 40s, short natural curls, teal blouse. ELLIE: her daughter, 16, long box braids with gold beads, oversized lilac hoodie.",
+ "vo": "Dawn has bought the same lip oil four times this year. She's finished it none times. Her daughter Ellie keeps borrowing it. To be fair to Ellie, she does always say thank you. She just never says where it is. So this Christmas, Dawn's got Ellie her own. The Crystal XL Stay Shining lip oil set. Ten lip oils in one sparkly tower. Five tinted, five glitter. Christmas morning, Ellie's thrilled. Dawn's thrilled. Her lip oil stays in her bag for nine whole days. Then Dawn borrows one of Ellie's. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "d1",
+   "at": "",
+   "img": "A hallway: the woman with short natural curls and a teal blouse (Dawn) digs through her handbag, frustrated, pulling out keys and tissues.",
+   "move": "She rummages through the bag, more and more annoyed."
+  },
+  {
+   "id": "d2",
+   "at": "Her daughter",
+   "img": "The teenage girl with long box braids and a lilac hoodie (Ellie) sneaks past a doorway applying a lip oil, looking sideways, guilty.",
+   "move": "She dabs on the lip oil, freezes, then slides out of view."
+  },
+  {
+   "id": "d3",
+   "at": "To be fair",
+   "img": "The kitchen: the teenage girl with long box braids and a lilac hoodie gives a sweet, innocent smile and a thumbs up; the woman with short curls and a teal blouse stands with arms folded, unconvinced.",
+   "move": "The girl smiles sweetly with a thumbs up; her mum narrows her eyes."
+  },
+  {
+   "id": "dp1",
+   "at": "So this",
+   "product": true,
+   "img": "By the Christmas tree: the woman with short natural curls and a teal blouse holds the closed glitter gift tube upright in both hands, large in frame, with a triumphant smile. Nothing else on display.",
+   "move": "She smiles triumphantly and nods. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "dp2",
+   "at": "Ten lip",
+   "product": true,
+   "img": "On a table with fairy lights: the closed glitter gift tube with exactly ten lip oils with gold crown collars lined up in a single row in front of it. No people.",
+   "move": "Slow push-in along the row as the glitter sparkles. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "dp3",
+   "at": "Christmas morning",
+   "product": true,
+   "img": "Christmas morning: the teenage girl with long box braids in Christmas pyjamas hugs the closed glitter gift tube; beside her the woman with short natural curls in a red dressing gown cheers with both arms up.",
+   "move": "The girl hugs the tube; her mum punches the air. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+  },
+  {
+   "id": "d4",
+   "at": "Her lip oil",
+   "img": "Close-up: the woman with short natural curls and a teal blouse peeks into her handbag, finds one lip oil still there, and looks peaceful and amazed.",
+   "move": "She peeks in the bag, and a slow, blissful smile spreads."
+  },
+  {
+   "id": "d5",
+   "at": "Then Dawn",
+   "img": "A bedroom doorway: the woman with short natural curls and a teal blouse sneaks away on tiptoe holding a lip oil, looking guilty; behind her the teenage girl with long box braids and a lilac hoodie stands with arms folded.",
+   "move": "Mum tiptoes away and freezes when she's spotted; the girl shakes her head slowly."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The sparkly cream-gold glitter lip oil tower with its ten crown-capped lip oils fanned out in front of it, sitting on a cosy table in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product. The product keeps exactly the same shape and size the whole time; it does not open, change or split, and nothing new appears."
+ }
+}

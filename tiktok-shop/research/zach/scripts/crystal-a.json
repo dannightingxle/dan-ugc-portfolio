@@ -1,0 +1,68 @@
+{
+ "product": "crystal-xl-lip-oil-gift-set",
+ "photo": "research/zach/work/refs/crystal.jpg",
+ "productLook": "a tall, straight cylindrical gift tube covered all over in sparkly cream-gold glitter, the same width all the way down, with a plain flat glitter lid (nothing on top of it) and a shiny gold crown-shaped band around it just below the lid, with one small gold heart in the middle of the crown; and slim lip oil tubes with little gold crown collars, in nude, peach, pink and berry shades. Cream glitter, gold and pink only.",
+ "cast": "PRIYA: British South Asian woman, late 20s, long dark wavy hair, a mustard yellow wool coat over a cream jumper. HER SISTER: early 30s, short dark hair, round glasses, burgundy jumper.",
+ "vo": "Priya keeps a lip oil in every coat pocket. She has seven coats. Her sister counted. To be fair, the system works. Until she grabs the one coat without one, and her lips are cracked by lunch. So this Christmas, her sister's sorted it. The Crystal XL Stay Shining lip oil set. A sparkly two-tier tower with ten lip oils inside. Five tinted, five glitter, in Christmas scents like Strawberry Snowflake and Iced Gumdrop. Christmas morning, Priya doesn't even say thank you. She goes straight to the coat rack. Order soon for Christmas. Tap the basket.",
+ "shots": [
+  {
+   "id": "a1",
+   "at": "",
+   "img": "A narrow UK hallway crammed with a coat rack holding lots of colourful coats. Priya, in her mustard coat, tucks a small lip oil tube into a coat pocket with a satisfied smile.",
+   "move": "She pats the coat pocket and gives a satisfied little nod."
+  },
+  {
+   "id": "a2",
+   "at": "Her sister counted",
+   "img": "The same hallway: Priya's sister with round glasses stands by the crowded coat rack, deadpan, counting the coats by pointing at each one.",
+   "move": "She points along the coats one by one, counting, unimpressed."
+  },
+  {
+   "id": "a3",
+   "at": "Until she",
+   "img": "A cold grey UK high street at lunchtime: Priya in a plain grey coat (not her mustard one) touches her dry cracked lips and digs in an empty pocket, wincing, cold breath visible.",
+   "move": "She rummages in the empty pocket, then touches her lips and winces, her breath steaming in the cold."
+  },
+  {
+   "id": "ap1",
+   "at": "So this Christmas",
+   "product": true,
+   "img": "A cosy living room at Christmas: Priya's sister (short dark hair, round glasses, burgundy jumper) holds the closed glitter gift tube upright in both hands in front of her chest, large in frame, with a sly grin. Nothing else on display: no loose lip oils, no other boxes.",
+   "move": "She smiles slyly and tilts her head, gently holding the tube towards us. The product keeps exactly the same shape and size the whole time; it does not open, grow, change or split, and nothing new appears."
+  },
+  {
+   "id": "ap1b",
+   "at": "A sparkly",
+   "product": true,
+   "img": "Close-up on a cosy table with fairy lights: the sparkly cream-gold glitter lip oil tower, lid lifting off to reveal the crown-capped lip oils standing inside, Priya's sister's hands opening it.",
+   "move": "Hands lift the glittering lid slowly, revealing the lip oils inside; sparkles glint."
+  },
+  {
+   "id": "ap2",
+   "at": "Five tinted",
+   "product": true,
+   "img": "A coffee table by the Christmas tree: the glitter tower is open with its ten crown-capped lip oils lined up in a row in front of it; Priya leans in, trying one on, delighted.",
+   "move": "Priya glides a lip oil on and smacks her lips happily; fairy lights twinkle."
+  },
+  {
+   "id": "a4",
+   "at": "Christmas morning",
+   "product": true,
+   "img": "Christmas morning by the tree: Priya (long dark wavy hair) in Christmas pyjamas hugs the closed glitter gift tube to her chest, eyes wide, speechless. Only the one glitter tube: no loose lip oils, no extra gold boxes.",
+   "move": "She hugs the tube tight, mouth open in surprise, then glances purposefully off to the side. The product keeps exactly the same shape and size the whole time; it does not open, grow, change or split, and nothing new appears."
+  },
+  {
+   "id": "a5",
+   "at": "She goes straight",
+   "img": "The crowded hallway coat rack: Priya in Christmas pyjamas happily pops a lip oil into every coat pocket one after another; her sister watches from the doorway, shaking her head.",
+   "move": "Priya moves along the coats popping a lip oil in each pocket; the sister shakes her head slowly."
+  }
+ ],
+ "end": {
+  "id": "end",
+  "at": "Order soon",
+  "product": true,
+  "img": "No people. The sparkly cream-gold glitter lip oil tower with its ten crown-capped lip oils fanned out in front of it, sitting on a cosy table in the lower half of the frame, slightly left of centre, with twinkly warm fairy lights, a small Christmas tree and wrapped presents softly blurred behind. Empty soft-focus space in the top third of the frame.",
+  "move": "Fairy lights twinkle and gently pulse; the camera does a very slow smooth push-in with a slight drift around the product."
+ }
+}
