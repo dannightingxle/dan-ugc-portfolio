@@ -1,11 +1,12 @@
 {
   "handle": "deals.with.dan",
   "audience": "UK women buying gifts for the women in their lives, and partners buying for her",
-  "perDay": 6,
+  "perDay": 0,
   "flash": {
     "days": []
   },
   "postAs": "video",
   "clipModel": "grok-imagine-video-1.5",
-  "useClips": false
+  "useClips": false,
+  "paused": "11 Dec 2026: static-image slideshow videos paused (TikTok policy). Nightly and flash jobs unloaded; plists in ~/Library/LaunchAgents/paused-2026-12-11/."
 }
