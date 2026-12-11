@@ -1,7 +1,7 @@
 import { makeVideo } from "./video.mjs";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { HOME, config } from "./store.mjs";
+import { HOME, ROOT, config } from "./store.mjs";
 import { captionOf, priceLine, pricesOnSlides } from "./render.mjs";
 import { checkAccount, dismissTips, openChrome, pause, snap } from "./browser.mjs";
 
@@ -107,7 +107,10 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await page.goto(UPLOAD, { waitUntil: "domcontentloaded" });
     await pause(4000);
     if (asVideo) {
-      await page.locator('input[type="file"]').last().setInputFiles([makeVideo(files)]);
+      // The product's AI clips (from `clip`), one per set in turn, as the middle shot; none yet → slides only.
+      const clips = (product.clips ?? []).map((c) => join(ROOT, c)).filter((c) => existsSync(c));
+      const idx = Math.max(0, (product.sets ?? []).findIndex((s) => s.id === set.id));
+      await page.locator('input[type="file"]').last().setInputFiles([makeVideo(files, { clip: clips.length ? clips[idx % clips.length] : null })]);
       await page.locator('[contenteditable="true"]').first().waitFor({ timeout: 90_000 });
       // Wait for the upload to finish (Studio shows "Uploaded" once it has the whole file).
       await page.getByText(/^Uploaded\b/).first().waitFor({ timeout: 180_000 }).catch(() => console.log("(Didn't see \"Uploaded\" - carrying on.)"));

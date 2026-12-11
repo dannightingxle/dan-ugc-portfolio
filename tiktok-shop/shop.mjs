@@ -24,6 +24,10 @@
    day        schedule a day's plan:  day <plan.json> [--go]   (plan: [{ "time": "2026-12-03 17:30", "product": "…", "set": "…" }])
    post       upload a set to TikTok Studio:  post <product> <set> [--schedule "2026-12-03 17:30"] [--go]
               (photos, caption, sound, showcase product, schedule; without --go it stops before the final button)
+   clip       AI clips of a product from its photos, through Wivy (WIVY_API_KEY in .env):
+              clip <product> [--count 2] [--model seedance-2.5] [--seconds 5] [--resolution 720p] [--photo 1] [--prompt "…"]
+              clip --models  (what Wivy offers)   clip --schema seedance-2.5  (a model's image-to-video fields)
+              Video accounts (postAs: video) then use the product's clips, in turn, as the middle shot of each video.
 */
 
 import { join } from "node:path";
@@ -570,6 +574,48 @@ const commands = {
       const msg = `Set these price posts to Only me by hand (TikTok Studio, Posts, Privacy): ${failed.join(" | ")}`;
       notify(msg);
       await sendEmail("TikTok Shop: price posts to hide", msg).catch(() => {});
+    }
+  },
+
+  async clip() {
+    const wivy = await import("./lib/wivy.mjs");
+    if (opts.models) return console.log(JSON.stringify(await wivy.models(), null, 2));
+    if (opts.schema) return console.log(JSON.stringify(await wivy.runtime(opts.schema, opts.mode ?? "image-to-video"), null, 2));
+    const all = products();
+    const p = all.find((x) => x.id === args[0]);
+    if (!p) throw new Error(`No product "${args[0]}". Try: list${ACCOUNT_FLAG}`);
+    const model = opts.model ?? config().clipModel ?? "seedance-2.5";
+    const mode = opts.mode ?? "image-to-video";
+    const count = Number(opts.count ?? 1);
+    const seconds = Number(opts.seconds ?? 5);
+    // The model's own fields decide what we send (aspect ratio, resolution, duration and image field names vary).
+    const schema = await wivy.runtime(model, mode).catch(() => null);
+    const props = JSON.stringify(schema ?? {});
+    const has = (f) => props.includes(`"${f}"`);
+    const dir = join(ROOT, "assets", p.id);
+    mkdirSync(dir, { recursive: true });
+    p.clips ??= [];
+    for (let n = 0; n < count; n++) {
+      const photoNo = Number(opts.photo ?? (p.clips.length % (p.photos?.length || 1)) + 1);
+      const photo = join(ROOT, p.photos?.[photoNo - 1] ?? "");
+      if (!p.photos?.[photoNo - 1]) throw new Error(`${p.id} has no photo ${photoNo}.`);
+      const prompt =
+        opts.prompt ??
+        `The ${p.brand} ${p.name} from the photo, unchanged, as a Christmas gift on a cosy table at home: warm fairy lights, soft bokeh, ` +
+          `a gentle slow camera push-in, hands lifting it up to show it off. Photorealistic, natural light, no text, no logos added.`;
+      console.log(`\n== ${p.id}: clip ${p.clips.length + 1} from photo ${photoNo} (${model}, ${seconds}s)`);
+      const imageId = await wivy.uploadImage(photo);
+      const input = { prompt };
+      input[has("first_image_id") || !has("image_id") ? "first_image_id" : "image_id"] = imageId;
+      if (has("duration_seconds")) input.duration_seconds = seconds;
+      else if (has("duration")) input.duration = seconds;
+      if (has("resolution")) input.resolution = opts.resolution ?? "720p";
+      if (has("aspect_ratio")) input.aspect_ratio = "9:16";
+      const file = `clip-${p.clips.length + 1}.mp4`;
+      const { cost } = await wivy.generate({ model, mode, input, out: join(dir, file) });
+      p.clips.push(`assets/${p.id}/${file}`);
+      saveProducts(all, { edit: true });
+      console.log(`  saved assets/${p.id}/${file} (cost: ${cost})`);
     }
   },
 

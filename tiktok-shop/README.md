@@ -91,6 +91,8 @@ Setting one up: make the folder and its `config.json`, then `login --account <na
 
 An account whose posts can only tag products on videos (TikTok rolls product links on photo posts out account by account) sets `"postAs": "video"`: each set's slides go up as a ~9-second video (slow zoom, `video.mp4` next to the slides, made with ffmpeg-static), and the showcase check uses a video draft too. The sound is picked as for photos when Studio offers "Add sound" for the video; otherwise it goes up silent and the run says so.
 
+**AI clips (Wivy).** `clip <product> [--count 2] [--model seedance-2.5] [--seconds 5]` makes short AI clips of a product from its photos through [Wivy](https://wivy.ai/docs) (`WIVY_API_KEY` in `.env`), saved as `assets/<product>/clip-N.mp4` and listed on the product (`clips`). A video account's posts then use them in turn as the middle shot: hook slide → clip → last slide (`video-clip.mp4`). `clip --models` lists Wivy's models, `clip --schema <model>` a model's image-to-video fields. Seedance 2.5 is about $0.04 a second, Grok Imagine about $0.01 (720p).
+
 Each account needs its own niche and its own sets: TikTok Shop treats running several accounts to game the system as manipulation, and copied posts as unoriginal content.
 
 ## Files
