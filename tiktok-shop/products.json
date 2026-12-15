@@ -408,8 +408,8 @@
     "brand": "Myprotein",
     "name": "Impact Whey Krispy Kreme Original Glazed",
     "url": "https://shop.tiktok.com/gb/pdp/1729945229754145527",
-    "price": "from £24.49",
-    "wasPrice": "",
+    "price": "£16.99",
+    "wasPrice": "£24.49",
     "forWho": "him",
     "hashtags": [
       "myprotein",
@@ -439,7 +439,9 @@
           "myprotein",
           "krispykreme",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "j1s6fu",
@@ -590,7 +592,9 @@
           "myprotein",
           "krispykreme",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "we30j1",
@@ -1819,7 +1823,9 @@
           "myprotein",
           "krispykreme",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "l940xf",
@@ -2262,14 +2268,14 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "neutonic-focus-pouches",
     "brand": "Neutonic",
     "name": "Focus Pouches 5 Pack",
     "url": "https://shop.tiktok.com/gb/pdp/1729865248133847966",
-    "price": "£35.09",
+    "price": "£19.96",
     "wasPrice": "",
     "forWho": "anyone with a desk job",
     "hashtags": [
@@ -2300,7 +2306,9 @@
           "neutonic",
           "focuspouches",
           "secretsanta"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "v38r68",
@@ -4283,7 +4291,9 @@
           "neutonic",
           "focuspouches",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "8ds6ru",
@@ -4618,7 +4628,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "azzaro-most-wanted",
@@ -4828,8 +4838,8 @@
     "brand": "",
     "name": "PS5 Controller Power Bank",
     "url": "https://shop.tiktok.com/gb/pdp/1729853056215324976",
-    "price": "£6.93",
-    "wasPrice": "£14.13",
+    "price": "£8.31",
+    "wasPrice": "£13.73",
     "forWho": "the gamer",
     "hashtags": [
       "ps5"
@@ -4860,7 +4870,9 @@
           "ps5",
           "giftforhim",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "veebkb",
@@ -5007,7 +5019,9 @@
           "ps5",
           "giftforhim",
           "stockingfiller"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "a5aw25",
@@ -6831,7 +6845,9 @@
           "ps5",
           "gaming",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "g6mvka",
@@ -7158,14 +7174,14 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "what-a-treat-gift-set",
     "brand": "P.Louise",
     "name": "What A Treat! Christmas Gift Set",
     "url": "https://shop.tiktok.com/gb/pdp/1729946952122735328",
-    "price": "£28.00",
+    "price": "£23.00",
     "wasPrice": "£76.00",
     "forWho": "her",
     "hashtags": [
@@ -7199,7 +7215,9 @@
           "plouise",
           "whatatreat",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "5hzv7h",
@@ -7348,7 +7366,9 @@
           "plouise",
           "whatatreat",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "1ixu5f",
@@ -7396,7 +7416,9 @@
           "plouise",
           "whatatreat",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "pe774g",
@@ -9256,7 +9278,9 @@
           "plouise",
           "whatatreat",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "o16bdf",
@@ -9591,14 +9615,14 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-02T21:38:46.339Z"
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "neutonic-blue-raspberry-cans",
     "brand": "Neutonic",
     "name": "Blue Raspberry Cans",
     "url": "https://shop.tiktok.com/gb/pdp/1729551238144629662",
-    "price": "from £23.45",
+    "price": "£25.49",
     "wasPrice": "",
     "forWho": "him",
     "hashtags": [
@@ -10453,7 +10477,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-03T10:35:09.108487Z",
+    "priceCheckedAt": "2026-12-05T21:35:41.457Z",
     "linkName": "Neutonic Blue Raspberry"
   },
   {
@@ -10901,7 +10925,9 @@
           "medicube",
           "kbeauty",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
     ]
   },
@@ -10910,7 +10936,7 @@
     "brand": "Tatty Teddy",
     "name": "I Love You Mummy To The Moon & Back Book",
     "url": "https://shop.tiktok.com/gb/pdp/1729759057149204838",
-    "price": "",
+    "price": "£12.86",
     "wasPrice": "",
     "forWho": "mum",
     "hashtags": [
@@ -10943,7 +10969,9 @@
           "tattyteddy",
           "mummy",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "1jcm53",
@@ -11050,7 +11078,9 @@
           "tattyteddy",
           "mummy",
           "christmasgift"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "qads38",
@@ -11403,17 +11433,20 @@
           "tattyteddy",
           "mummy",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       }
-    ]
+    ],
+    "priceCheckedAt": "2026-12-07T20:01:16.053Z"
   },
   {
     "id": "medicube-pdrn-gel-mask",
     "brand": "medicube",
     "name": "PDRN Pink Collagen Gel Mask",
     "url": "https://shop.tiktok.com/gb/pdp/1729601143237417460",
-    "price": "",
-    "wasPrice": "",
+    "price": "£11.50",
+    "wasPrice": "£19.00",
     "forWho": "her",
     "hashtags": [
       "medicube"
@@ -11443,7 +11476,9 @@
           "medicube",
           "giftforher",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "5mzzq3",
@@ -11550,7 +11585,9 @@
           "medicube",
           "giftforher",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "pbk27e",
@@ -11634,7 +11671,9 @@
           "medicube",
           "giftforher",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "092gl2",
@@ -12343,7 +12382,9 @@
           "medicube",
           "giftforher",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "mfri45",
@@ -12775,14 +12816,15 @@
         "rendered": null,
         "posted": null
       }
-    ]
+    ],
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "medicube-gua-sha-neck-cream",
     "brand": "medicube",
     "name": "PDRN Collagen Gua Sha Neck Cream",
     "url": "https://shop.tiktok.com/gb/pdp/1729893904827783668",
-    "price": "",
+    "price": "£24.00",
     "wasPrice": "",
     "forWho": "her",
     "hashtags": [
@@ -12814,7 +12856,9 @@
           "medicube",
           "giftforher",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "kms707",
@@ -12921,7 +12965,9 @@
           "medicube",
           "giftformum",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "u7mcju",
@@ -13700,7 +13746,9 @@
           "medicube",
           "giftformum",
           "christmas"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "mdall9",
@@ -14132,14 +14180,15 @@
         "rendered": null,
         "posted": null
       }
-    ]
+    ],
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "philips-oneblade-360-face",
     "brand": "Philips",
     "name": "OneBlade 360 Face",
     "url": "https://shop.tiktok.com/gb/pdp/1729429537605651873",
-    "price": "£44.99",
+    "price": "£31.01",
     "forWho": "him",
     "hashtags": [
       "philips",
@@ -14165,7 +14214,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "idkfel",
@@ -14208,7 +14259,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "l8cv4z",
@@ -14222,7 +14275,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "6xmxos",
@@ -14236,7 +14291,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "4ufb2p",
@@ -14279,7 +14336,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "ndql26",
@@ -14293,7 +14352,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "m7gvvb",
@@ -14325,7 +14386,9 @@
           "philips",
           "oneblade",
           "1212"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "d65kvd",
@@ -14357,7 +14420,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "61elrn",
@@ -14424,7 +14489,9 @@
           "philips",
           "oneblade",
           "giftforhim"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "4g02vn",
@@ -14866,15 +14933,17 @@
         "rendered": null,
         "posted": null
       }
-    ]
+    ],
+    "wasPrice": "",
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "babyliss-curl-creator",
     "brand": "BaByliss",
     "name": "Curl Creator",
     "url": "https://shop.tiktok.com/gb/pdp/1729946309593700664",
-    "price": "£37.50",
-    "wasPrice": "£80.00",
+    "price": "£50.00",
+    "wasPrice": "",
     "forWho": "her",
     "hashtags": [
       "babyliss",
@@ -14900,7 +14969,9 @@
           "babyliss",
           "curlcreator",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "yctw5e",
@@ -14943,7 +15014,9 @@
           "babyliss",
           "curlcreator",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "uthygc",
@@ -14957,7 +15030,9 @@
           "babyliss",
           "curlcreator",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "vevalf",
@@ -14971,7 +15046,9 @@
           "babyliss",
           "curlcreator",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "51bovf",
@@ -15014,7 +15091,9 @@
           "babyliss",
           "curlcreator",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "90n7ka",
@@ -15046,7 +15125,9 @@
           "babyliss",
           "curlcreator",
           "1212"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "aig73q",
@@ -15078,7 +15159,9 @@
           "babyliss",
           "curlcreator",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "xqks0n",
@@ -15145,7 +15228,9 @@
           "babyliss",
           "curlcreator",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "uvh2fd",
@@ -15587,15 +15672,16 @@
         "rendered": null,
         "posted": null
       }
-    ]
+    ],
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
   },
   {
     "id": "babyliss-big-hair",
     "brand": "BaByliss",
     "name": "Big Hair Rotating Dryer Brush",
     "url": "https://shop.tiktok.com/gb/pdp/1729865144677472568",
-    "price": "£30.00",
-    "wasPrice": "£50.00",
+    "price": "£40.00",
+    "wasPrice": "£65.00",
     "forWho": "her",
     "hashtags": [
       "babyliss",
@@ -15621,7 +15707,9 @@
           "babyliss",
           "bighair",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "l1yllm",
@@ -15664,7 +15752,9 @@
           "babyliss",
           "bighair",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "rqg2wt",
@@ -15678,7 +15768,9 @@
           "babyliss",
           "bighair",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "clzuw2",
@@ -15692,7 +15784,9 @@
           "babyliss",
           "bighair",
           "giftformum"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "v2oz10",
@@ -15724,7 +15818,9 @@
           "babyliss",
           "bighair",
           "1212"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "e5siq7",
@@ -15756,7 +15852,9 @@
           "babyliss",
           "bighair",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "4yfxxf",
@@ -15823,7 +15921,9 @@
           "babyliss",
           "bighair",
           "giftforher"
-        ]
+        ],
+        "rendered": null,
+        "posted": null
       },
       {
         "id": "hda6hu",
@@ -16261,6 +16361,1054 @@
           "babyliss",
           "bighair",
           "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      }
+    ],
+    "priceCheckedAt": "2026-12-15T03:49:46.097Z"
+  },
+  {
+    "id": "maclimitededitionafterdarkkitgiftsetwort",
+    "brand": "MAC",
+    "name": "Limited Edition After Dark Kit Gift Set",
+    "url": "https://shop.tiktok.com/gb/pdp/1729923875039189313",
+    "price": "",
+    "wasPrice": "",
+    "forWho": "her",
+    "hashtags": [
+      "mac",
+      "makeupgiftset"
+    ],
+    "commission": 12,
+    "status": "testing",
+    "notes": "15 Dec (auto find): 5 full-size MAC products in a keepsake tin (lip pencil, mascara, liquid eyeshadow, lipglass, lip liner). Finder: 524 sold in 7 days (+15%), shop page ~1.6k sold, ~4.0 stars, 12%. photo-1 has a \"Worth £111\" badge so it is left out of photos - never say \"worth £…\" or any price.",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/maclimitededitionafterdarkkitgiftsetwort/photo-2.jpg",
+      "assets/maclimitededitionafterdarkkitgiftsetwort/photo-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "7dk3er",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Sister 💕",
+              "time": "20:10",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "what do I get mum, she's had the same lipstick since 2009"
+                },
+                {
+                  "me": false,
+                  "text": "MAC, she'd never buy it herself"
+                },
+                {
+                  "me": true,
+                  "text": "found a MAC kit in a tin"
+                },
+                {
+                  "me": false,
+                  "text": "she'll cry 😭"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "5 full-size products in a tin",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "mum's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Mum's lipstick upgrade 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftformum"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "kmju8t",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Liam",
+              "time": "21:45",
+              "color": "#007aff",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "mate what do I get my girlfriend, she's into makeup"
+                },
+                {
+                  "me": false,
+                  "text": "MAC. can't go wrong"
+                },
+                {
+                  "me": true,
+                  "text": "there's a Christmas kit in a tin"
+                },
+                {
+                  "me": false,
+                  "text": "done, you're welcome"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit",
+            "at": 0.15,
+            "size": 68,
+            "text2": "lip, lash and eye in one tin 💄",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "girlfriend's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Lads, you can't go wrong 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "loobzq",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Work Girls 💼",
+              "time": "13:20",
+              "color": "#af52de",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "Secret Santa, I've got Sophie"
+                },
+                {
+                  "me": false,
+                  "text": "her makeup's always perfect"
+                },
+                {
+                  "me": true,
+                  "text": "MAC kit?"
+                },
+                {
+                  "me": false,
+                  "text": "she'll love you forever"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit Gift Set",
+            "at": 0.15,
+            "size": 68,
+            "text2": "5 full-size MAC bits 💄",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Secret Santa sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Secret Santa for Sophie 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "secretsanta"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "7euhf2",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Girlfriend ❤️",
+              "text": "if you're stuck for my present… I like MAC 👀",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Say no more 💄",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit",
+            "at": 0.15,
+            "size": 68,
+            "text2": "5 full-size products",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "girlfriend's stocking sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "She dropped the hint 👀",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "nde3hc",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Daughter 💕",
+              "text": "Mum can I have something MAC for Christmas pleaseee",
+              "at": 0.08,
+              "color": "#af52de"
+            },
+            "text2": "Santa heard you 💄",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "mascara, lip and eye in a tin",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "teen's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Santa heard you 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "christmasgift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "imf05o",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Bestie 💗",
+              "text": "christmas night out on the 23rd?? 💃",
+              "at": 0.08,
+              "color": "#ff9500"
+            },
+            "text2": "Bringing her present 💄",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit",
+            "at": 0.15,
+            "size": 68,
+            "text2": "made for a night out 💄",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "bestie's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Night out on the 23rd 💃",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "4krjue",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Gifts for the girl who never leaves without lipstick",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. MAC After Dark Kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "5 full-size products",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Never without lipstick 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "axhtik",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Christmas gifts for her that feel properly fancy",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. a MAC Christmas kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "comes in a keepsake tin",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Properly fancy 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "christmasgift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "abwgds",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "What to get your sister if she loves her makeup",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. MAC After Dark Kit",
+            "at": 0.15,
+            "size": 68,
+            "text2": "lip, lash and eye 💄",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Sister who loves makeup 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "stockingfiller"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "q6wcy4",
+        "format": "meme",
+        "meme": "Me watching her open the MAC tin on Christmas morning",
+        "deal": "MAC After Dark Kit 💄",
+        "gift": "Gift for her sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Christmas morning MAC 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "ij9uzd",
+        "format": "meme",
+        "meme": "Lads when the MAC kit comes in a tin so you barely have to wrap it",
+        "deal": "5 full-size products 💄",
+        "gift": "Her present, done 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Barely any wrapping 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "christmasgift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "6xfdpt",
+        "format": "meme",
+        "meme": "My mum realising I got her proper MAC this year",
+        "deal": "After Dark Kit 💄",
+        "gift": "Gift for mum sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Proper MAC for mum 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftformum"
+        ],
+        "rendered": null,
+        "posted": null
+      }
+    ]
+  },
+  {
+    "id": "philipsnoseeartrimmerseries3000",
+    "brand": "Philips",
+    "name": "Nose & Ear Trimmer Series 3000",
+    "url": "https://shop.tiktok.com/gb/pdp/1729451175975423393",
+    "price": "",
+    "wasPrice": "",
+    "forWho": "him",
+    "hashtags": [
+      "philips",
+      "nosetrimmer"
+    ],
+    "commission": 9,
+    "status": "testing",
+    "notes": "15 Dec (auto find): Philips NT3000 nose, ear and brow trimmer, washable, 2 combs, pouch and battery. Finder: 1.3k sold in 7 days (-56%), shop page ~48.9k sold, ~4.4 stars, 9%. Keep it jokey, never rude; don't claim painless.",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/philipsnoseeartrimmerseries3000/photo-1.jpg",
+      "assets/philipsnoseeartrimmerseries3000/photo-2.jpg",
+      "assets/philipsnoseeartrimmerseries3000/photo-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "5xzlwx",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mum ❤️",
+              "time": "19:30",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "mum, dad's nose hair is out of control"
+                },
+                {
+                  "me": false,
+                  "text": "I know love, I've given up 😂"
+                },
+                {
+                  "me": true,
+                  "text": "I'm getting him a trimmer for his stocking"
+                },
+                {
+                  "me": false,
+                  "text": "thank god"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Series 3000 ✂️",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "dad's stocking sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Dad's nose hair, sorted 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "sffqjy",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Lads 👊",
+              "time": "22:15",
+              "color": "#007aff",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "Secret Santa, I've got Gaz"
+                },
+                {
+                  "me": false,
+                  "text": "the man has eyebrows like a hedge"
+                },
+                {
+                  "me": true,
+                  "text": "nose, ear AND brow trimmer then"
+                },
+                {
+                  "me": false,
+                  "text": "he'll pretend to be offended 😂"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "does nose, ears and brows",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Secret Santa sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Eyebrows like a hedge 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "secretsanta"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "w6s9bm",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Sister 💕",
+              "time": "18:40",
+              "color": "#af52de",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "what do we get grandad this year"
+                },
+                {
+                  "me": false,
+                  "text": "something useful, he's got 40 jumpers"
+                },
+                {
+                  "me": true,
+                  "text": "Philips nose trimmer?"
+                },
+                {
+                  "me": false,
+                  "text": "useful AND funny, perfect"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "washable, comes with a pouch",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "grandad's stocking sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Grandad's got 40 jumpers 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "stockingfiller"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "zksn7b",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Girlfriend ❤️",
+              "text": "babe I love you but we need to talk about your eyebrows 😂",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Christmas is handling it ✂️",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "nose, ear and brow",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "boyfriend's stocking sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "We need to talk about the brows 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "stockingfiller"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "5ev2wp",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Dad",
+              "text": "Don't buy me anything this year, I've got everything I need",
+              "at": 0.08,
+              "color": "#34c759"
+            },
+            "text2": "Not this you haven't ✂️",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Series 3000",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "dad's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "He hasn't got this ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "hffowz",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Work Secret Santa 🎅",
+              "text": "You've got Steve from IT! Keep it fun 🎁",
+              "at": 0.08,
+              "color": "#ff9500"
+            },
+            "text2": "Oh it's fun alright ✂️",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the Secret Santa he'll actually use",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Secret Santa sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Keep it fun 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "secretsanta"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "xtkxyn",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Stocking fillers for dads that are actually useful",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Philips Nose & Ear Trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "nose, ears and brows",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Useful dad stocking filler ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "stockingfiller"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "py9vp2",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Funny Secret Santa gifts he'll secretly love",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. a Philips nose trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "washable, with a travel pouch",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "He'll secretly love it ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "secretsanta"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "mw9rq4",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Things every man over 40 needs in his stocking",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Series 3000 ✂️",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Over 40 essentials 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "1fu6m9",
+        "format": "meme",
+        "meme": "Dad opening a nose trimmer on Christmas morning and pretending he's offended",
+        "deal": "Philips Nose & Ear Trimmer ✂️",
+        "gift": "Stocking filler for dad 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Pretending he's offended 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "c7lnzo",
+        "format": "meme",
+        "meme": "Me handing grandad a nose trimmer in front of the whole family",
+        "deal": "Useful AND funny ✂️",
+        "gift": "Grandad's stocking sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "In front of the whole family 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "stockingfiller"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "9yuws2",
+        "format": "meme",
+        "meme": "The lads when Secret Santa turns out to be a nose trimmer",
+        "deal": "Philips Series 3000 ✂️",
+        "gift": "Secret Santa sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Secret Santa nose trimmer 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "secretsanta"
         ],
         "rendered": null,
         "posted": null
