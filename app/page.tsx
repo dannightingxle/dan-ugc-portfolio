@@ -128,6 +128,12 @@ type WorkItem = {
 };
 
 const WORK: WorkItem[] = [
+  { category: "TOM", title: "Life insurance isn't for old people - paid social", videoSrc: "/work/tom-life-insurance.mp4" },
+  { category: "Fussy", title: "I got my wife deodorant for Christmas - paid social", videoSrc: "/work/fussy-wife-present.mp4" },
+  { category: "Mazuma", title: "Trading in old tech for Christmas - paid social", videoSrc: "/work/mazuma-santa-note.mp4" },
+  { category: "Tembo", title: "Two first-time buyers - with vs without Tembo", videoSrc: "/work/tembo-first-time-buyers.mp4" },
+  { category: "Aptamil", title: "A dad's top 3 newborn recommendations", videoSrc: "/work/aptamil-dads.mp4" },
+  { category: "SunBooster", title: "The desk upgrade I'd defend in a meeting", videoSrc: "/work/sunbooster.mp4" },
   {
     category: "HelpBnk",
     title: "World's biggest business competition - part one",
@@ -158,7 +164,6 @@ const WORK: WorkItem[] = [
   { category: "Fussy", title: "Airport travel testimonial ad", videoSrc: "/work/fussy-airport.mp4" },
   { category: "Parcel2Go", title: "Parcel delivery app - paid social", videoSrc: "/work/parcel2go.mp4" },
   { category: "Avios", title: "Loyalty rewards - paid social", videoSrc: "/work/avios.mp4" },
-  { category: "Tembo", title: "Cash ISA - paid social", videoSrc: "/work/tembo.mp4" },
   { category: "Zable", title: "Car finance - paid social", videoSrc: "/work/zable.mp4" },
   { category: "Spoon Cereals x Manilife", title: "Cereal collab - lifestyle", videoSrc: "/work/spoon-manilife.mp4" },
   { category: "Whatnot", title: "Live selling platform - paid social", videoSrc: "/work/whatnot.mp4" },
