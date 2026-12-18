@@ -128,6 +128,7 @@ type WorkItem = {
 };
 
 const WORK: WorkItem[] = [
+  { category: "Cazoo", title: "Rules of quiet luxury: dad edition - hero ad", videoSrc: "/work/cazoo-quiet-luxury.mp4" },
   { category: "TOM", title: "Life insurance isn't for old people - paid social", videoSrc: "/work/tom-life-insurance.mp4" },
   { category: "Fussy", title: "I got my wife deodorant for Christmas - paid social", videoSrc: "/work/fussy-wife-present.mp4" },
   { category: "Mazuma", title: "Trading in old tech for Christmas - paid social", videoSrc: "/work/mazuma-santa-note.mp4" },
