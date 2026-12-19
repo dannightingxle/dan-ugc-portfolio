@@ -2266,6 +2266,275 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "jvn4ah",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Dad 👨",
+              "time": "18:20",
+              "color": "#007aff",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what is whey and why does your brother want it"
+                },
+                {
+                  "me": true,
+                  "text": "protein powder dad. get him the Krispy Kreme one"
+                },
+                {
+                  "me": false,
+                  "text": "as in the doughnuts?"
+                },
+                {
+                  "me": true,
+                  "text": "as in the doughnuts 🍩"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme whey 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "by Myprotein",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "son's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Dad's learning about whey 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "yekwbx",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "PT Mark 💪",
+              "time": "07:15",
+              "color": "#34c759",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what did you have after training"
+                },
+                {
+                  "me": true,
+                  "text": "a Krispy Kreme"
+                },
+                {
+                  "me": false,
+                  "text": "we talked about this"
+                },
+                {
+                  "me": true,
+                  "text": "shake, Mark. Krispy Kreme SHAKE 😂"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Impact Whey Krispy Kreme 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "20g protein a scoop",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your gym buddy 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "We talked about this 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "pvvij1",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Mum ❤️",
+              "text": "There's a tub in the kitchen that says Krispy Kreme. Where are the doughnuts?",
+              "at": 0.08,
+              "color": "#af52de"
+            },
+            "text2": "That IS the doughnut 🍩",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Myprotein x Krispy Kreme",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Original Glazed whey 🍩",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gym lad gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Where are the doughnuts 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "ix2iss",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Gifts for the lad with a shaker in every bag",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Krispy Kreme whey 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Myprotein, Original Glazed",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "A shaker in every bag 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "h5ctbv",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "What to buy a gym lad when you don't know gym stuff",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Myprotein Krispy Kreme 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "20g protein, 2.8g sugar a scoop",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "When you don't know gym stuff 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "egi10q",
+        "format": "meme",
+        "meme": "The gym lad's face when the present is tub shaped",
+        "deal": "Myprotein x Krispy Kreme 🍩",
+        "gift": "He knew straight away 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Tub shaped present 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "dad-happy-tears.jpg"
       }
     ],
     "priceCheckedAt": "2026-12-15T03:49:46.097Z"
@@ -12815,6 +13084,232 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "neflmn",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mia 🎀",
+              "time": "22:10",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "don't make me laugh I've got my mask on"
+                },
+                {
+                  "me": true,
+                  "text": "which one"
+                },
+                {
+                  "me": false,
+                  "text": "the pink medicube one, sleeping in it"
+                },
+                {
+                  "me": true,
+                  "text": "right I need that"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "medicube pink gel mask 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "you wear it overnight",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your bestie 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Don't make me laugh 🎀",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "pw94pi",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Wife ❤️",
+              "text": "If you see four pink masks in the bathroom, they're MINE",
+              "at": 0.08,
+              "color": "#007aff"
+            },
+            "text2": "Noted 😅",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "medicube PDRN gel masks 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "4 in the box",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for the wife sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "They're hers, don't touch 😅",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "suaqg1",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Flatmate 🏠",
+              "text": "Film night? I'll do snacks, you do face masks 🍿",
+              "at": 0.08,
+              "color": "#ff9500"
+            },
+            "text2": "On it 🎀",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "medicube Pink Collagen Gel Mask",
+            "at": 0.15,
+            "size": 68,
+            "text2": "pink on, clear by morning",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "a cosy night in, sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Snacks and face masks 🍿",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "v4dzr8",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Little gifts for her that don't look last minute",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. medicube PDRN gel masks 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the overnight ones",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Doesn't look last minute 🎀",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "yzrpsy",
+        "format": "meme",
+        "meme": "Me waking up and realising the pink mask's gone completely clear",
+        "deal": "medicube pink gel mask 🎀",
+        "gift": "Gift for the skincare girl 🎁",
+        "cta": "link here 👇👇",
+        "caption": "It's gone clear 🎀",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "gasp-phone.jpg"
+      },
+      {
+        "id": "pfggpg",
+        "format": "meme",
+        "meme": "Dads walking in on three pink faces at the family sleepover",
+        "deal": "medicube PDRN gel masks 🎀",
+        "gift": "Girls' sleepover sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Three pink faces 😂",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "dad-happy-tears.jpg"
       }
     ],
     "priceCheckedAt": "2026-12-15T03:49:46.097Z"
@@ -14179,6 +14674,269 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "sohppr",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Work Wife 💼",
+              "time": "13:05",
+              "color": "#ff9500",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what's on your desk, is that a tiny spoon"
+                },
+                {
+                  "me": true,
+                  "text": "it's a gua sha, it's on my neck cream"
+                },
+                {
+                  "me": false,
+                  "text": "you keep NECK CREAM at work"
+                },
+                {
+                  "me": true,
+                  "text": "try it and tell me I'm wrong"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "medicube Gua Sha Neck Cream",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the metal head twists on 🎀",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your work wife 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Neck cream at work 😂",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "hta7dv",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Little Sis 💕",
+              "time": "16:45",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "going halves on mum?"
+                },
+                {
+                  "me": false,
+                  "text": "depends what it is"
+                },
+                {
+                  "me": true,
+                  "text": "neck cream with a gua sha on it"
+                },
+                {
+                  "me": false,
+                  "text": "ok I'm in, and I'm borrowing it"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "medicube PDRN Neck Cream 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "cream + gua sha in one",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "go halves on mum 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Going halves on mum 💕",
+        "hashtags": [
+          "medicube",
+          "giftformum"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "udmj9b",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Mum ❤️",
+              "text": "What's a gua sha? Your aunt says I need one x",
+              "at": 0.08,
+              "color": "#34c759"
+            },
+            "text2": "You're about to find out 🎀",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:3",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "medicube Gua Sha Neck Cream",
+            "at": 0.15,
+            "size": 68,
+            "text2": "it's built into the cream",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "treat for mum sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Mum's about to find out 🎀",
+        "hashtags": [
+          "medicube",
+          "giftformum"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "ckwnub",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Gifts for women who say \"oh, you shouldn't have\"",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. medicube Gua Sha Neck Cream 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "a proper little pamper",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Oh, you shouldn't have 🎀",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "msfw2m",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Skincare gifts that are a bit different",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:3",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. a neck cream with a gua sha 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "by medicube",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Skincare but different 🎀",
+        "hashtags": [
+          "medicube",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "cn9lbk",
+        "format": "meme",
+        "meme": "Me catching mum doing her neck cream in front of the telly like a professional",
+        "deal": "medicube Gua Sha Neck Cream 🎀",
+        "gift": "Gift for mum, done 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Like a professional 😂",
+        "hashtags": [
+          "medicube",
+          "giftformum"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "gasp-phone.jpg"
       }
     ],
     "priceCheckedAt": "2026-12-15T03:49:46.097Z"
@@ -14932,6 +15690,238 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "bdxpch",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mate 🍺",
+              "time": "17:30",
+              "color": "#34c759",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "got a date at 8 and I look like a castaway"
+                },
+                {
+                  "me": true,
+                  "text": "OneBlade mate"
+                },
+                {
+                  "me": false,
+                  "text": "does it do the neck bit"
+                },
+                {
+                  "me": true,
+                  "text": "trims, edges, shaves. go"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips OneBlade 360 🪒",
+            "at": 0.15,
+            "size": 68,
+            "text2": "trim, edge, shave",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your scruffy mate 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Looks like a castaway 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "xvpfmc",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Wife ❤️",
+              "text": "There's beard in the sink again. Just saying.",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Fair 😅",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips OneBlade 360 Face",
+            "at": 0.15,
+            "size": 68,
+            "text2": "for tidier mornings 🪒",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "husband's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Beard in the sink again 😅",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "j2hw1i",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Son 👦",
+              "text": "Dad can I borrow your razor? Got like 6 hairs now",
+              "at": 0.08,
+              "color": "#007aff"
+            },
+            "text2": "Time for his own 🥹",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips OneBlade 360 🪒",
+            "at": 0.15,
+            "size": 68,
+            "text2": "a good first shaver",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "teenage lad's gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Six hairs and counting 🥹",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "tng11i",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Gifts for men who say \"I'll just use what I've got\"",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Philips OneBlade 360 🪒",
+            "at": 0.15,
+            "size": 68,
+            "text2": "trims, edges and shaves",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "I'll just use what I've got 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "myrsvm",
+        "format": "meme",
+        "meme": "Me realising he's been using my razor this whole time",
+        "deal": "Get him his own: OneBlade 360 🪒",
+        "gift": "Gift for him, sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "He used MY razor 😭",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "gasp-phone.jpg"
+      },
+      {
+        "id": "rvtvme",
+        "format": "meme",
+        "meme": "Lads admiring their own jawline in the van mirror",
+        "deal": "Philips OneBlade 360 🪒",
+        "gift": "Present for him, done 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Van mirror check 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "dad-happy-tears.jpg"
       }
     ],
     "wasPrice": "",
@@ -15671,6 +16661,275 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "hio0i8",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Dad 👨",
+              "time": "11:25",
+              "color": "#34c759",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "your sister wants a curler. which one"
+                },
+                {
+                  "me": true,
+                  "text": "BaByliss Curl Creator"
+                },
+                {
+                  "me": false,
+                  "text": "is it complicated"
+                },
+                {
+                  "me": true,
+                  "text": "it does the curling FOR her dad"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the one that curls for you",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "daughter's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Dad's on curler duty 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "qeaus0",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Ellie 💃",
+              "time": "19:50",
+              "color": "#af52de",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "I've burnt my tea doing my hair again"
+                },
+                {
+                  "me": true,
+                  "text": "how long does it take you"
+                },
+                {
+                  "me": false,
+                  "text": "one side? or both?"
+                },
+                {
+                  "me": true,
+                  "text": "right, BaByliss Curl Creator for you"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator",
+            "at": 0.15,
+            "size": 68,
+            "text2": "hair goes in, curl comes out 🎀",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your best mate 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "One side or both 😂",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "kdy6q9",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Sister 💕",
+              "text": "Can you come and do the back of my hair? I can't reach 😭",
+              "at": 0.08,
+              "color": "#ff9500"
+            },
+            "text2": "Never again 😂",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "curls without the arm ache",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sister gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Can't reach the back 😭",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "xxtjjs",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Gifts for her if she's never got on with a curling wand",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. BaByliss Curl Creator 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "automatic curler",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Wands are not for everyone 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "bibzau",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Hair gifts that make getting ready easier",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. BaByliss Curl Creator",
+            "at": 0.15,
+            "size": 68,
+            "text2": "it draws the hair in for you 🎀",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Getting ready, but easier 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "hfbrqw",
+        "format": "meme",
+        "meme": "Me telling him I just need to do one more curl",
+        "deal": "BaByliss Curl Creator 🎀",
+        "gift": "Gift for her (and him) 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Just one more curl 😂",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "dad-happy-tears.jpg"
       }
     ],
     "priceCheckedAt": "2026-12-15T03:49:46.097Z"
@@ -16364,6 +17623,197 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "ycl5pp",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Hairdresser ✂️",
+              "time": "10:15",
+              "color": "#007aff",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "haven't seen you in a while, everything ok?"
+                },
+                {
+                  "me": true,
+                  "text": "I got a BaByliss Big Hair 😬"
+                },
+                {
+                  "me": false,
+                  "text": "oh. that explains it"
+                },
+                {
+                  "me": true,
+                  "text": "still coming for my colour I promise"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Big Hair 💁‍♀️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "rotating dryer brush",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for the blow-dry queen 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Sorry to my hairdresser 😬",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "558zpf",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Mum ❤️",
+              "text": "Who did your hair? It looks lovely in that photo x",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Me, mum 💁‍♀️",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Big Hair",
+            "at": 0.15,
+            "size": 68,
+            "text2": "dries and styles together 💁‍♀️",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "she'll want one too 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Who did your hair? 💁‍♀️",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "zxm8f6",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Gifts for her if she's always running late",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. BaByliss Big Hair 💁‍♀️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "dryer and brush in one",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "For the always late girl 💁‍♀️",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "grf6wg",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "meme:gasp-phone.jpg",
+            "fit": "contain",
+            "text": "Me flicking my hair on a video call nobody asked me to",
+            "at": 0.2,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Big Hair 💁‍♀️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "rotating dryer brush",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for her, done 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Nobody asked 💁‍♀️",
+        "hashtags": [
+          "babyliss",
+          "bighair",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
     "priceCheckedAt": "2026-12-15T03:49:46.097Z"
@@ -16888,6 +18338,23 @@
         ],
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "aj07wt",
+        "format": "meme",
+        "meme": "Me saying \"what's mine is yours\" until she touches my MAC tin",
+        "deal": "After Dark Kit, 5 full-size 💄",
+        "gift": "Get her her own 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Not the MAC tin 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null,
+        "memeFile": "gasp-phone.jpg"
       }
     ]
   },
@@ -17409,6 +18876,54 @@
           "philips",
           "nosetrimmer",
           "secretsanta"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "jc8omf",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Barber 💈",
+              "text": "See you Thursday. I'll do the ears too, no extra charge 😂",
+              "at": 0.08,
+              "color": "#007aff"
+            },
+            "text2": "He noticed then ✂️",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "washable, with 2 combs",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Even the barber noticed 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
         ],
         "rendered": null,
         "posted": null
