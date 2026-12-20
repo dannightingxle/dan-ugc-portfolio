@@ -65,7 +65,7 @@ function urlsIn(x, out = []) {
   return out.sort((a, b) => Number(/\.mp4|video/i.test(b)) - Number(/\.mp4|video/i.test(a)));
 }
 
-/** Quote, run and wait for one generation; downloads the first video to `out`. Returns { out, cost }. */
+/** Quote, run and wait for one generation; downloads the first video (or, for an image model, the image) to `out`. Returns { out, cost }. */
 export async function generate({ model, mode, input, out, log = console.log }) {
   const quote = (await api("POST", "/quotes", { model, mode, input })).json.data ?? {};
   if (!quote.id && !quote.quoteId) throw new Error(`Wivy quote: unexpected answer ${JSON.stringify(quote).slice(0, 300)}`);

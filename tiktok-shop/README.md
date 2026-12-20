@@ -41,7 +41,10 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
 | `list` | Our products, their sets, and what each still needs. |
 | `templates <product> [--count 10]` | Adds meme-format sets from templates (quick filler; Claude-written sets are better). |
 | `render <product> [--all \| --sets a,b]` | Draws the sets not yet rendered → `out/<date>-<product>/` (slides, `captions.txt`, zip, `preview.jpg`). |
-| `winners [--days 14] [--min 3000] [--fresh] [--json]` | Our sets that broke out (from the latest `results`/`report` run, or `--fresh`), with how many versions of each are written and how many more to write (10 for 10k+, 5 for 3k+). |
+| `winners [--days 14] [--min <views>] [--fresh] [--json]` | Our sets that broke out (from the latest `results`/`report` run, or `--fresh`), with how many versions of each are written and how many more to write. A post counts from **3x our median views (at least 800)**: 5 more versions, 10 from 5k. `plan` puts remakes (`variantOf`) first. |
+| `prune [--posts 8] [--go]` | Products that had their chance: 8+ posts over 2+ days and none over the winner bar. Lists them; `--go` marks them `dropped` in `products.json`. |
+| `scene <product> [--count 3] [--setting "…"]` | The product in a real setting (in a hand in a car, on a bed with fairy lights, half unwrapped) made from its real photo through Wivy's image model (`sceneModel` in config, default `nano-banana`; WIVY_API_KEY). Saved as `assets/<product>/scene-N.jpg`, listed as `scenes`; slides use `"image": "scene"` / `"scene:N"` (until a product has scenes, its photos stand in). **Check each against the real product**: AI mangles small print. |
+| `scene --mood <name> --prompt "…" [--label "…"]` | A hook picture for `moods/` (no product): a wet motorway at night, a couple on the sofa, someone loaded with bags in the snow. Our own AI pictures only, never film stills. Slides use `"image": "mood"` / `"mood:<file>"`. |
 | `posted <product> <set> […]` | Marks sets as posted. |
 | `prices` | Re-checks every live product's price on TikTok Shop and updates it. **Run it the morning you post**: prices jumped back after Cyber Monday and move day to day. `render` refuses to draw price slides from a price older than 24 hours. |
 
@@ -101,6 +104,7 @@ Each account needs its own niche and its own sets: TikTok Shop treats running se
 - `config.json` - our TikTok Shop handle, accounts to watch, finder words, audience, posts per day.
 - `products.json` - every product and its sets.
 - `assets/<product-id>/` - its shop screenshot and product photos.
+- `moods/` - hook pictures for scene slides, labelled in `moods/moods.json`; `moods/to-make.json` lists the ones to make next (`scene --mood <name> --prompt "<prompt>"`).
 - `memes/` - reaction pictures for slide 1, labelled in `memes/memes.json` (`[{ "file": "shocked-phone.jpg", "label": "man staring at phone in shock" }]`). Ideally our own faces.
 - `data/` - saved finder, watch and results runs.
 - `out/` - rendered slides (not kept in git).
@@ -172,9 +176,40 @@ Two more slide types (from @nazshopfnds' 308k post): `"chat": { "name": "Mum ❤
 
 `split` takes two picture references (top, bottom); `"grey"` or a `"#rrggbb"` is a flat panel. Hooks that worked for him: "What did you get her/him for Christmas?", "Who got her the better gift?", "What's better, this or this?", "Last year's gift vs this year's gift".
 
+**Scene hooks** (Dec 2026 deep dive: the 200k-3m gift slideshows open on a scene, not an ad). Three more slide types:
+
+- `"comments": { "count": "2,418", "at": 0.45, "items": [{ "name": "jess.x", "text": "I can't afford to spend a fortune on my man this year", "likes": "18.2K" }, { "name": "megan_h", "text": "neither can I 😂", "likes": "9,104", "reply": true }] }` - a comment sheet over the lower part of the slide's picture (generic look). The comments are the *setup* only (a budget worry, "what do I get him"): never a review of the product, never a claim about it, no £ amounts.
+- `"search": { "query": "when is christmas 2026", "answer": "Christmas Day is Friday 25 December. You've got **{daysToXmas}** left to stop pretending you've sorted her present." }` on `"image": "black"` - a phone web search with a short answer (generic look, no search-engine branding); `**…**` goes on a red pill.
+- `"image": "mood"` / `"mood:<file>"` - one of our hook pictures from `moods/` with one quiet line ("If you found the woman you want to grow old with…").
+
+`{daysToXmas}` / `{daysTo:2027-02-14}` in any text becomes "5 days" when the slide is drawn (the night before it posts). `plan` leaves out sets past their date: a `{daysToXmas}` set after 24 Dec, a `{daysTo:…}` set on or after its date, any set with `"until": "2026-12-24"` (UK date) past it, and any set with `"from": "2026-12-26"` before it (write the New Year sets ahead).
+
+**Text styles.** `"style"` on a set (or a slide, or one of its `texts`): `"classic"` (default, big white text with a black outline), or the app's quieter looks, drawn smaller: `"whitebox"` (black text on white labels - the winners' favourite), `"plain"` (white with a soft shadow) and `"yellow"` (stacked yellow, for products aimed at women).
+
 Slide fields: `{price}` in a text is replaced with the price line. `image` (`screenshot`, `photo` = next in turn, `photo:N`, `meme`, `meme:<file>`, `black`, or a path in this folder), `fit` (`cover`, `contain`, `product`, `fill`, `screenshot`; picked by default), `photoAt` (product fit: where the photo sits), `text`/`at`/`size` and `text2`/`at2`/`size2` (`at` = 0-1 down the frame), `texts` (extra lines, each with `text`, `at`, `x` = 0-1 across, `width` = 0-1 to wrap in, `size`, `box`), `box`/`box2` (white text on a red label, the shop "Someone's…" look), `landscape` (a 1600x900 slide), `circle` (ring the price), `sticker` (lay the screenshot's price bar on top), `dim` (darken 0-1).
 
 ## Playbook
+
+### Dec 2026 deep dive (read this first)
+
+From ~50 videos by slideshow affiliates with real numbers (@samtbf UK, @wrightac_ UK, @its.evancope $300k month, @coreyshops, Taro's account breakdowns) and 8 gift slideshows at 27k-1.2m views, against ours (median 350 views, nothing over 1k in 144 posts):
+
+1. **Test many products, drop the duds.** Aim for `productTarget` (60) live products. Each auto-find run adds up to 10 new ones (commission > 0, sold count rising, under ~800 creators, a big brand's new listing with few videos is gold) with 4 sets each. `prune --go` before writing: 8+ posts over 2+ days with nothing over the winner bar → dropped. One product per set, and a day's posts spread across as many products as possible.
+2. **Remake winners first and hard.** `winners` now counts anything from 3x our median (≥800): write the versions it asks for (5, or 10 from 5k), same product and pictures, new hook line, new caption. `plan` posts remakes first. Keep remaking a product that's selling even when a few versions flop.
+3. **Open on a scene, not an ad.** At least half of every top-up uses the scene hooks and quiet text styles:
+   - comment section: budget/indecision setup → "got him this instead" → "on a crazy Christmas sale, check the price in the basket 👇";
+   - text-message chat (`chat`): "what do I get dad, he says he wants nothing" → product;
+   - search countdown: "when is christmas" + `{daysToXmas}` → "get her something she'll actually use";
+   - mood picture + one quiet emotional line: "If you found the woman you want to grow old with…" → "Get her this ❤️ a little reminder she'll carry everywhere" → "Get her this before someone else does ⬇️";
+   - call out exactly who + their hobby or problem: "BOY MUMS 😱", "if your husband lives in the garage", "for the girl who's always cold" (not "for your uncle");
+   - two paths: "the gift she'll forget" vs "the one she'll actually use";
+   - emotional: "psa don't give him this unless you want him in tears".
+   Use `"style": "whitebox"` or `"plain"` on these. 3-4 slides: hook → product in a real setting → why it's a good gift → CTA to the basket.
+4. **Show the product for real.** Use `scene` pictures (in hand, in a car, on a bed, under the tree) for the product slides, not white-background packshots, once a product has them (`scene <product> --count 3` on the Mac, ~4 per product, checked by eye).
+5. **Seasons.** `{daysToXmas}` sets stop on 24 Dec. From 26 Dec: New Year (gym, self-care, "new year new me", January sales, Blue Monday treats); from mid-January: Valentine's (`{daysTo:2027-02-14}`), then Mother's Day UK (`{daysTo:2027-03-07}`).
+6. **Safety.** Our own pictures and words only: never screenshot another creator's slide and run it through AI (link removals and impersonation bans), no film stills or celebrities. Comments and chats are setups, never fake reviews. No prices (Dan's rule) outside the price lane: "on a crazy Christmas sale, check the price in the basket 👇" says it without a number. Slides take 12-48 hours to get pushed: judge a post after 2 days.
+
+### Nov 2026
 
 What we've learnt from the accounts doing it (Nov 2026):
 
