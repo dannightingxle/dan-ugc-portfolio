@@ -1,0 +1,14 @@
+[
+  { "name": "motorway-night", "prompt": "a wet UK motorway at night seen from a car window, rain, orange street lights, moody and quiet" },
+  { "name": "sofa-couple", "prompt": "a young couple cuddled on a sofa in a cosy UK living room at night, warm lamp light, Christmas tree glowing, faces not visible" },
+  { "name": "shopping-bags-snow", "prompt": "a man walking down a snowy UK high street at dusk carrying far too many shopping bags, seen from behind, festive lights" },
+  { "name": "mum-kitchen", "prompt": "a tired mum at a kitchen table late at night with a cup of tea, soft warm light, seen from the side, face mostly hidden" },
+  { "name": "christmas-morning", "prompt": "Christmas morning in a UK living room, wrapping paper on the floor, presents under the tree, soft daylight, no people" },
+  { "name": "dad-armchair", "prompt": "a dad asleep in an armchair with a paper crown on after Christmas dinner, cosy living room, face turned away" },
+  { "name": "gamer-room", "prompt": "a dark bedroom lit by a TV and blue LED strip, someone gaming on a sofa seen from behind, 2am feeling" },
+  { "name": "car-dashboard", "prompt": "the inside of a parked car at night, dashboard glow, rain on the windscreen, city lights blurred" },
+  { "name": "bathroom-shelf", "prompt": "a tidy bathroom shelf with skincare and a candle, morning light, aesthetic and calm, no brand names" },
+  { "name": "gym-january", "prompt": "an empty UK gym early on a dark January morning, rows of dumbbells, cold blue light" },
+  { "name": "office-desk", "prompt": "a messy office desk at 3pm, laptop, empty coffee cups, grey winter light from the window" },
+  { "name": "girls-night", "prompt": "three friends getting ready together in a bedroom mirror, fairy lights, faces turned away from camera, party outfits" }
+]

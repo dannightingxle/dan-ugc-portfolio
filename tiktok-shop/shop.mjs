@@ -13,7 +13,11 @@
    posted     mark sets as posted:                posted <product> <set> [<set>…]
    prices     re-check every live product's price on TikTok Shop (do this the morning you post)
    report     the weekly report (last 7 days, by product and format):  report [--email] [--days 7]
-   winners    our sets that broke out, and how many more versions of each to write:  winners [--days 14] [--min 3000] [--fresh] [--json]
+   winners    our sets that broke out, and how many more versions of each to write:  winners [--days 14] [--min <views>] [--fresh] [--json]
+              (a post counts from 3x our median views, at least 800; 5 more versions, 10 from 5k views)
+   prune      drop products that had their chance:  prune [--posts 8] [--go]   (8+ posts over 2+ days, none over 3x our median)
+   scene      the product in a real setting (in a hand, in a car, under the tree), from its photo, through Wivy:
+              scene <product> [--count 3] [--setting "…"] [--model nano-banana]   scene --mood <name> --prompt "…" (a hook picture for moods/)
               (from the latest saved results/report run; --fresh reads the account again on Apify)
    nightly    the overnight run (02:30), for the Mac's scheduler: hide old price posts, then cover today and tomorrow
    cover      make sure today (and, from 20:00, tomorrow) has perDay posts: counts them on TikTok, schedules what's missing,
@@ -37,12 +41,12 @@
 import { join } from "node:path";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawn, spawnSync } from "node:child_process";
-import { ROOT, HOME, ACCOUNT, ACCOUNT_FLAG, config, products, saveProducts, saveData, readData, today, memes } from "./lib/store.mjs";
+import { ROOT, HOME, ACCOUNT, ACCOUNT_FLAG, config, products, saveProducts, saveData, readData, today, memes, moods } from "./lib/store.mjs";
 import { fromDataset, fromFile, profilePosts, runActor, topProducts } from "./lib/apify.mjs";
 
 /** Where the data comes from: a saved file (--from), Apify dataset ids (--dataset a,b), or a fresh Apify run. */
 const source = (fresh) => (opts.from ? Promise.resolve(fromFile(opts.from)) : opts.dataset ? Promise.all(list(opts.dataset).map(fromDataset)).then((x) => x.flat()) : fresh());
-import { alreadyOnTikTok, nextDay, perDayCounts, pickSets, slots, ukParts } from "./lib/cover.mjs";
+import { alreadyOnTikTok, expired, nextDay, perDayCounts, pickSets, slots, ukParts } from "./lib/cover.mjs";
 import { accountSummary, foundRow, groupByProduct, k, postsFor, productFromFound, templateSets, toPost, topSounds, verdict } from "./lib/analyse.mjs";
 
 // Each account's results runs are kept apart: data/results/<date>.json for the main one, <account>-<date>.json for others.
@@ -161,6 +165,11 @@ function londonStamp(ms = 0) {
 
 const list = (v) => (typeof v === "string" ? v.split(",").map((x) => x.trim()).filter(Boolean) : []);
 const pad = (s, n) => String(s).slice(0, n).padEnd(n);
+/** Views a post needs to count as a winner: 3x our median, and at least 800. */
+const winnerBar = (posts) => {
+  const v = posts.map((p) => p.views).sort((a, b) => a - b);
+  return Math.max(800, Math.round(3 * (v.length ? v[Math.floor(v.length / 2)] : 0)));
+};
 const findProduct = (id) => {
   const all = products();
   const p = all.find((x) => x.id === id);
@@ -476,7 +485,10 @@ const commands = {
         const missing = (p.hashtags ?? []).filter((h) => !(s.hashtags ?? []).includes(h));
         if (missing.length) console.log(`  ! ${p.id} set ${s.id} is missing #${missing.join(" #")}`);
       }
-    console.log(`\n${memes().length} memes in tiktok-shop/memes/`);
+    const live = products().filter((x) => x.status !== "dropped" && x.inShowcase !== false).length;
+    const target = config().productTarget ?? 60;
+    console.log(`\n${memes().length} memes in tiktok-shop/memes/, ${moods().length} hook pictures in tiktok-shop/moods/`);
+    console.log(`${live} live products (target ${target})${live < target ? `: find ${target - live} more` : ""}`);
   },
 
   async templates() {
@@ -592,10 +604,14 @@ const commands = {
       console.log(`From data/results/${files.at(-1)}`);
     }
     const days = Number(opts.days ?? 14);
-    const min = Number(opts.min ?? 3000);
     const since = Date.now() - days * 864e5;
+    const recent = posts.filter((p) => Date.parse(p.postedAt) >= since);
+    // A winner is anything well above our own usual: 3x the median post (at least 800 views), so the remakes start at
+    // the first sign of life instead of waiting for a 3k post that may never come (Taro: double down straight away).
+    const min = Number(opts.min ?? winnerBar(recent));
+    console.log(`Winner bar: ${k(min)} views (${opts.min ? "--min" : `3x the median of ${recent.length} posts, at least 800`})`);
     const all = products();
-    const rows = matchPosts(posts.filter((p) => Date.parse(p.postedAt) >= since), all).filter((r) => r.set && r.post.views >= min);
+    const rows = matchPosts(recent, all).filter((r) => r.set && r.post.views >= min);
     // A version that broke out counts for the set it came from.
     const rootOf = (product, set) => (set.variantOf ? (product.sets.find((s) => s.id === set.variantOf) ?? set) : set);
     const best = new Map();
@@ -608,7 +624,7 @@ const commands = {
       .sort((a, b) => b.post.views - a.post.views)
       .map((r) => {
         const written = r.product.sets.filter((s) => s.variantOf === r.set.id);
-        const target = r.post.views >= 10_000 ? 10 : 5;
+        const target = r.post.views >= 5_000 ? 10 : 5;
         return {
           product: r.product.id,
           set: r.set.id,
@@ -770,7 +786,18 @@ const commands = {
     if (missing.length) console.log(`Not in your showcase (or sold out), so not planned: ${missing.map((p) => p.id).join(", ")}`);
     const live = all.filter((p) => p.inShowcase !== false);
     // Price sets (lane "flash") are never scheduled ahead: flash posts them live on sale days.
-    const queues = live.map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted && s.lane !== "flash") }));
+    // Sets past their date are left out: "until" (UK date), or a {daysToXmas} / {daysTo:…} countdown that has run out.
+    const gone = (st) => expired(st, date);
+    const stale = live.flatMap((p) => (p.sets ?? []).filter((st) => !st.posted && gone(st)).map((st) => `${p.id}/${st.id}`));
+    if (stale.length) console.log(`Out of their dates, not planned today: ${stale.length} sets`);
+    // Remakes of winners (variantOf) go first in each product's queue, and products with remakes go first in the round,
+    // so a post that's taking off gets its follow-ups the next day. Then the scene-hook sets (quiet text styles,
+    // comments, search, mood pictures: the Dec 2026 formats), then the rest in the order they were written.
+    const sceneHook = (st) => Boolean(st.style) || (st.slides ?? []).some((x) => x.style || x.comments || x.search || String(x.image ?? "").startsWith("mood") || String(x.image ?? "").startsWith("scene"));
+    const remake = (st) => (st.variantOf ? 0 : sceneHook(st) ? 1 : 2);
+    const queues = live
+      .map((p) => ({ p, sets: (p.sets ?? []).filter((st) => !st.posted && st.lane !== "flash" && !gone(st)).sort((a, b) => remake(a) - remake(b)) }))
+      .sort((a, b) => Number(!a.sets[0]?.variantOf) - Number(!b.sets[0]?.variantOf));
     const picks = [];
     while (picks.length < per && queues.some((q) => q.sets.length))
       for (const q of queues) if (q.sets.length && picks.length < per) picks.push({ product: q.p.id, set: q.sets.shift().id });
@@ -917,6 +944,112 @@ const commands = {
       saveProducts(all, { edit: true });
       console.log(`  saved assets/${p.id}/${file} (cost: ${cost})`);
     }
+  },
+
+  async prune() {
+    // Test lots of products and drop the duds fast (Evan: 120 products a day across two accounts; Taro: 20 different
+    // products for 20 posts). A product is dropped once it has had `--posts` (8) posts over at least 2 days (slides take
+    // 12-48 hours to get pushed) and none got over the winner bar (3x our median). Without --go it only lists them.
+    const { readdirSync } = await import("node:fs");
+    const prefix = ACCOUNT ? `${ACCOUNT}-` : "";
+    let files = [];
+    try {
+      files = readdirSync(join(HOME, "data", "results")).filter((f) => (ACCOUNT ? f.startsWith(prefix) : /^\d{4}-/.test(f))).sort();
+    } catch {}
+    if (!files.length) throw new Error("No saved results yet: run `results` or `report` first.");
+    const { posts } = readData(`results/${files.at(-1)}`);
+    const need = Number(opts.posts ?? 8);
+    const bar = winnerBar(posts);
+    const all = products();
+    const drop = [];
+    for (const p of all.filter((x) => x.status !== "dropped" && x.status !== "winner")) {
+      const mine = postsFor(p, posts);
+      if (mine.length < need) continue;
+      const first = Math.min(...mine.map((x) => Date.parse(x.postedAt)));
+      if (Date.now() - first < 2 * 864e5) continue;
+      const best = Math.max(...mine.map((x) => x.views));
+      if (best >= bar) continue;
+      drop.push({ p, posts: mine.length, best });
+    }
+    console.log(`From data/results/${files.at(-1)}. Winner bar ${k(bar)} views; ${need}+ posts over 2+ days with nothing over it -> drop.`);
+    for (const d of drop) console.log(`  drop ${pad(d.p.id, 34)}${d.posts} posts, best ${k(d.best)}`);
+    if (!drop.length) return console.log("Nothing to drop.");
+    if (!opts.go) return console.log(`\n${drop.length} to drop. Run again with --go to mark them dropped in products.json.`);
+    for (const d of drop) {
+      d.p.status = "dropped";
+      d.p.notes = [d.p.notes, `dropped ${today()}: ${d.posts} posts, best ${k(d.best)}`].filter(Boolean).join("; ");
+    }
+    saveProducts(all, { edit: true });
+    console.log(`Marked ${drop.length} dropped.`);
+  },
+
+  async scene() {
+    // The product in a real setting, the way the winning slideshows show it (in a hand in a car, on a bed with fairy
+    // lights, half out of gift wrap): Wivy's image model gets the real product photo and a setting, and is told to keep
+    // the product exactly as it is. Saved as assets/<product>/scene-N.jpg and listed on the product (`scenes`); slides
+    // use them as "scene" / "scene:N". Check each one by eye: AI still mangles small print (the medicube "PDRN" box).
+    // `scene --mood <name> --prompt "…"` makes a hook picture for moods/ instead (no product in it).
+    const wivy = await import("./lib/wivy.mjs");
+    const model = opts.model ?? config().sceneModel ?? "nano-banana";
+    const schemaOf = async (mode) => JSON.stringify((await wivy.runtime(model, mode).catch(() => null)) ?? {});
+    const ratio = (props) => (props.includes('"9:16"') ? { aspect_ratio: "9:16" } : {});
+    if (opts.mood) {
+      const mode = opts.mode ?? "text-to-image";
+      const props = await schemaOf(mode);
+      if (!opts.prompt) throw new Error('Give the picture: scene --mood motorway-night --prompt "…"');
+      const dir = join(ROOT, "moods");
+      mkdirSync(dir, { recursive: true });
+      const file = `${String(opts.mood).replace(/[^a-z0-9-]+/gi, "-").toLowerCase()}.jpg`;
+      const prompt = `${opts.prompt}. Vertical phone photo, photorealistic, natural light, candid, no text, no logos, no famous people.`;
+      const { cost } = await wivy.generate({ model, mode, input: { prompt, ...ratio(props) }, out: join(dir, file) });
+      const { readFileSync } = await import("node:fs");
+      const listFile = join(dir, "moods.json");
+      let labels = [];
+      try {
+        labels = JSON.parse(readFileSync(listFile, "utf8"));
+      } catch {}
+      labels = labels.filter((m) => m.file !== file).concat({ file, label: String(opts.label ?? opts.prompt).slice(0, 140) });
+      writeFileSync(listFile, JSON.stringify(labels, null, 2) + "\n");
+      return console.log(`Saved moods/${file} (cost: ${cost}). Look at it before using it.`);
+    }
+    const all = products();
+    const p = all.find((x) => x.id === args[0]);
+    if (!p) throw new Error(`No product "${args[0]}". Try: list${ACCOUNT_FLAG}`);
+    if (!p.photos?.length) throw new Error(`${p.id} has no photos to start from.`);
+    const mode = opts.mode ?? "image-to-image";
+    const props = await schemaOf(mode);
+    const field = ["image_ids", "image_id", "first_image_id", "reference_image_ids"].find((f) => props.includes(`"${f}"`)) ?? "image_ids";
+    const settings = opts.setting
+      ? [String(opts.setting)]
+      : [
+          "held up in one hand inside a parked car at night, the steering wheel soft in the background",
+          "held in two hands over a cosy knitted blanket on a bed, warm fairy lights out of focus behind",
+          "half unwrapped from Christmas paper on a wooden table, ribbon and a mug of tea beside it",
+          "on a kitchen counter in a real UK home, morning light from the window",
+          "being handed over as a present by the Christmas tree, a hand reaching to take it",
+          "on a bedside table next to a lamp and a book, evening light",
+        ];
+    const dir = join(ROOT, "assets", p.id);
+    mkdirSync(dir, { recursive: true });
+    p.scenes ??= [];
+    const count = Number(opts.count ?? 3);
+    for (let n = 0; n < count; n++) {
+      const setting = settings[(p.scenes.length + n) % settings.length];
+      const photo = join(ROOT, p.photos[(p.scenes.length + n) % p.photos.length]);
+      const prompt =
+        `Photograph of the exact product from the reference image, ${setting}. Keep the product, its packaging, colours, ` +
+        `logo and every word on it exactly as in the reference: do not redraw, re-letter or add to it. Vertical phone photo, ` +
+        `photorealistic, natural colours, shallow depth of field, no added text, no people's faces.`;
+      console.log(`\n== ${p.id}: scene ${p.scenes.length + 1} (${model}): ${setting}`);
+      const imageId = await wivy.uploadImage(photo);
+      const input = { prompt, [field]: field.endsWith("s") ? [imageId] : imageId, ...ratio(props) };
+      const file = `scene-${p.scenes.length + 1}.jpg`;
+      const { cost } = await wivy.generate({ model, mode, input, out: join(dir, file) });
+      p.scenes.push(`assets/${p.id}/${file}`);
+      saveProducts(all, { edit: true });
+      console.log(`  saved assets/${p.id}/${file} (cost: ${cost})`);
+    }
+    console.log(`\nLook at every scene against the real product before it's used; delete a bad one and take it out of "scenes".`);
   },
 
   async posted() {

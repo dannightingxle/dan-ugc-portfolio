@@ -2,7 +2,7 @@ import { createRequire } from "node:module";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, extname } from "node:path";
 import { zipSync } from "fflate";
-import { ROOT, config, memes } from "./store.mjs";
+import { ROOT, config, memes, moods } from "./store.mjs";
 
 // Playwright is loaded with require so a global install (as in Claude's cloud sessions) is found too.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -21,7 +21,9 @@ function rand(seed, salt) {
   return ((h >>> 0) % 10000) / 10000;
 }
 
-/** Where an image reference points: "screenshot", "photo" / "photo:2", "meme" / "meme:shocked.jpg", "black", or a path inside tiktok-shop/. */
+/** Where an image reference points: "screenshot", "photo" / "photo:2", "scene" / "scene:1" (the product in a real
+    setting, from `scene`; falls back to its photos until it has some), "meme" / "meme:shocked.jpg", "mood" /
+    "mood:motorway-night.jpg" (a hook scene from moods/), "black", or a path inside tiktok-shop/. */
 function resolveImage(ref, product, set, index) {
   if (!ref || ref === "black") return null;
   const photos = product.photos ?? [];
@@ -33,6 +35,18 @@ function resolveImage(ref, product, set, index) {
   else if (ref.startsWith("photo:")) rel = photos[Number(ref.slice(6))] ?? null;
   else if (ref === "meme") rel = set.memeFile ? `memes/${set.memeFile}` : pick(list, index) ? `memes/${pick(list, index).file}` : null;
   else if (ref.startsWith("meme:")) rel = `memes/${ref.slice(5)}`;
+  else if (ref === "scene" || ref.startsWith("scene:")) {
+    const scenes = product.scenes ?? [];
+    const n = ref === "scene" ? index : Number(ref.slice(6));
+    rel = scenes.length ? pick(scenes, n) : pick(photos, n);
+  } else if (ref === "mood") {
+    // Until moods/ has pictures, one of the product's own scenes (or photos) stands in, so a set never comes out on
+    // black or on a meme that doesn't fit its line.
+    const m = moods();
+    const own = product.scenes?.length ? product.scenes : photos;
+    rel = set.moodFile ? `moods/${set.moodFile}` : m.length ? `moods/${pick(m, index).file}` : pick(own, index + 2);
+  }
+  else if (ref.startsWith("mood:")) rel = `moods/${ref.slice(5)}`;
   else rel = ref;
   if (!rel) return null;
   const abs = join(ROOT, rel);
@@ -109,10 +123,14 @@ export function slidesFor(product, set, index) {
     const bgRef = s.split ? "black" : (s.image ?? "black");
     const fit = s.fit ?? (bgRef === "screenshot" ? "screenshot" : bgRef.startsWith("meme") ? "contain" : "cover");
     const texts = [];
-    if (s.text) texts.push({ text: fill(s.text), at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? 66, box: s.box, x: s.x, width: s.width });
-    if (s.text2) texts.push({ text: fill(s.text2), at: s.at2 ?? 0.7, size: s.size2 ?? 58, box: s.box2, x: s.x2, width: s.width2 });
-    // Any number of extra lines, each placed anywhere: [{ text, at, x, width, size, box }] (e.g. a label over each of two doors).
-    for (const t of s.texts ?? []) texts.push({ ...t, text: fill(t.text), size: t.size ?? 52 });
+    // A slide's (or the whole set's) text look: "classic" outline (default), or the quieter native ones, "plain",
+    // "whitebox", "yellow", which are drawn smaller.
+    const style = s.style ?? set.style;
+    const small = style && style !== "classic";
+    if (s.text) texts.push({ text: fill(s.text), at: s.at ?? (s.circle ? "price" : 0.3), size: s.size ?? (small ? 50 : 66), box: s.box, x: s.x, width: s.width, style });
+    if (s.text2) texts.push({ text: fill(s.text2), at: s.at2 ?? 0.7, size: s.size2 ?? (small ? 46 : 58), box: s.box2, x: s.x2, width: s.width2, style });
+    // Any number of extra lines, each placed anywhere: [{ text, at, x, width, size, box, style }] (e.g. a label over each of two doors).
+    for (const t of s.texts ?? []) texts.push({ style, ...t, text: fill(t.text), size: t.size ?? (small ? 46 : 52) });
     const sticker =
       s.sticker && product.screenshot && product.priceBar
         ? { src: img("screenshot"), crop: { y0: product.priceBar[0], y1: product.priceBar[1] }, at: typeof s.sticker === "object" ? (s.sticker.at ?? 0.32) : 0.32, width: 0.82 }
@@ -126,7 +144,9 @@ export function slidesFor(product, set, index) {
       dim: s.dim ?? 0,
       photoAt: s.photoAt,
       chat: s.chat ?? null,
-      notify: s.notify ?? null,
+      notify: s.notify ? { ...s.notify, text: fill(s.notify.text) } : null,
+      comments: s.comments ? { ...s.comments, items: (s.comments.items ?? []).map((c) => ({ ...c, text: fill(c.text) })) } : null,
+      search: s.search ? { ...s.search, query: fill(s.search.query), answer: fill(s.search.answer) } : null,
       // "mine's better": two pictures stacked, e.g. ["grey", "photo:1"]; "grey" (or any "#rrggbb") is a flat panel.
       split: s.split ? s.split.map((ref) => (ref === "grey" || ref.startsWith("#") ? { bg: null, color: ref === "grey" ? null : ref } : { bg: img(ref) })) : null,
       circle: s.circle ? (product.priceSpot ?? null) : null,
@@ -149,10 +169,22 @@ export const forcePrices = (on) => {
 export const priceLine = (p) =>
   !pricesOnSlides() ? "" : (p.priceLine ?? (p.wasPrice ? `${p.wasPrice} ❌ now ${p.price} ✅` : p.price ? `Now ${p.price} ✅` : ""));
 
+/** Days to go, worked out when the slide is drawn (the night before it posts): {daysToXmas} ("5 days"), or
+    {daysTo:2027-02-14}. A date that has passed leaves the line as it is, so check sets after the date are retired. */
+export function fillDays(t, now = new Date()) {
+  const ukToday = new Date(now.toLocaleString("en-US", { timeZone: "Europe/London" }));
+  ukToday.setHours(0, 0, 0, 0);
+  return t.replace(/\{daysTo(?:Xmas|:(\d{4}-\d{2}-\d{2}))\}/g, (all, date) => {
+    const target = date ? new Date(`${date}T00:00:00`) : new Date(ukToday.getFullYear(), 11, 25);
+    const n = Math.round((target - ukToday) / 864e5);
+    return n < 0 ? all : n === 0 ? "0 days" : n === 1 ? "1 day" : `${n} days`;
+  });
+}
+
 /** Fill {price} in a slide's text. With prices off, a line that was just a price is dropped, and one that was a price
     pointing down ("{price} 👇👇") becomes "link below 👇👇". */
 export function fillPrice(text, product) {
-  const t = String(text ?? "");
+  const t = fillDays(String(text ?? ""));
   if (!t.includes("{price}")) return t;
   if (pricesOnSlides()) return t.replace("{price}", priceLine(product)).trim();
   const rest = t.replace("{price}", "").trim();

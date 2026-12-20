@@ -29,5 +29,6 @@
     "perDay": 6,
     "minDiscount": 15,
     "hideAfterHours": 48
-  }
+  },
+  "productTarget": 60
 }

@@ -53,13 +53,31 @@ const SEASONAL = /christmas|xmas|santa|stocking|advent|\bfestive\b|🎄|🎅/i;
 export const isSeasonal = (set) => SEASONAL.test(JSON.stringify(set));
 const afterChristmas = (day) => day.slice(5) > "12-25" || day.slice(5) < "10-15";
 
-/** The next `n` unposted sets for a day, round-robin across products we can post. From Boxing Day, sets that mention
-    Christmas go last: only if there's nothing else. `skip` holds set ids not to use. */
+/** Whether a set is out of its dates on `date` (UK YYYY-MM-DD): before its "from", after its "until", or a countdown
+    line that has run out. */
+export const expired = (set, date) => {
+  if (set.until && date > set.until) return true;
+  if (set.from && date < set.from) return true;
+  const text = JSON.stringify(set);
+  if (text.includes("{daysToXmas}") && date.slice(5) > "12-24") return true;
+  for (const [, d] of text.matchAll(/\{daysTo:(\d{4}-\d{2}-\d{2})\}/g)) if (date >= d) return true;
+  return false;
+};
+
+/** Remakes of winners (variantOf) first, then the scene-hook sets (quiet text styles, comments, search, mood and scene
+    pictures: the Dec 2026 formats), then the rest in the order they were written. */
+const sceneHook = (st) => Boolean(st.style) || (st.slides ?? []).some((x) => x.style || x.comments || x.search || String(x.image ?? "").startsWith("mood") || String(x.image ?? "").startsWith("scene"));
+const rank = (st) => (st.variantOf ? 0 : sceneHook(st) ? 1 : 2);
+
+/** The next `n` unposted sets for a day, round-robin across products we can post, products with remakes first. Sets out
+    of their dates are left out; from Boxing Day, sets that mention Christmas go last: only if there's nothing else.
+    `skip` holds set ids not to use. */
 export function pickSets(products, n, day, skip = new Set()) {
   const rounds = (want) => {
     const queues = products
       .filter((p) => p.status !== "dropped" && p.inShowcase !== false)
-      .map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted && s.lane !== "flash" && !skip.has(s.id) && want(s)) }));
+      .map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted && s.lane !== "flash" && !skip.has(s.id) && !expired(s, day) && want(s)).sort((a, b) => rank(a) - rank(b)) }))
+      .sort((a, b) => Number(!a.sets[0]?.variantOf) - Number(!b.sets[0]?.variantOf));
     const out = [];
     while (queues.some((q) => q.sets.length)) for (const q of queues) if (q.sets.length) out.push({ product: q.p.id, set: q.sets.shift().id });
     return out;

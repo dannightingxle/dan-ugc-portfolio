@@ -11,11 +11,17 @@
      sticker: { src, crop: {y0, y1}, at, width } | null  // a band of a picture (the shop price bar) laid on top
      chat: { name, time, color, messages: [{ me, text }] }  // a text conversation filling the slide
      notify: { from, text, time, at, color }               // a phone notification banner
+     comments: { count, at, items: [{ name, text, likes, color, reply }] }  // a comment sheet over the photo (the
+                                         // "I'm not spending £50 on my man" / "neither am I" hook); generic look
+     search: { query, answer, time }     // a phone web search with a short answer box (the "when is Christmas" hook);
+                                         // **words** in the answer get a red pill. Generic look, no search-engine branding.
      split: [{ bg, color }, { bg, color }] | null  // the "mine's better" comparison: two halves stacked (top / bottom),
                                          // each a whole photo on a blurred copy of itself, or a flat colour when bg is null
    }
 
-   Text is TikTok Sans, white with a black outline, like text added in the app. */
+   Text is TikTok Sans, white with a black outline, like text added in the app. A text's `style` picks one of the
+   app's other text looks: "plain" (small white text with a soft shadow), "whitebox" (black text on a white label,
+   one label per line) or "yellow" (stacked yellow text with a thin outline). Default "classic" (the outline). */
 
 let W = 1080;
 let H = 1920;
@@ -55,6 +61,7 @@ function wrap(ctx, text, max) {
 
 function caption(ctx, text, y, size, opt = {}) {
   if (!text || !String(text).trim()) return;
+  if (opt.style && opt.style !== "classic") return styled(ctx, text, y, size, opt);
   const cx = W * (opt.x ?? 0.5);
   const max = opt.width ? W * opt.width : W - 160;
   const font = (s) => `700 ${s}px "${FONT}", "Helvetica Neue", Arial, sans-serif`;
@@ -92,6 +99,59 @@ function caption(ctx, text, y, size, opt = {}) {
     }
     ctx.fillStyle = "#fff";
     ctx.fillText(l, cx, top + i * lh);
+  });
+}
+
+/** The app's quieter text looks: small, native-looking lines ("plain", "whitebox", "yellow"). */
+function styled(ctx, text, y, size, opt) {
+  const cx = W * (opt.x ?? 0.5);
+  const max = opt.width ? W * opt.width : W - 220;
+  const weight = opt.style === "plain" ? 600 : 700;
+  const font = (s) => `${weight} ${s}px "${FONT}", "Helvetica Neue", Arial, sans-serif`;
+  ctx.font = font(size);
+  let lines = wrap(ctx, text, max);
+  while (lines.length > 6 && size > 30) {
+    size -= 3;
+    ctx.font = font(size);
+    lines = wrap(ctx, text, max);
+  }
+  const lh = size * (opt.style === "whitebox" ? 1.32 : 1.22);
+  const top = Math.min(H - 80 - (lines.length - 1) * lh, Math.max(80, y - ((lines.length - 1) * lh) / 2));
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.lineJoin = "round";
+  if (opt.style === "whitebox") {
+    // One white label per line, joined, like TikTok's background text.
+    ctx.save();
+    for (const [i, l] of lines.entries()) {
+      const w = ctx.measureText(l).width + size * 0.7;
+      ctx.beginPath();
+      ctx.roundRect(cx - w / 2, top + i * lh - lh / 2 - 1, w, lh + 2, size * 0.22);
+      ctx.fillStyle = "#fff";
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  lines.forEach((l, i) => {
+    const ly = top + i * lh;
+    if (opt.style === "whitebox") {
+      ctx.fillStyle = "#000";
+      ctx.fillText(l, cx, ly);
+    } else if (opt.style === "yellow") {
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = size * 0.18;
+      ctx.strokeText(l, cx, ly);
+      ctx.fillStyle = "#ffd60a";
+      ctx.fillText(l, cx, ly);
+    } else {
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.75)";
+      ctx.shadowBlur = size * 0.35;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = "#fff";
+      ctx.fillText(l, cx, ly);
+      ctx.restore();
+    }
   });
 }
 
@@ -243,6 +303,139 @@ function drawNotify(ctx, n) {
   lines.forEach((l, i) => ctx.fillText(l, x + 165, y + 125 + i * 54));
 }
 
+/** A comment sheet over the lower part of the slide: { count, at, items: [{ name, text, likes, color, reply }] }.
+    Generic look (no app branding): the "two people in the comments" hook. */
+function drawComments(ctx, cm) {
+  const top = H * (cm.at ?? 0.42);
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.shadowBlur = 40;
+  ctx.beginPath();
+  ctx.roundRect(0, top, W, H - top + 40, [36, 36, 0, 0]);
+  ctx.fillStyle = "#fff";
+  ctx.fill();
+  ctx.restore();
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#161823";
+  ctx.font = `600 36px ${UI}`;
+  ctx.textAlign = "center";
+  ctx.fillText(`${cm.count ?? "1,284"} comments`, W / 2, top + 62);
+  ctx.font = `400 44px ${UI}`;
+  ctx.textAlign = "right";
+  ctx.fillText("✕", W - 50, top + 62);
+  let y = top + 150;
+  for (const c of cm.items ?? []) {
+    const x0 = c.reply ? 170 : 50;
+    const r = c.reply ? 34 : 46;
+    ctx.beginPath();
+    ctx.arc(x0 + r, y + r - 6, r, 0, Math.PI * 2);
+    ctx.fillStyle = c.color ?? "#c8b8a6";
+    ctx.fill();
+    ctx.fillStyle = "#fff";
+    ctx.font = `600 ${Math.round(r * 0.95)}px ${UI}`;
+    ctx.textAlign = "center";
+    ctx.fillText((c.name ?? "?").replace(/^@/, "").trim()[0]?.toUpperCase() ?? "?", x0 + r, y + r - 4);
+    const tx = x0 + r * 2 + 26;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#8a8b91";
+    ctx.font = `500 32px ${UI}`;
+    ctx.fillText(c.name ?? "", tx, y + 6);
+    ctx.fillStyle = "#161823";
+    ctx.font = `400 42px ${UI}`;
+    const lines = wrap(ctx, c.text ?? "", W - tx - 150);
+    lines.forEach((l, i) => ctx.fillText(l, tx, y + 62 + i * 54));
+    const below = y + 62 + lines.length * 54;
+    ctx.fillStyle = "#8a8b91";
+    ctx.font = `500 30px ${UI}`;
+    ctx.fillText(`${c.ago ?? "2h"}    Reply`, tx, below + 4);
+    ctx.textAlign = "center";
+    ctx.font = `400 40px ${UI}`;
+    ctx.fillText("♡", W - 70, y + 40);
+    ctx.font = `500 28px ${UI}`;
+    ctx.fillText(String(c.likes ?? ""), W - 70, y + 84);
+    y = below + 80;
+    if (y > H - 120) break;
+  }
+}
+
+/** A phone web search with a short answer: { query, answer, time }. **words** in the answer sit on a red pill. */
+function drawSearch(ctx, sr) {
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#000";
+  ctx.font = `600 40px ${UI}`;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(sr.time ?? "10:35", 70, 70);
+  ctx.textAlign = "right";
+  ctx.fillText("●●● ▮", W - 60, 70);
+  // The search bar.
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.18)";
+  ctx.shadowBlur = 18;
+  rounded(ctx, 50, 170, W - 100, 120, 60, "#fff");
+  ctx.restore();
+  ctx.strokeStyle = "#dfe1e5";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.roundRect(50, 170, W - 100, 120, 60);
+  ctx.stroke();
+  ctx.fillStyle = "#5f6368";
+  ctx.font = `400 46px ${UI}`;
+  ctx.textAlign = "left";
+  ctx.fillText("⌕", 90, 232);
+  ctx.fillStyle = "#202124";
+  ctx.font = `400 44px ${UI}`;
+  ctx.fillText(sr.query ?? "", 160, 232);
+  // Tabs.
+  ctx.font = `500 34px ${UI}`;
+  ["All", "Images", "News", "Shopping", "Videos"].forEach((t, i) => {
+    ctx.fillStyle = i === 0 ? "#1a73e8" : "#5f6368";
+    ctx.fillText(t, 70 + i * 190, 370);
+  });
+  ctx.fillStyle = "#1a73e8";
+  ctx.fillRect(60, 400, 70, 5);
+  ctx.fillStyle = "#ebebeb";
+  ctx.fillRect(0, 404, W, 2);
+  // The answer box.
+  rounded(ctx, 40, 450, W - 80, 640, 34, "#f1f4f9");
+  ctx.fillStyle = "#1f1f1f";
+  ctx.font = `600 36px ${UI}`;
+  ctx.fillText("✦ Quick answer", 80, 520);
+  // Words, with **marked** runs on a red pill.
+  const parts = String(sr.answer ?? "").split(/(\*\*[^*]+\*\*)/).filter(Boolean);
+  const size = 52;
+  const lh = 78;
+  const maxX = W - 90;
+  let x = 80;
+  let y = 610;
+  for (const part of parts) {
+    const marked = part.startsWith("**");
+    const words = (marked ? [part.slice(2, -2)] : part.split(/(\s+)/)).filter((w) => w !== "");
+    for (const w of words) {
+      ctx.font = `${marked ? 700 : 400} ${size}px ${UI}`;
+      const ww = ctx.measureText(w).width + (marked ? 24 : 0);
+      if (x + ww > maxX && w.trim()) {
+        x = 80;
+        y += lh;
+      }
+      if (!w.trim() && x === 80) continue;
+      if (marked) {
+        rounded(ctx, x, y - size * 0.62, ww, size * 1.24, 10, "#d93025");
+        ctx.fillStyle = "#fff";
+        ctx.fillText(w, x + 12, y);
+      } else {
+        ctx.fillStyle = "#1f1f1f";
+        ctx.fillText(w, x, y);
+      }
+      x += ww;
+    }
+  }
+  ctx.fillStyle = "#9aa0a6";
+  ctx.font = `400 32px ${UI}`;
+  ctx.fillText("Show more  ⌄", 80, Math.min(1060, y + 110));
+}
+
 /** Returns the slide as a JPEG data URL. */
 window.drawSlide = async function drawSlide(spec, seed) {
   W = spec.width ?? 1080;
@@ -369,6 +562,8 @@ window.drawSlide = async function drawSlide(spec, seed) {
   if (spot) ring(ctx, spot.x, spot.y, seed);
   if (spec.chat) drawChat(ctx, spec.chat);
   if (spec.notify) drawNotify(ctx, spec.notify);
+  if (spec.comments) drawComments(ctx, spec.comments);
+  if (spec.search) drawSearch(ctx, spec.search);
 
   for (const t of spec.texts ?? []) {
     let y;

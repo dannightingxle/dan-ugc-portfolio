@@ -112,5 +112,14 @@ export function memes() {
   return [...labelled.filter((m) => files.includes(m.file)), ...files.filter((f) => !known.has(f) && !/^doors-/i.test(f)).map((file) => ({ file, label: "" }))];
 }
 
+/** The mood library: moods/moods.json, scene pictures for a hook slide (a wet motorway at night, a couple on the sofa,
+    someone loaded with shopping bags in the snow…), all our own AI pictures, never film stills or other creators' photos. */
+export function moods() {
+  const labelled = read("moods/moods.json", []);
+  const files = existsSync(join(ROOT, "moods")) ? readdirSync(join(ROOT, "moods")).filter((f) => /\.(jpe?g|png|webp)$/i.test(f)) : [];
+  const known = new Set(labelled.map((m) => m.file));
+  return [...labelled.filter((m) => files.includes(m.file)), ...files.filter((f) => !known.has(f)).map((file) => ({ file, label: "" }))];
+}
+
 export const today = () => new Date().toISOString().slice(0, 10);
 export const newId = () => Math.random().toString(36).slice(2, 8);

@@ -43,3 +43,8 @@ test("a post that went through as a run died is recognised, a shared caption isn
   const p = [{ sets: [{ id: "1", caption: "One" }, { id: "2", caption: "Two" }, { id: "3", caption: "two", posted: "y" }] }];
   assert.deepEqual(alreadyOnTikTok(p, [{ caption: "one " }, { caption: "Two" }], cap).map((s) => s.id), ["1"]);
 });
+test("remakes first, scene hooks next, out-of-date sets left out", () => {
+  const p = [{ id: "a", inShowcase: true, sets: [{ id: "old" }, { id: "hook", style: "quiet" }, { id: "re", variantOf: "x" }, { id: "gone", until: "2026-12-20" }, { id: "count", caption: "{daysToXmas} days" }] }];
+  assert.deepEqual(pickSets(p, 9, "2026-12-21").map((x) => x.set), ["re", "hook", "old", "count"]);
+  assert.deepEqual(pickSets(p, 9, "2026-12-26").map((x) => x.set), ["re", "hook", "old"]);
+});
