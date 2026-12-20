@@ -2,6 +2,8 @@
 # Sets up the Mac's scheduler (launchd) for the TikTok Shop tool:
 #   - every night at 02:30:   node tiktok-shop/shop.mjs nightly  (prices, slides, that day's plan, schedules it -
 #                             overnight so the tool's Chrome isn't popping up while Dan's using the Mac)
+#   - 06:10 to 22:10, hourly: node tiktok-shop/shop.mjs cover  (tops today up to perDay if the night run was short; from 20:00 tomorrow
+#                             too. Does nothing, and doesn't open Chrome, when the days are full)
 #   - Monday at 07:45:        node tiktok-shop/shop.mjs report --email
 #   - 09:05, 11:05, 13:35, 16:05, 18:35, 20:35: node tiktok-shop/shop.mjs flash --go  (price posts, only on config.json flash.days; does nothing otherwise)
 # If the Mac is asleep at those times, macOS runs the job when it wakes.
@@ -47,6 +49,10 @@ PLIST
 }
 
 plist $PREFIX.nightly "nightly" "<dict><key>Hour</key><integer>$NIGHT_H</integer><key>Minute</key><integer>$NIGHT_M</integer></dict>"
+COVER_XML="<array>"
+for h in {6..22}; do COVER_XML+="<dict><key>Hour</key><integer>$h</integer><key>Minute</key><integer>10</integer></dict>"; done
+COVER_XML+="</array>"
+plist $PREFIX.cover "cover" "$COVER_XML"
 plist $PREFIX.report "report --email" "<dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>$REPORT_M</integer></dict>"
 FLASH_XML="<array>"
 for t in "${FLASH[@]}"; do

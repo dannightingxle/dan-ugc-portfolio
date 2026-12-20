@@ -42,6 +42,7 @@ Run from the repo root: `node tiktok-shop/shop.mjs <command>`.
 | `templates <product> [--count 10]` | Adds meme-format sets from templates (quick filler; Claude-written sets are better). |
 | `render <product> [--all \| --sets a,b]` | Draws the sets not yet rendered → `out/<date>-<product>/` (slides, `captions.txt`, zip, `preview.jpg`). |
 | `winners [--days 14] [--min 3000] [--fresh] [--json]` | Our sets that broke out (from the latest `results`/`report` run, or `--fresh`), with how many versions of each are written and how many more to write (10 for 10k+, 5 for 3k+). |
+| `cover [--dry] [--check] [--tomorrow]` | Fills today (and tomorrow) up to `perDay` posts. See "On repeat". |
 | `posted <product> <set> […]` | Marks sets as posted. |
 | `prices` | Re-checks every live product's price on TikTok Shop and updates it. **Run it the morning you post**: prices jumped back after Cyber Monday and move day to day. `render` refuses to draw price slides from a price older than 24 hours. |
 
@@ -66,11 +67,20 @@ Screenshots of every step are saved in `out/browser/`. If TikTok asks for a veri
 
 **Run it from the home-folder copy, `~/dansdailydeals`, not from the WorkDrive.** macOS won't let a background job start from an external drive (launchd says "spawn failed", exit 78): that's why nothing posted on Fri 5 / Sat 6 Dec. `~/dansdailydeals` is a git worktree of this repo with its own `.env`, `local-state.json`, `plans/`, `node_modules` and `.chrome-profile`; the jobs run there and its run state is the real one. Update it with `git -C ~/dansdailydeals merge --ff-only <sha>`.
 
-`tiktok-shop/scheduler/install.sh` (run once on the Mac, from `~/dansdailydeals`) adds two jobs to macOS's scheduler:
+`tiktok-shop/scheduler/install.sh` (run once on the Mac, from `~/dansdailydeals`) adds these jobs to macOS's scheduler:
 
-- **Every night at 02:30 - `nightly`**: reads the showcase prices, renders every set still to post, plans that day (`perDay` posts across `config.json` → `window`, 12:00-23:30 since 11 Dec, round-robin) and schedules them. Overnight, so the tool's Chrome doesn't pop up while Dan's using the Mac. If the Mac was asleep, macOS runs it on waking: before noon it still plans that day, starting 40 minutes on; run after noon (by hand) it plans tomorrow. Slots less than 20 minutes away are skipped. Safe to re-run: an existing plan is reused and scheduled posts are skipped. It shows a Mac notification when it's done; if it stops (a TikTok verification, a page that changed) it notifies and emails. When fewer than two days of sets are left it says so - ask Claude for more.
+- **Every night at 02:30 - `nightly`**: hides old price posts, then makes sure **today and tomorrow** each have `perDay` posts (normally today was done the night before, so it schedules tomorrow). Being a day ahead means one bad night costs nothing. Overnight, so the tool's Chrome doesn't pop up while Dan's using the Mac. When fewer than two days of sets are left it says so.
+- **Hourly, 06:10-22:10 - `cover`**: the safety net. If today is short of `perDay` (from 20:00, tomorrow too) it schedules what's missing in the time left. When the days are full it does nothing and doesn't open Chrome. `cover --dry` shows what it would do; `--check` counts on TikTok even if the last count was full; `--tomorrow` includes tomorrow at any hour.
 - **Sale days, 09:05 / 11:05 / 13:35 / 16:05 / 18:35 / 20:35 - `flash --go`**: one live price post each, only on `flash.days` (see the price lane below). Other days it does nothing.
-- **Monday 07:45 - `report --email`**: the last 7 days by product and format, top and weakest posts, and what to do next. Saved to `out/reports/`. Then open Claude and say "Monday review".
+- **Monday 07:45 - `report --email`**: posts per day against the target (short days marked), the last 7 days by product and format, top and weakest posts, and what to do next. If Apify can't be used, the numbers come from TikTok Studio. Saved to `out/reports/`. Then open Claude and say "Monday review".
+
+How `nightly` and `cover` keep a day full:
+- They count the day on TikTok Studio's own Posts list, not from our records. A post that went through just as a run died is spotted and marked posted, so nothing goes out twice.
+- A problem on one post (a button that didn't load) no longer ends the night: it counts again and carries on, leaves out a set that fails twice, and stops only after three problems in a row with nothing scheduled in between, or a login problem. The next hourly `cover` tries again.
+- They keep the Mac awake while they run. On 15 and 16 Dec 2026 it was on battery, kept falling asleep mid-run, and the days got 1 and 0 posts. With the lid shut on battery it sleeps anyway: `cover` catches up once it's awake. Leave it plugged in overnight.
+- If the sets run out they write simple meme sets to fill the gap and commit them. From Boxing Day, sets that mention Christmas are used last.
+- A day that's still short is emailed, once, with the reason. If the email can't be sent (Apify's monthly limit), it's kept in `out/unsent.json` and sent later, with a Mac notification meanwhile.
+- `out/posting.lock` stops two runs overlapping. `out/cover.json` is the last count.
 
 The Mac has to be on (asleep is fine - the job runs when it wakes) with the tool's Chrome window logged in. Logs: `out/logs/`. `scheduler/uninstall.sh` removes both jobs.
 

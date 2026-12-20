@@ -96,6 +96,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
   const step = (n) => snap(page, `${set.id}-${n}`);
   page.on("dialog", (d) => d.accept().catch(() => {}));
   let ok = false;
+  let pressed = false;
   try {
     // The right account, or nothing happens.
     await page.goto("https://www.tiktok.com/", { waitUntil: "domcontentloaded" });
@@ -275,6 +276,7 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
       console.log(`Filled in ${product.id} / ${set.id}${when ? ` for ${schedule}` : ""} - stopped before the final button. Check the tab in the tool's Chrome; screenshots in tiktok-shop/out/browser/.`);
       return false;
     }
+    pressed = true;
     await page.getByRole("button", { name: when ? "Schedule" : "Post", exact: true }).click();
     await pause(6000);
     await step("6-done");
@@ -300,8 +302,9 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
     await step("error").catch(() => {});
     throw e;
   } finally {
-    // A finished post closes its tab; a dry run or a problem leaves it open for a person to look at.
-    if (go && ok) await close();
+    // A finished post closes its tab, and so does a problem before the final button (there's a screenshot, and the run
+    // tries again); a dry run, or a post TikTok didn't confirm, leaves it open for a person to look at.
+    if (go && (ok || !pressed)) await close();
     else await detach();
   }
 }

@@ -15,7 +15,9 @@
    report     the weekly report (last 7 days, by product and format):  report [--email] [--days 7]
    winners    our sets that broke out, and how many more versions of each to write:  winners [--days 14] [--min 3000] [--fresh] [--json]
               (from the latest saved results/report run; --fresh reads the account again on Apify)
-   nightly    the overnight run (02:30), for the Mac's scheduler: hide old price posts, showcase, render, plan the day, schedule it
+   nightly    the overnight run (02:30), for the Mac's scheduler: hide old price posts, then cover today and tomorrow
+   cover      make sure today (and, from 20:00, tomorrow) has perDay posts: counts them on TikTok, schedules what's missing,
+              retries, and emails if a day is still short. The scheduler runs it every hour; it does nothing when the days are full
    flash      the price lane, on sale days only (config.json flash.days): post one price set live now  [--go] [--force]
    hide       set price posts past their 48 hours to "Only me" in TikTok Studio  [--test "<caption>"]
    showcase   check every live product is in the TikTok showcase and take its price from there (on the Mac)
@@ -33,13 +35,14 @@
 */
 
 import { join } from "node:path";
-import { mkdirSync, writeFileSync } from "node:fs";
-import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
 import { ROOT, HOME, ACCOUNT, ACCOUNT_FLAG, config, products, saveProducts, saveData, readData, today, memes } from "./lib/store.mjs";
 import { fromDataset, fromFile, profilePosts, runActor, topProducts } from "./lib/apify.mjs";
 
 /** Where the data comes from: a saved file (--from), Apify dataset ids (--dataset a,b), or a fresh Apify run. */
 const source = (fresh) => (opts.from ? Promise.resolve(fromFile(opts.from)) : opts.dataset ? Promise.all(list(opts.dataset).map(fromDataset)).then((x) => x.flat()) : fresh());
+import { alreadyOnTikTok, nextDay, perDayCounts, pickSets, slots, ukParts } from "./lib/cover.mjs";
 import { accountSummary, foundRow, groupByProduct, k, postsFor, productFromFound, templateSets, toPost, topSounds, verdict } from "./lib/analyse.mjs";
 
 // Each account's results runs are kept apart: data/results/<date>.json for the main one, <account>-<date>.json for others.
@@ -59,13 +62,92 @@ function notify(text) {
   spawnSync("osascript", ["-e", `display notification ${JSON.stringify(text.slice(0, 200))} with title "TikTok Shop"`]);
 }
 
-/** Email through Apify's free Send Email actor, to REPORT_EMAIL in tiktok-shop/.env (kept out of git; skipped if it isn't set). */
+/** Email through Apify's free Send Email actor, to REPORT_EMAIL in tiktok-shop/.env (kept out of git; skipped if it isn't set).
+    If it can't be sent (Apify's monthly limit, no internet) it's kept, a Mac notification says so, and later runs send it. */
 async function sendEmail(subject, text, html) {
   const to = process.env.REPORT_EMAIL || config().reportEmail;
   if (!to) return console.log("(No REPORT_EMAIL in tiktok-shop/.env - not emailed.)");
-  await runActor("apify/send-mail", { to, subject, text, ...(html ? { html } : {}) }, 120);
-  console.log(`Emailed ${to}.`);
+  try {
+    await runActor("apify/send-mail", { to, subject, text, ...(html ? { html } : {}) }, 120);
+    console.log(`Emailed ${to}.`);
+  } catch (e) {
+    const kept = readOut("unsent.json", []);
+    writeOut("unsent.json", [...kept, { subject, text, html, at: new Date().toISOString() }].slice(-10));
+    console.log(`Couldn't email "${subject}" (${e.message.slice(0, 150)}) - kept, to send later.`);
+    notify(`Couldn't send an email, will retry: ${subject}`);
+  }
 }
+
+/** Send the emails that couldn't go earlier. */
+async function sendKept() {
+  const kept = readOut("unsent.json", []);
+  if (!kept.length) return;
+  writeOut("unsent.json", []);
+  for (const m of kept) await sendEmail(m.subject, m.text, m.html);
+}
+
+// Small run-state files in out/ (not in git).
+const readOut = (name, fallback) => {
+  try {
+    return JSON.parse(readFileSync(join(HOME, "out", name), "utf8"));
+  } catch {
+    return fallback;
+  }
+};
+const writeOut = (name, data) => {
+  mkdirSync(join(HOME, "out"), { recursive: true });
+  writeFileSync(join(HOME, "out", name), JSON.stringify(data, null, 2) + "\n");
+};
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Stop the Mac falling asleep while this runs (on battery it naps after a minute, which broke the runs of 15 and 16 Dec 2026).
+    A closed lid on battery still sleeps: `cover` catches up when it's next awake. */
+function keepAwake() {
+  if (process.platform === "darwin") spawn("/usr/bin/caffeinate", ["-ims", "-w", String(process.pid)], { detached: true, stdio: "ignore" }).unref();
+}
+
+/** Only one posting run at a time. Returns a function that lets go, or null if another run has it. */
+function takeLock() {
+  const file = join(HOME, "out", "posting.lock");
+  mkdirSync(join(HOME, "out"), { recursive: true });
+  const me = JSON.stringify({ pid: process.pid, at: Date.now() });
+  for (let i = 0; i < 2; i++) {
+    try {
+      writeFileSync(file, me, { flag: "wx" });
+      return () => rmSync(file, { force: true });
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+      let held = {};
+      try {
+        held = JSON.parse(readFileSync(file, "utf8"));
+      } catch {}
+      // Still running? (Process numbers get reused, so check it's really this tool.)
+      const running = held.pid && /shop\.mjs/.test(spawnSync("ps", ["-p", String(held.pid), "-o", "command="], { encoding: "utf8" }).stdout ?? "");
+      if (running && Date.now() - held.at < 5 * 3600e3) return null;
+      if (running) {
+        console.log("The last posting run has been going for over 5 hours: stopping it.");
+        process.kill(held.pid);
+      }
+      rmSync(file, { force: true });
+    }
+  }
+  return null;
+}
+
+/** Try something a few times: pages fail to load when the Mac has only just woken. A login problem isn't retried. */
+async function tries(what, fn) {
+  for (let i = 1; ; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (i >= 3 || NEEDS_DAN.test(e.message)) throw e;
+      console.log(`${what} failed (${e.message.split("\n")[0]}), trying again…`);
+      await wait(30_000 * i);
+    }
+  }
+}
+const NEEDS_DAN = /which TikTok account is logged in|^Logged in as @/;
 
 /** "YYYY-MM-DD HH:MM" in UK time, `ms` from now (plan times are written this way, so they compare as text). */
 function londonStamp(ms = 0) {
@@ -85,6 +167,205 @@ const findProduct = (id) => {
   if (!p) throw new Error(`No product "${id}". Products: ${all.map((x) => x.id).join(", ") || "(none)"}`);
   return { all, p };
 };
+
+/** Schedule these posts ([{ time, product, set }]) one at a time, stopping at the first real problem:
+    { done, error, failed } - how many went, and what stopped it on which set. */
+async function scheduleItems(plan, { go }) {
+  const { postSet } = await import("./lib/post.mjs");
+  let done = 0;
+  let gone = 0;
+  for (const [i, item] of plan.entries()) {
+    const { all, p } = findProduct(item.product);
+    const at = `(${i + 1}/${plan.length}) ${p.id} / ${item.set}`;
+    const set = p.sets.find((s) => s.id === item.set);
+    if (!set) throw new Error(`No set ${item.set} on ${p.id}.`);
+    if (p.inShowcase === false) {
+      console.log(`${at}: skipped (not available).`);
+      continue;
+    }
+    if (set.posted) {
+      console.log(`${at}: already posted, skipping.`);
+      continue;
+    }
+    // TikTok schedules 15+ minutes ahead: a slot that's too close (a late or re-run) is skipped.
+    if (item.time < londonStamp(20 * 60e3)) {
+      console.log(`${at}: ${item.time} is too soon or past, skipping.`);
+      continue;
+    }
+    console.log(`${at} for ${item.time}…`);
+    let ok = false;
+    try {
+      ok = await postSet(p, set, { schedule: item.time, go });
+    } catch (error) {
+      // A product that's left the showcase or sold out is left out until the next showcase check; anything else stops here.
+      if (!/isn't in your showcase|is unavailable in your showcase/.test(error.message)) return { done, gone, error, failed: set.id };
+      console.log(`  skipped: ${error.message}`);
+      p.inShowcase = false;
+      p.soldOut = /is unavailable/.test(error.message);
+      saveProducts(all);
+      gone++;
+      continue;
+    }
+    if (!go) {
+      console.log("Dry run: stopped after the first one. Check it in the tool's Chrome, then run again with --go.");
+      return { done, gone };
+    }
+    if (ok) {
+      set.posted = new Date().toISOString();
+      saveProducts(all);
+      done++;
+    }
+    // A person's pace between posts.
+    if (i < plan.length - 1) await wait(40_000 + Math.random() * 50_000);
+  }
+  return { done, gone };
+}
+
+/** Get each of these days up to perDay posts. TikTok's own list says how many a day has, so a run that died halfway is
+    picked up where it stopped and nothing goes out twice. After a problem it looks again and carries on; three problems
+    in a row with nothing scheduled in between stop it, and the next hourly `cover` tries again. Days still short are emailed, once. */
+async function coverDays(days, { dry = false } = {}) {
+  const { studioPosts } = await import("./lib/studio.mjs");
+  const { captionOf } = await import("./lib/render.mjs");
+  const per = config().perDay;
+  const [winFrom, winTo] = config().window ?? ["08:00", "21:30"];
+  const why = {}; // day -> why it can't be filled now
+  const tripped = {}; // set id -> times it failed this run
+  const counts = {};
+  let posts = [];
+  const look = async () => {
+    posts = await tries("Reading TikTok's Posts list", () => studioPosts({ days: 2 }));
+    const all = products();
+    const found = dry ? [] : alreadyOnTikTok(all, posts, captionOf);
+    for (const s of found) s.posted = new Date().toISOString();
+    if (found.length) {
+      saveProducts(all);
+      console.log(`On TikTok already, now marked posted: ${found.map((s) => s.id).join(", ")}`);
+    }
+    const seen = perDayCounts(posts);
+    const before = readOut("cover.json", {});
+    const keep = Object.fromEntries(Object.entries(before.counts ?? {}).filter(([d]) => d >= nextDay(days[0], -14)));
+    writeOut("cover.json", { ...before, at: new Date().toISOString(), counts: { ...keep, ...Object.fromEntries(days.map((d) => [d, seen[d] ?? 0])) } });
+    return seen;
+  };
+  let stopped = "";
+  try {
+    Object.assign(counts, await look());
+    console.log(`On TikTok: ${days.map((d) => `${d}: ${counts[d] ?? 0} of ${per}`).join(", ")}`);
+    if (days.every((d) => (counts[d] ?? 0) >= per)) return;
+    console.log("\n== showcase");
+    if (!dry) await tries("The showcase check", () => commands.showcase());
+    let problems = 0;
+    let filled = false;
+    for (;;) {
+      const day = days.find((d) => (counts[d] ?? 0) < per && !why[d]);
+      if (!day) break;
+      const need = per - (counts[day] ?? 0);
+      const soonest = londonStamp(40 * 60e3);
+      const from = `${day} ${winFrom}` > soonest ? winFrom : soonest.slice(0, 10) === day ? soonest.slice(11) : "24:00";
+      const times = slots({ need, from, to: winTo, taken: posts.map((p) => ukParts(p.at)).filter((x) => x.day === day).map((x) => x.time) });
+      if (!times.length) {
+        why[day] = "there's no time left in the day";
+        continue;
+      }
+      const skip = new Set(Object.keys(tripped).filter((id) => tripped[id] >= 2));
+      const picks = pickSets(products(), times.length, day, skip);
+      if (picks.length < times.length && !filled && !dry) {
+        filled = true;
+        if (writeFillers(times.length - picks.length)) continue;
+      }
+      if (!picks.length) {
+        why[day] = "there are no slideshows left to post";
+        continue;
+      }
+      const items = picks.map((x, i) => ({ time: `${day} ${times[i]}`, ...x }));
+      console.log(`\n== ${day}: ${counts[day] ?? 0} of ${per}, scheduling ${items.length} more`);
+      items.forEach((x) => console.log(`${x.time.slice(11)}  ${pad(x.product, 42)}${x.set}`));
+      if (dry) {
+        counts[day] = per;
+        continue;
+      }
+      for (const id of new Set(items.map((x) => x.product))) {
+        args.length = 0;
+        args.push(id);
+        opts.sets = items.filter((x) => x.product === id).map((x) => x.set).join(",");
+        await commands.render();
+      }
+      const planFile = join(HOME, "plans", `${day}.json`);
+      const earlier = existsSync(planFile) ? JSON.parse(readFileSync(planFile, "utf8")) : [];
+      const used = new Set(products().flatMap((p) => (p.sets ?? []).filter((s) => s.posted).map((s) => s.id)));
+      mkdirSync(join(HOME, "plans"), { recursive: true });
+      writeFileSync(planFile, JSON.stringify([...earlier.filter((x) => used.has(x.set)), ...items], null, 2) + "\n");
+
+      const { done, gone, error, failed } = await scheduleItems(items, { go: true });
+      console.log(`Scheduled ${done} of ${items.length}.`);
+      const atLeast = (counts[day] ?? 0) + done;
+      if (done) problems = 0;
+      if (error) {
+        problems++;
+        tripped[failed] = (tripped[failed] ?? 0) + 1;
+        console.log(`Problem on ${failed}: ${error.message}`);
+        if (problems >= 3 || NEEDS_DAN.test(error.message)) throw error;
+      } else if (!done && !gone) {
+        why[day] = "the posts left couldn't be scheduled";
+      }
+      await wait(error ? 30_000 * problems : 10_000);
+      // A post can take a moment to show in the list: never count fewer than we just scheduled.
+      Object.assign(counts, await look());
+      counts[day] = Math.max(counts[day] ?? 0, atLeast);
+    }
+  } catch (e) {
+    stopped = e.message;
+    console.error(`Stopped: ${e.message}`);
+  }
+  const short = days.filter((d) => (counts[d] ?? 0) < per);
+  if (dry) return;
+  if (!short.length) return notify(`${days.map((d) => `${d.slice(8)}/${d.slice(5, 7)}: ${counts[d]}`).join(", ")} posts scheduled.`);
+  const told = readOut("cover.json", {});
+  const key = `${short.join("+")}${NEEDS_DAN.test(stopped) ? " login" : ""}`;
+  if (told.alerted !== key) {
+    const known = Object.keys(counts).length > 0;
+    const lines = short.map((d) => `${d}: ${known ? `${counts[d] ?? 0} of ${per} posts` : "couldn't count the posts"}${why[d] ? ` - ${why[d]}` : ""}`);
+    const login = NEEDS_DAN.test(stopped);
+    const text = [
+      "Short of posts:",
+      ...lines,
+      ...(stopped ? ["", `What stopped it: ${stopped.split("\n")[0]}`] : []),
+      "",
+      login
+        ? "TikTok needs you to log in: open the tool's Chrome window on the Mac and log in as the shop account. It carries on by itself within the hour."
+        : "It tries again every hour by itself while the Mac is awake. If TikTok is showing a verification in the tool's Chrome window, do that and it carries on.",
+    ].join("\n");
+    notify(`Short of posts: ${lines.join("; ")}`);
+    await sendEmail(`TikTok Shop: short of posts (${lines[0]})`, text);
+    writeOut("cover.json", { ...readOut("cover.json", {}), alerted: key });
+  }
+  process.exitCode = 1;
+}
+
+/** Nothing left to post: write simple meme sets so the day isn't empty, and save them in git like the 01:00 top-up does.
+    Left alone if someone else is part-way through editing products.json. Returns how many it wrote. */
+function writeFillers(n) {
+  const git = (...a) => spawnSync("git", ["-C", HOME, ...a], { encoding: "utf8" });
+  if (git("status", "--porcelain", "--", "products.json").stdout?.trim()) return 0;
+  const all = products();
+  const live = all.filter((p) => p.status !== "dropped" && p.inShowcase === true && p.photos?.length);
+  let wrote = 0;
+  for (let i = 0; i < live.length && wrote < n; i++) {
+    const p = live[i];
+    const have = new Set((p.sets ?? []).map((s) => s.meme));
+    const share = Math.ceil((n - wrote) / (live.length - i));
+    const sets = templateSets(p, 14, { evergreen: true }).filter((s) => !have.has(s.meme) && have.add(s.meme)).slice(0, share);
+    p.sets = [...(p.sets ?? []), ...sets];
+    wrote += sets.length;
+  }
+  if (!wrote) return 0;
+  saveProducts(all, { edit: true });
+  git("commit", "-m", `tiktok-shop: ${wrote} filler sets (stock had run out)`, "--", "products.json");
+  console.log(`Out of slideshows: wrote ${wrote} simple ones.`);
+  notify(`Ran out of slideshows: wrote ${wrote} simple ones to fill the gap.`);
+  return wrote;
+}
 
 const commands = {
   async find() {
@@ -261,11 +542,27 @@ const commands = {
   async report() {
     const { buildReport } = await import("./lib/report.mjs");
     const handle = config().handle;
-    const items = await source(() => profilePosts([handle], Number(opts.per ?? 100)));
-    const posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
+    const days = Number(opts.days ?? 7);
+    await sendKept();
+    // TikTok's own list: how many posts went out each day, and the views too if Apify can't be used (its monthly limit).
+    const { studioPosts, asReportPosts } = await import("./lib/studio.mjs");
+    const studio = config().perDay ? await tries("Reading TikTok's Posts list", () => studioPosts({ days: days + 1 })).catch((e) => console.log(`(Couldn't count posts per day: ${e.message})`)) : null;
+    let posts;
+    try {
+      const items = await source(() => profilePosts([handle], Number(opts.per ?? Math.max(100, (config().perDay || 0) * days + 20))));
+      posts = items.filter((i) => !i.error && i.webVideoUrl).map(toPost);
+      if (!posts.length) throw new Error("Apify found no posts.");
+    } catch (e) {
+      if (!studio) throw e;
+      console.log(`(Apify didn't answer, so this is from TikTok Studio: ${e.message.slice(0, 150)})`);
+      posts = asReportPosts(studio, handle);
+    }
     saveData(resultsFile(), { at: new Date().toISOString(), handle, posts });
-    const r = buildReport({ handle, posts, products: products(), days: Number(opts.days ?? 7) });
-    const { writeFileSync, mkdirSync } = await import("node:fs");
+    const { day: now } = ukParts(Date.now());
+    const seen = studio ? perDayCounts(studio) : null;
+    // The last 7 full days, then today and tomorrow as they're scheduled now.
+    const daily = seen && { target: config().perDay, rows: Array.from({ length: days + 2 }, (_, i) => nextDay(now, i - days)).map((d) => ({ day: d, n: seen[d] ?? 0, when: d < now ? "" : d === now ? "today" : "tomorrow" })) };
+    const r = buildReport({ handle, posts, products: products(), days, daily });
     mkdirSync(join(HOME, "out", "reports"), { recursive: true });
     const file = join(HOME, "out", "reports", `${today()}.html`);
     writeFileSync(file, r.html);
@@ -332,69 +629,54 @@ const commands = {
   },
 
   async nightly() {
-    // Tomorrow, UK time.
-    // The day to schedule, UK time. Run before noon (the 02:30 job, or a Mac that slept through it and runs it on
-    // waking) it's today, starting no sooner than 40 minutes from now; run later (by hand, in the evening) it's tomorrow.
-    const now = londonStamp();
-    const sameDay = Number(now.slice(11, 13)) < 12;
-    const tomorrow = sameDay ? now.slice(0, 10) : londonStamp(864e5).slice(0, 10);
-    const soonest = londonStamp(40 * 60e3).slice(11);
-    const [winFrom] = config().window ?? ["08:00"];
-    const startAt = sameDay && soonest > winFrom ? soonest : winFrom; // plan rounds to 5-minute steps
-    const step = async (name, fn) => {
-      console.log(`\n== ${name}`);
-      await fn();
-    };
+    const letGo = takeLock();
+    if (!letGo) return console.log("Another posting run is going - leaving it to that one.");
+    keepAwake();
     try {
+      await sendKept();
+      console.log("\n== hide");
       // Price posts past their 48 hours go to "Only me" first; if that fails it says so but the night carries on.
-      await step("hide", () => commands.hide()).catch(async (e) => {
+      await commands.hide().catch(async (e) => {
         notify(`Couldn't hide price posts: ${e.message}`);
-        await sendEmail("TikTok Shop: price posts to hide", `Couldn't set price posts to Only me: ${e.message}`).catch(() => {});
+        await sendEmail("TikTok Shop: price posts to hide", `Couldn't set price posts to Only me: ${e.message}`);
       });
-      await step("showcase", () => commands.showcase());
-      // Fresh slides for every set still to post (a day's files live in out/<date>-<product>/). Price sets are drawn by flash, on the day.
-      for (const p of products().filter((x) => x.status !== "dropped")) {
-        const todo = (p.sets ?? []).filter((x) => !x.posted && x.lane !== "flash").map((x) => x.id);
-        if (!todo.length) continue;
-        args.length = 0;
-        args.push(p.id);
-        opts.sets = todo.join(",");
-        await step(`render ${p.id}`, () => commands.render());
-      }
-      args.length = 0;
-      args.push(tomorrow);
-      opts.per = config().perDay;
-      opts.from = startAt;
-      // Re-running (after a verification, say) keeps the day's plan; already-scheduled posts are skipped.
-      const { readFileSync, existsSync } = await import("node:fs");
-      if (existsSync(join(HOME, "plans", `${tomorrow}.json`))) console.log(`\n== plans/${tomorrow}.json already exists - using it`);
-      else await step(`plan ${tomorrow}`, () => commands.plan());
-      const plan = JSON.parse(readFileSync(join(HOME, "plans", `${tomorrow}.json`), "utf8"));
-      const planned = plan.length;
-      const inPlan = new Set(plan.map((x) => `${x.product}/${x.set}`));
-      const left = products()
-        .filter((x) => x.status !== "dropped")
-        .reduce((t, x) => t + (x.sets ?? []).filter((y) => !y.posted && y.lane !== "flash" && !inPlan.has(`${x.id}/${y.id}`)).length, 0);
-      if (planned < config().perDay || left < config().perDay * 2) {
-        const msg = `Running low on posts: ${planned} planned for ${tomorrow}, ${left} unposted sets left after that. Open Claude and ask for more sets.`;
+      if (!config().perDay) return console.log("perDay is 0 (paused) - nothing to schedule.");
+      // Today, if it's short, then tomorrow: a day's posts are always in TikTok the night before, so one bad night costs nothing.
+      const today = ukParts(Date.now()).day;
+      await coverDays([today, nextDay(today)]);
+      const left = pickSets(products(), Infinity, nextDay(today)).length;
+      if (left < config().perDay * 2) {
+        const msg = `Running low on posts: ${left} unposted sets left after tomorrow. The 01:00 top-up should write more; if this email comes two nights running, open Claude and ask for more sets.`;
         notify(msg);
-        await sendEmail("TikTok Shop: running low on posts", msg).catch(() => {});
+        await sendEmail("TikTok Shop: running low on posts", msg);
       }
-      args.length = 0;
-      args.push(join(HOME, "plans", `${tomorrow}.json`));
-      opts.go = true;
-      await step(`schedule ${tomorrow}`, () => commands.day());
       const off = products().filter((x) => x.status !== "dropped" && x.inShowcase === false);
       const names = (list) => list.map((x) => `${x.brand} ${x.name}`.trim()).join(", ");
       const missing = off.filter((x) => !x.soldOut);
       const soldOut = off.filter((x) => x.soldOut);
-      notify(`Posts scheduled for ${tomorrow}.${missing.length ? ` Add to your showcase: ${names(missing)}.` : ""}${soldOut.length ? ` Sold out, left out: ${names(soldOut)}.` : ""}`);
-    } catch (e) {
-      const msg = `The nightly run stopped: ${e.message}`;
-      console.error(msg);
-      notify(msg);
-      await sendEmail("TikTok Shop: the nightly run needs you", `${msg}\n\nIf TikTok wants a verification, do it in the tool's Chrome window, then run:\n  cd "${join(ROOT, "..")}" && node tiktok-shop/shop.mjs nightly${ACCOUNT_FLAG}\nPosts already scheduled are skipped.`).catch(() => {});
-      process.exit(1);
+      if (missing.length || soldOut.length) notify(`${missing.length ? `Add to your showcase: ${names(missing)}. ` : ""}${soldOut.length ? `Sold out, left out: ${names(soldOut)}.` : ""}`);
+    } finally {
+      letGo();
+    }
+  },
+
+  async cover() {
+    const per = config().perDay;
+    if (!per) return console.log("perDay is 0 (paused) - nothing to do.");
+    const now = ukParts(Date.now());
+    // In the day only today matters, so the tool's Chrome doesn't pop up while Dan's using the Mac for posts that can wait.
+    const late = now.time >= "20:00" || now.time < "06:00";
+    const days = late || opts.tomorrow ? [now.day, nextDay(now.day)] : [now.day];
+    await sendKept();
+    const seen = readOut("cover.json", {}).counts ?? {};
+    if (!opts.check && days.every((d) => (seen[d] ?? 0) >= per)) return console.log(`${days.map((d) => `${d}: ${seen[d]}`).join(", ")} - all there.`);
+    const letGo = takeLock();
+    if (!letGo) return console.log("Another posting run is going - leaving it to that one.");
+    keepAwake();
+    try {
+      await coverDays(days, { dry: Boolean(opts.dry) });
+    } finally {
+      letGo();
     }
   },
 
@@ -509,54 +791,10 @@ const commands = {
   },
 
   async day() {
-    const { postSet } = await import("./lib/post.mjs");
-    const { readFileSync } = await import("node:fs");
     const plan = JSON.parse(readFileSync(args[0], "utf8"));
-    const go = Boolean(opts.go);
-    let done = 0;
-    const gone = new Set(); // products found missing or sold out this run: their other posts are skipped too
-    for (const [i, item] of plan.entries()) {
-      const { all, p } = findProduct(item.product);
-      if (gone.has(p.id)) {
-        console.log(`(${i + 1}/${plan.length}) ${p.id} / ${item.set}: skipped (not available).`);
-        continue;
-      }
-      const set = p.sets.find((s) => s.id === item.set);
-      if (!set) throw new Error(`No set ${item.set} on ${p.id}.`);
-      if (set.posted) {
-        console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id}: already posted, skipping.`);
-        continue;
-      }
-      // TikTok schedules 15+ minutes ahead: a slot that's too close (a late or re-run) is skipped.
-      if (item.time < londonStamp(20 * 60e3)) {
-        console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id}: ${item.time} is too soon or past, skipping.`);
-        continue;
-      }
-      console.log(`(${i + 1}/${plan.length}) ${p.id} / ${set.id} for ${item.time}…`);
-      // Stops at the first problem (a verification, a price that doesn't match): the rest wait for the next run.
-      let ok = false;
-      try {
-        ok = await postSet(p, set, { schedule: item.time, go });
-      } catch (e) {
-        // A product that's left the showcase or sold out is skipped; anything else (a verification, a page that changed) stops the run.
-        if (!/isn't in your showcase|is unavailable in your showcase/.test(e.message)) throw e;
-        console.log(`  skipped: ${e.message}`);
-        gone.add(p.id);
-        continue;
-      }
-      if (!go) {
-        console.log("Dry run: stopped after the first one. Check it in the tool's Chrome, then run again with --go.");
-        return;
-      }
-      if (ok) {
-        set.posted = new Date().toISOString();
-        saveProducts(all);
-        done++;
-      }
-      // A person's pace between posts.
-      if (i < plan.length - 1) await new Promise((r) => setTimeout(r, 40_000 + Math.random() * 50_000));
-    }
-    console.log(`Scheduled ${done} of ${plan.length}.`);
+    const { done, error } = await scheduleItems(plan, { go: Boolean(opts.go) });
+    if (error) throw error;
+    if (opts.go) console.log(`Scheduled ${done} of ${plan.length}.`);
   },
 
   /** The price lane. On a sale day (config.json flash.days, UK date) post ONE price set live, now: only for a product

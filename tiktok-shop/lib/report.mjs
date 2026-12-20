@@ -35,7 +35,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 
 const nameOf = (p) => [p.brand, p.name].filter(Boolean).join(" ");
 
-export function buildReport({ handle, posts, products, days = 7 }) {
+export function buildReport({ handle, posts, products, days = 7, daily = null }) {
   const since = Date.now() - days * 864e5;
   const recent = posts.filter((p) => Date.parse(p.postedAt) >= since);
   const rows = matchPosts(recent, products);
@@ -57,6 +57,11 @@ export function buildReport({ handle, posts, products, days = 7 }) {
   const top = [...ours].sort((a, b) => b.post.views - a.post.views).slice(0, 5);
   const bottom = [...ours].sort((a, b) => a.post.views - b.post.views).slice(0, 3);
 
+  // Posts per day against the target, from TikTok's own list ({ target, rows: [{ day, n, when }] }).
+  const dayName = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const daysOf = (daily?.rows ?? []).map((x) => ({ ...x, label: `${dayName(x.day)}${x.when ? ` (${x.when})` : ""}`, short: x.n < daily.target }));
+  const missed = daysOf.filter((x) => x.short && !x.when);
+
   const advice = [];
   for (const g of byProduct) {
     if (g.best >= 10_000) advice.push(`${g.key}: breaking out (best ${k(g.best)}) - write 10 more and keep it daily.`);
@@ -67,11 +72,12 @@ export function buildReport({ handle, posts, products, days = 7 }) {
   if (bestFormat && byFormat.length > 1) advice.push(`Best format by typical views: ${bestFormat.key} (usually ${k(bestFormat.median)}) - lean into it.`);
   if (!advice.length) advice.push("Too early to call - keep posting and compare again next week.");
 
-  const subject = `TikTok Shop weekly: ${ours.length} posts, ${k(views)} views${top[0] ? `, best ${k(top[0].post.views)}` : ""}`;
+  const subject = `${missed.length ? `${missed.length} short day${missed.length > 1 ? "s" : ""} - ` : ""}TikTok Shop weekly: ${ours.length} posts, ${k(views)} views${top[0] ? `, best ${k(top[0].post.views)}` : ""}`;
   const line = (g) => `${g.key}: ${g.n} posts, ${k(g.views)} views, best ${k(g.best)}, usually ${k(g.median)}`;
   const text = [
     `@${handle}, last ${days} days`,
     `${recent.length} posts (${ours.length} from the tool), ${k(views)} views.`,
+    ...(daysOf.length ? ["", `POSTS A DAY (target ${daily.target})`, ...daysOf.map((x) => `${x.label}: ${x.n}${x.short ? "  <- SHORT" : ""}`)] : []),
     "",
     "BY PRODUCT",
     ...byProduct.map(line),
@@ -96,6 +102,13 @@ export function buildReport({ handle, posts, products, days = 7 }) {
   const html = `<div style="font-family:-apple-system,Helvetica,Arial,sans-serif;max-width:640px;color:#111">
 <h2 style="margin:0">TikTok Shop weekly</h2>
 <p style="color:#555;margin:4px 0 16px">@${esc(handle)}, last ${days} days: <b>${recent.length} posts</b> (${ours.length} from the tool), <b>${k(views)} views</b></p>
+${
+  daysOf.length
+    ? `<h3 style="margin:24px 0 8px">Posts a day (target ${daily.target})</h3><table style="border-collapse:collapse;font-size:14px">` +
+      daysOf.map((x) => `<tr style="border-top:1px solid #eee"><td style="padding:6px 24px 6px 0">${esc(x.label)}</td><td${x.short ? ' style="color:#c00"' : ""}><b>${x.n}</b>${x.short ? " - short" : ""}</td></tr>`).join("") +
+      `</table>`
+    : ""
+}
 ${table("By product", byProduct)}
 ${table("By format", byFormat)}
 <h3 style="margin:24px 0 8px">Top posts</h3><ol style="padding-left:20px">${top.map((r) => `<li><a href="${esc(r.post.url)}">${k(r.post.views)} views</a> - ${esc(nameOf(r.product))} (${esc(formatOf(r.set))})</li>`).join("")}</ol>

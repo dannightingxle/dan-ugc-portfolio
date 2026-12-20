@@ -163,7 +163,7 @@ export function topSounds(posts) {
 const pick = (xs, i) => xs[i % xs.length];
 
 /** Meme-format sets from templates: a quick batch without writing each one. Every claim stays true. */
-export function templateSets(p, count) {
+export function templateSets(p, count, { evergreen = false } = {}) {
   const brand = p.brand || p.name.split(" ")[0] || "this";
   const thing = (p.name || "one").split(/[|,(-]/)[0].trim().toLowerCase();
   const who = p.forWho || "him";
@@ -179,7 +179,9 @@ export function templateSets(p, count) {
   ];
   // No prices or sale claims: they go out of date (see priceOnSlides in config.json).
   const deals = [`Had to share this one 😭`, `Never going back 😭`, `Best thing I've bought this year`, `Everyone's asking where it's from 😭`, `Link's below, you're welcome`];
-  const gifts = [`Perfect gift for ${who} 🎁`, `Christmas present sorted 🎁`, `Also makes a great Christmas gift 🎁`, `${he} love this 🎁`];
+  // evergreen: no mention of Christmas, so it's right on any day of the year.
+  const gifts = evergreen ? [`Perfect gift for ${who} 🎁`, `${he} love this 🎁`, `Gift sorted 🎁`] : [`Perfect gift for ${who} 🎁`, `Christmas present sorted 🎁`, `Also makes a great Christmas gift 🎁`, `${he} love this 🎁`];
+  const moments = evergreen ? ["giftideas", "tiktokshop"] : ["blackfriday", "christmasgift", "giftideas"];
   const ctas = [`get yours here 👇👇`, `link below 👇👇`, `link here 👇👇`, `get yours here 👇`];
   const tags = p.hashtags?.length ? p.hashtags.slice(0, 2) : [cleanTag(brand)];
   return Array.from({ length: count }, (_, i) => ({
@@ -190,7 +192,7 @@ export function templateSets(p, count) {
     gift: pick(gifts, i),
     cta: pick(ctas, i + 1),
     caption: i % 3 === 0 ? pick([`${he} love it`, "Had to share", "Gift sorted"], i) : "",
-    hashtags: [...tags, pick(["blackfriday", "christmasgift", "giftideas"], i)],
+    hashtags: [...tags, pick(moments, i)],
     source: "template",
     rendered: null,
     posted: null,
