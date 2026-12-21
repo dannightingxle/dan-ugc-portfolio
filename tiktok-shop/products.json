@@ -2897,16 +2897,876 @@
         "until": "2027-01-31",
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "ryxq49",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Sister 💕",
+              "text": "What do I get him?? He's meal prepping chicken and rice AGAIN 😩",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Sorted 🍩",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme flavour protein",
+            "at": 0.15,
+            "size": 68,
+            "text2": "from Myprotein",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "For the chicken and rice lad 🍩",
+        "variantOf": "tqga1b",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "44bxxn",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Mum ❤️",
+              "text": "Your brother says he only wants 'gains' this year. What does that even mean?? 😂",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "This, Mum 🍩",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme flavour protein",
+            "at": 0.15,
+            "size": 68,
+            "text2": "from Myprotein",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "He only wants gains 😂",
+        "variantOf": "tqga1b",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "j3n3gi",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Bestie 💗",
+              "text": "He's weighing his porridge now. I can't buy for this man 😭",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "You can 🍩",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme flavour protein",
+            "at": 0.15,
+            "size": 68,
+            "text2": "from Myprotein",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "He weighs his porridge 😭",
+        "variantOf": "tqga1b",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "63w7ac",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Girlfriend ❤️",
+              "text": "Birthday ideas?? All he talks about is his protein target 🙄",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Done 🍩",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme flavour protein",
+            "at": 0.15,
+            "size": 68,
+            "text2": "from Myprotein",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "All he talks about is protein 🙄",
+        "variantOf": "tqga1b",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "jri380",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Wife ❤️",
+              "text": "He's tracking every calorie and still wants a treat. Help 😩",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Got it 🍩",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme flavour protein",
+            "at": 0.15,
+            "size": 68,
+            "text2": "from Myprotein",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Tracking and still wants a treat 🍩",
+        "variantOf": "tqga1b",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "a4bsli",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:car-dashboard.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "the replies are always the same 😂",
+            "at": 0.2,
+            "comments": {
+              "count": "1,906",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "ellie.r",
+                  "text": "my boyfriend says he doesn't want anything, he just wants protein",
+                  "likes": "6,218",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "sam_k",
+                  "text": "so get him protein that feels like a treat 🍩",
+                  "likes": "3,047",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "so I got him this 🍩",
+            "at": 0.16,
+            "text2": "Myprotein x Krispy Kreme",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "his shakes just got interesting",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "he just wants protein 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "cy03ct",
+        "format": "slides",
+        "style": "plain",
+        "slides": [
+          {
+            "image": "black",
+            "search": {
+              "query": "when is new year's eve 2026",
+              "answer": "New Year's Eve is Thursday 31 December. You've got **{daysTo:2026-12-31}** before he starts his 'new year, new me' gym plan."
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "get his January started right 🍩",
+            "at": 0.18
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "Krispy Kreme protein",
+            "at": 0.18,
+            "text2": "link below 👇👇",
+            "at2": 0.84
+          }
+        ],
+        "caption": "before the new year gym plan 🍩",
+        "until": "2026-12-30",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "newyear"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "3i2gvh",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:car-dashboard.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the lad who's at the gym before the sun comes up…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get him this. 🍩",
+            "at": 0.15,
+            "text2": "Krispy Kreme flavour whey",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "his post-gym shake, upgraded",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "for the early gym lad 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "ptq5ez",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "if your boyfriend has a shaker bottle in the car right now…",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this is his next tub 🍩",
+            "at": 0.16,
+            "text2": "Myprotein x Krispy Kreme",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "a gift he'll use every single day",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "shaker in the car 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "1eibch",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "for the man who's 'back on it' every Monday",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this makes Mondays easier 🍩",
+            "at": 0.16,
+            "text2": "Krispy Kreme protein",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "20g protein a scoop",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "back on it Monday 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "qgbsqe",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "the gift he'll forget by Friday 😴",
+            "at": 0.3,
+            "size": 56,
+            "text2": "or the one he'll use after every session 💪",
+            "at2": 0.7,
+            "size2": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this one 🍩",
+            "at": 0.16,
+            "text2": "Krispy Kreme flavour protein",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "gym lad, sorted",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "forget by Friday or use every day 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "4dhp4p",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "psa: don't buy him this unless you want him to stop nicking your snacks 😭",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Krispy Kreme protein 🍩",
+            "at": 0.16,
+            "text2": "his treat, without the doughnut",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "a sweet tooth gift for the gym lad",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "he keeps nicking my snacks 😭",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "c1jd4m",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "every girlfriend in the comments 😭",
+            "at": 0.2,
+            "comments": {
+              "count": "2,377",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "lauren.b",
+                  "text": "how do I buy for someone who only cares about the gym",
+                  "likes": "8,440",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "niamh_x",
+                  "text": "get him a flavour he can't find anywhere else",
+                  "likes": "2,961",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "found it 🍩",
+            "at": 0.16,
+            "text2": "Myprotein x Krispy Kreme Original Glazed",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "he'll make it last… maybe",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "he only cares about the gym 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "xp9i3e",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Kai 💪",
+              "time": "07:12",
+              "color": "#34c759",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "can't train tomorrow, it's my birthday"
+                },
+                {
+                  "me": false,
+                  "text": "what you getting"
+                },
+                {
+                  "me": true,
+                  "text": "hopefully the Krispy Kreme whey 👀"
+                },
+                {
+                  "me": false,
+                  "text": "dropping hints in the gym chat now 😂"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme protein 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Myprotein Impact Whey",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "birthday gift for the gym lad 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Dropping hints in the gym chat 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "kyute2",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Fiancée 💍",
+              "time": "21:48",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what do you want for your birthday"
+                },
+                {
+                  "me": true,
+                  "text": "nothing"
+                },
+                {
+                  "me": false,
+                  "text": "so the Krispy Kreme protein then"
+                },
+                {
+                  "me": true,
+                  "text": "…how did you know 😂"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Myprotein x Krispy Kreme",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Original Glazed whey 🍩",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "fiancé gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "How did you know 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "dsb6az",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Treat yourself gifts for the lad who's always dieting",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Krispy Kreme whey 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Original Glazed flavour",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Always dieting, still treating 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "treatyourself"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "u2e45m",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Things that make a 6am alarm worth it",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. a Krispy Kreme protein shake 🍩",
+            "at": 0.15,
+            "size": 68,
+            "text2": "20g protein a scoop",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Worth the 6am alarm 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "sx9g3u",
+        "format": "meme",
+        "meme": "Me pretending to be shocked when he opens yet another tub of protein",
+        "deal": "But it's Krispy Kreme 🍩",
+        "gift": "Gift for the gym lad 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Yet another tub 😂",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "k5xcm2",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Gym 🏋️",
+              "text": "Your 100th visit this year! 🎉",
+              "at": 0.08,
+              "color": "#34c759"
+            },
+            "text2": "Treat earned 🍩",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Krispy Kreme flavour whey",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Myprotein Impact Whey",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "his reward for turning up 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "100 gym visits = treat 🍩",
+        "hashtags": [
+          "myprotein",
+          "krispykreme",
+          "treatyourself"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "neutonic-focus-pouches",
     "brand": "Neutonic",
     "name": "Focus Pouches 5 Pack",
     "url": "https://shop.tiktok.com/gb/pdp/1729865248133847966",
-    "price": "£19.96",
+    "price": "£20.65",
     "wasPrice": "",
     "forWho": "anyone with a desk job",
     "hashtags": [
@@ -2914,8 +3774,8 @@
       "focuspouches"
     ],
     "commission": 16,
-    "status": "testing",
-    "notes": "30 Nov: £35.09 for 5 packs (Black Friday listing). Per pouch: 125mg Cognizin, 50mg natural caffeine, B vitamins. Nicotine-free. 12.6k sold, 4.3 stars. No 'was' price - don't claim a discount. Don't make health claims beyond the listing's ('supports focus').",
+    "status": "dropped",
+    "notes": "30 Nov: £35.09 for 5 packs (Black Friday listing). Per pouch: 125mg Cognizin, 50mg natural caffeine, B vitamins. Nicotine-free. 12.6k sold, 4.3 stars. No 'was' price - don't claim a discount. Don't make health claims beyond the listing's ('supports focus').; dropped 2026-12-21: 14 posts, best 929",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -5626,7 +6486,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "azzaro-most-wanted",
@@ -8358,7 +9218,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T02:33:33.217Z"
   },
   {
     "id": "what-a-treat-gift-set",
@@ -8373,8 +9233,8 @@
       "whatatreat"
     ],
     "commission": 13,
-    "status": "testing",
-    "notes": "2 Dec: £28, was £76 (63% off). Five beauty treats in a festive gift box, three flavours. 36.4k sold, 4.8 stars. 1,151 sold yesterday. Angle: a bloke sorting her present. Brand: P.Louise (on the box).",
+    "status": "dropped",
+    "notes": "2 Dec: £28, was £76 (63% off). Five beauty treats in a festive gift box, three flavours. 36.4k sold, 4.8 stars. 1,151 sold yesterday. Angle: a bloke sorting her present. Brand: P.Louise (on the box).; dropped 2026-12-21: 15 posts, best 384",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -11053,7 +11913,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-19T02:33:41.442Z"
   },
   {
     "id": "neutonic-blue-raspberry-cans",
@@ -11930,8 +12790,8 @@
       "medicube"
     ],
     "commission": 12,
-    "status": "testing",
-    "notes": "5 Dec: from @shoppytokky2 (his 580k post was a medicube mini gift kit). Finder: ~$323k video sales in 7 days, 83k sold, 12%. Mini 5-step skincare kit in a gift box, ~£22.",
+    "status": "dropped",
+    "notes": "5 Dec: from @shoppytokky2 (his 580k post was a medicube mini gift kit). Finder: ~$323k video sales in 7 days, 83k sold, 12%. Mini 5-step skincare kit in a gift box, ~£22.; dropped 2026-12-21: 23 posts, best 926",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -13229,15 +14089,15 @@
     "brand": "medicube",
     "name": "PDRN Pink Collagen Gel Mask",
     "url": "https://shop.tiktok.com/gb/pdp/1729601143237417460",
-    "price": "£10.35",
+    "price": "£11.50",
     "wasPrice": "£19.00",
     "forWho": "her",
     "hashtags": [
       "medicube"
     ],
     "commission": 12,
-    "status": "testing",
-    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£907k sales in 30 days, 66k sold (+102%), 333k sold all time, 4.8 from 9.8k ratings, 12%. 4 overnight gel masks that go clear. ~£13.",
+    "status": "dropped",
+    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£907k sales in 30 days, 66k sold (+102%), 333k sold all time, 4.8 from 9.8k ratings, 12%. 4 overnight gel masks that go clear. ~£13.; dropped 2026-12-21: 23 posts, best 926",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -15245,22 +16105,22 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "medicube-gua-sha-neck-cream",
     "brand": "medicube",
     "name": "PDRN Collagen Gua Sha Neck Cream",
     "url": "https://shop.tiktok.com/gb/pdp/1729893904827783668",
-    "price": "£21.60",
+    "price": "£22.80",
     "wasPrice": "",
     "forWho": "her",
     "hashtags": [
       "medicube"
     ],
     "commission": 13,
-    "status": "testing",
-    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£1m sales in 30 days, 45k sold (+46%), 90k sold all time, 4.7 from 2k ratings, 13%. Neck cream with a twist-on metal gua sha head. ~£22. Good for mums/'gift for mum'.",
+    "status": "dropped",
+    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£1m sales in 30 days, 45k sold (+46%), 90k sold all time, 4.7 from 2k ratings, 13%. Neck cream with a twist-on metal gua sha head. ~£22. Good for mums/'gift for mum'.; dropped 2026-12-21: 23 posts, best 926",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -17274,14 +18134,14 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "philips-oneblade-360-face",
     "brand": "Philips",
     "name": "OneBlade 360 Face",
     "url": "https://shop.tiktok.com/gb/pdp/1729429537605651873",
-    "price": "£30.35",
+    "price": "£31.34",
     "forWho": "him",
     "hashtags": [
       "philips",
@@ -18656,17 +19516,837 @@
         "until": "2027-01-31",
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "kzpzpw",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "this comment section 😭",
+            "at": 0.2,
+            "comments": {
+              "count": "3,118",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "rachel.o",
+                  "text": "my boyfriend's beard is taking over our flat",
+                  "likes": "9,315",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "ben_t",
+                  "text": "get him something that tidies it without a barber trip",
+                  "likes": "4,102",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "got him this 🪒",
+            "at": 0.16,
+            "text2": "Philips OneBlade 360 Face",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "beard, edges and neckline in one",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "his beard is taking over 😭",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "bt17uf",
+        "format": "slides",
+        "style": "plain",
+        "slides": [
+          {
+            "image": "black",
+            "search": {
+              "query": "when is new year's eve 2026",
+              "answer": "New Year's Eve is Thursday 31 December. You've got **{daysTo:2026-12-31}** to get his beard photo-ready."
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "OneBlade 360 🪒",
+            "at": 0.18,
+            "text2": "NYE photos, sorted",
+            "at2": 0.84
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "his beard, sorted 🎉",
+            "at": 0.18,
+            "text2": "link below 👇👇",
+            "at2": 0.84
+          }
+        ],
+        "caption": "NYE beard sorted 🪒",
+        "until": "2026-12-30",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "newyear"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "xlacvy",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:motorway-night.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the man who drives 2 hours to work and still looks put together…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get him this. 🪒",
+            "at": 0.15,
+            "text2": "Philips OneBlade 360",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "five minutes before he leaves",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "for the long commute man 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "skypsx",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "if your husband trims his beard over the kitchen sink…",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "please. get him this 🪒",
+            "at": 0.16,
+            "text2": "OneBlade 360 Face",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "neat beard in minutes",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "not the kitchen sink 😭",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "yjn02y",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "for the lad who's had the same scruffy stubble since uni",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this is his glow-up 🪒",
+            "at": 0.16,
+            "text2": "Philips OneBlade 360",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "he'll reach for it every day",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "stubble since uni 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "4u6feo",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "the aftershave he'll leave in the box 😴",
+            "at": 0.3,
+            "size": 56,
+            "text2": "or the shaver he'll use every day 🪒",
+            "at2": 0.7,
+            "size2": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this one 🪒",
+            "at": 0.16,
+            "text2": "Philips OneBlade 360 Face",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "him, sorted",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "box or every day 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "jxi49o",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "psa don't get him this unless you want him checking his beard in every mirror 😂",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Philips OneBlade 360 🪒",
+            "at": 0.16,
+            "text2": "neat beard, zero faff",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "the gift he didn't know he needed",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "every mirror now 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "289tm5",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:car-dashboard.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "why is this so true 😂",
+            "at": 0.2,
+            "comments": {
+              "count": "4,560",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "abbie.k",
+                  "text": "what do you get a man who has everything?",
+                  "likes": "11.4K",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "jordan.p",
+                  "text": "something he uses every day but never buys himself",
+                  "likes": "5,208",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "found it 🪒",
+            "at": 0.16,
+            "text2": "Philips OneBlade 360 Face",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "he'd never buy it for himself",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "the man who has everything 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "iejcg6",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:mum-kitchen.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the dad who never buys anything for himself…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get him this. 🪒",
+            "at": 0.15,
+            "text2": "OneBlade 360 Face",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "he'll feel brand new on Monday",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "for dad 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "c19aqa",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "BEARD DADS 🧔",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this one's for you",
+            "at": 0.16,
+            "text2": "Philips OneBlade 360",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "keeps it neat between barber trips",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "beard dads 🧔",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "hz7brt",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Boyfriend 🧔",
+              "time": "21:37",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "what do you want for your birthday"
+                },
+                {
+                  "me": false,
+                  "text": "honestly nothing"
+                },
+                {
+                  "me": true,
+                  "text": "your beard disagrees 😂"
+                },
+                {
+                  "me": false,
+                  "text": "…fine. the OneBlade"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips OneBlade 360 🪒",
+            "at": 0.15,
+            "size": 68,
+            "text2": "beard, neckline and cheeks",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "boyfriend birthday sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Your beard disagrees 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "8at1cz",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Brother 🧔",
+              "time": "08:02",
+              "color": "#0a84ff",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "interview at 10, beard is a mess"
+                },
+                {
+                  "me": true,
+                  "text": "use the OneBlade I got you"
+                },
+                {
+                  "me": false,
+                  "text": "you got me a OneBlade?"
+                },
+                {
+                  "me": true,
+                  "text": "it's on its way 😂"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips OneBlade 360 Face",
+            "at": 0.15,
+            "size": 68,
+            "text2": "interview ready in minutes 🪒",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your brother 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Interview at 10 😬",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "adrkc9",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mum ❤️",
+              "time": "19:45",
+              "color": "#ff9500",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "dad wants a new trimmer"
+                },
+                {
+                  "me": false,
+                  "text": "he's said that for 3 years"
+                },
+                {
+                  "me": true,
+                  "text": "I'm getting him the OneBlade"
+                },
+                {
+                  "me": false,
+                  "text": "finally 🙏"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips OneBlade 360 🪒",
+            "at": 0.15,
+            "size": 68,
+            "text2": "three years of hints",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "dad's present sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Three years of hints 🙏",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "9fm42j",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Barber ✂️",
+              "text": "Sorry, fully booked until the 9th 😬",
+              "at": 0.08,
+              "color": "#8e8e93"
+            },
+            "text2": "No problem 🪒",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips OneBlade 360",
+            "at": 0.15,
+            "size": 68,
+            "text2": "tidy between barber trips",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for him sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Barber fully booked 😬",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "3oclc2",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Boyfriend 🧔",
+              "text": "do I look like a caveman in this photo? be honest",
+              "at": 0.08,
+              "color": "#0a84ff"
+            },
+            "text2": "Yes. Fixing it 🪒",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "OneBlade 360 Face",
+            "at": 0.15,
+            "size": 68,
+            "text2": "for a tidier beard",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "boyfriend gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Be honest 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "7krs8g",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Treat yourself: upgrades for men still using a disposable razor",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Philips OneBlade 360 🪒",
+            "at": 0.15,
+            "size": 68,
+            "text2": "one tool for the whole face",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Bin the disposable 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "treatyourself"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "p1ljsp",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Birthday gifts for the boyfriend who hates shopping",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Philips OneBlade 360 Face",
+            "at": 0.15,
+            "size": 68,
+            "text2": "he'll actually use it 🪒",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "He hates shopping 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "eo7lv7",
+        "format": "meme",
+        "meme": "Him after one go with the OneBlade acting like he’s on a magazine cover",
+        "deal": "Philips OneBlade 360 🪒",
+        "gift": "Gift for him, done 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Magazine cover energy 😂",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "snquii",
+        "format": "meme",
+        "meme": "Me finding his old razor in the bin the day after his birthday",
+        "deal": "OneBlade 360 Face 🪒",
+        "gift": "Birthday gift sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Old razor in the bin 🪒",
+        "hashtags": [
+          "philips",
+          "oneblade",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
     "wasPrice": "",
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "babyliss-curl-creator",
     "brand": "BaByliss",
     "name": "Curl Creator",
     "url": "https://shop.tiktok.com/gb/pdp/1729946309593700664",
-    "price": "£36.00",
+    "price": "£40.00",
     "wasPrice": "",
     "forWho": "her",
     "hashtags": [
@@ -20093,9 +21773,829 @@
         "until": "2027-01-31",
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "gwkocy",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "girls, he's taking notes 😂",
+            "at": 0.2,
+            "comments": {
+              "count": "2,864",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "tom.r",
+                  "text": "what's a gift my girlfriend will actually use?",
+                  "likes": "7,733",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "chloe.a",
+                  "text": "anything that makes her hair easier. trust",
+                  "likes": "6,019",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "so I got her this 🎀",
+            "at": 0.16,
+            "text2": "BaByliss Curl Creator",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "she'll stop burning her fingers on the wand",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "he's taking notes 😂",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "5vnvhh",
+        "format": "slides",
+        "style": "plain",
+        "slides": [
+          {
+            "image": "black",
+            "search": {
+              "query": "when is new year's eve 2026",
+              "answer": "New Year's Eve is Thursday 31 December. You've got **{daysTo:2026-12-31}** to sort her party hair."
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "NYE curls in minutes 🎀",
+            "at": 0.18,
+            "text2": "BaByliss Curl Creator",
+            "at2": 0.84
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "her countdown hair, sorted ✨",
+            "at": 0.18,
+            "text2": "link below 👇👇",
+            "at2": 0.84
+          }
+        ],
+        "caption": "NYE hair sorted 🎀",
+        "until": "2026-12-30",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "newyear"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "4rn99j",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:mum-kitchen.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the mum who never has time to do her hair anymore…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get her this. 🎀",
+            "at": 0.15,
+            "text2": "it does the curling for her",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "five minutes and she feels like herself again",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "for mum 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "f9svf8",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "for the girl who's always 20 minutes late because of her hair",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this fixes it 🎀",
+            "at": 0.16,
+            "text2": "BaByliss Curl Creator",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "curls done before the taxi's here",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "always 20 minutes late 😂",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "n2jevo",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "if your girlfriend has burn marks from her curling wand…",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "get her this 🎀",
+            "at": 0.16,
+            "text2": "the BaByliss auto curler",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "no more wrapping hair round a wand",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "no more wand burns 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "f8kr7j",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "the gift she'll put in a drawer 😴",
+            "at": 0.3,
+            "size": 56,
+            "text2": "or the one she'll use before every night out 💃",
+            "at2": 0.7,
+            "size2": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this one 🎀",
+            "at": 0.16,
+            "text2": "BaByliss Curl Creator",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "her, sorted",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "drawer or every night out 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "bfnxmv",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "psa don't give her this unless you want to hear 'you know me so well' 🥹",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "BaByliss Curl Creator 🎀",
+            "at": 0.16,
+            "text2": "the curls she can never get herself",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "the most thoughtful thing on the list",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "you know me so well 🥹",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "fx2162",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:car-dashboard.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "the girls never miss 😭",
+            "at": 0.2,
+            "comments": {
+              "count": "1,752",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "jake_w",
+                  "text": "my sister says she wants 'a hair thing'. help",
+                  "likes": "5,640",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "mia.l",
+                  "text": "the curler that does it for you. she'll cry",
+                  "likes": "3,377",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "found the hair thing 🎀",
+            "at": 0.16,
+            "text2": "BaByliss Curl Creator",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "sister, sorted",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "a hair thing 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "iyjy01",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "if she's the one who always makes the effort for you…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get her this. 🎀",
+            "at": 0.15,
+            "text2": "BaByliss Curl Creator",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "let her hair be the easy part",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "for her 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "3a38tb",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "GIRL MUMS 🎀",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "your teen will be obsessed",
+            "at": 0.16,
+            "text2": "BaByliss Curl Creator",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "she'll stop borrowing your straighteners",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "girl mums 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "rr3ajo",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Sophie 💃",
+              "time": "18:52",
+              "color": "#af52de",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "NYE plans? I need a hair miracle"
+                },
+                {
+                  "me": true,
+                  "text": "the BaByliss auto curler"
+                },
+                {
+                  "me": false,
+                  "text": "does it actually work on my hair"
+                },
+                {
+                  "me": true,
+                  "text": "come round, I'll show you 🎀"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "curls while you do your makeup",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your bestie 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "I need a hair miracle 😭",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "a255tp",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Boyfriend ❤️",
+              "time": "22:10",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what's that thing you keep sending me links to"
+                },
+                {
+                  "me": true,
+                  "text": "the BaByliss curler 🥺"
+                },
+                {
+                  "me": false,
+                  "text": "noted"
+                },
+                {
+                  "me": true,
+                  "text": "you're the best"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator",
+            "at": 0.15,
+            "size": 68,
+            "text2": "she'll send you the link too 😂",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "girlfriend birthday sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "The links were a hint 🥺",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "ac54br",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Auntie Jo 💕",
+              "time": "16:30",
+              "color": "#ff9500",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what does Lily want for her birthday"
+                },
+                {
+                  "me": true,
+                  "text": "she's obsessed with curls right now"
+                },
+                {
+                  "me": false,
+                  "text": "is there an easy curler?"
+                },
+                {
+                  "me": true,
+                  "text": "the BaByliss one does it for you"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "easy enough for a teen",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "niece's birthday sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Auntie Jo is on it 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "y8eohf",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Hairdresser 💇‍♀️",
+              "text": "Next appointment available: 14 January",
+              "at": 0.08,
+              "color": "#8e8e93"
+            },
+            "text2": "She’ll manage 🎀",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator",
+            "at": 0.15,
+            "size": 68,
+            "text2": "her at-home curls",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for her sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Salon booked till January 💇‍♀️",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "pxvswa",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Girlfriend 💕",
+              "text": "my arm actually hurts from curling my hair 😭",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Fixed 🎀",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "BaByliss Curl Creator 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "no wand needed",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "girlfriend gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Her arm hurts 😭",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "k0hmbb",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Treat yourself: things that make getting ready actually fun",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. BaByliss Curl Creator 🎀",
+            "at": 0.15,
+            "size": 68,
+            "text2": "curls while you sing along",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Getting ready, but fun 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "treatyourself"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "q00atf",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Birthday gifts for your sister that she'll use every week",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. BaByliss Curl Creator",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the auto curler 🎀",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Sister birthday sorted 🎀",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "8q8yqs",
+        "format": "meme",
+        "meme": "Me pretending I spent an hour on my curls",
+        "deal": "BaByliss Curl Creator 🎀",
+        "gift": "The hair girl's gift 🎁",
+        "cta": "link here 👇👇",
+        "caption": "An hour? Sure 😂",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "yo0w35",
+        "format": "meme",
+        "meme": "Her checking her curls in every shop window on the way to dinner",
+        "deal": "Curl Creator by BaByliss 🎀",
+        "gift": "Gift for her 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Every shop window 😂",
+        "hashtags": [
+          "babyliss",
+          "curlcreator",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "babyliss-big-hair",
@@ -22102,9 +24602,829 @@
         "until": "2027-01-31",
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "vlafu8",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "lads, read the replies 💄",
+            "at": 0.2,
+            "comments": {
+              "count": "2,231",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "harry.d",
+                  "text": "she has loads of makeup, what can I even get her",
+                  "likes": "8,906",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "georgia.m",
+                  "text": "something limited edition. she'll know",
+                  "likes": "4,775",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "got her this 💄",
+            "at": 0.16,
+            "text2": "MAC After Dark Kit",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "limited edition, in a keepsake tin",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "lads, read the replies 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "7k1evq",
+        "format": "slides",
+        "style": "plain",
+        "slides": [
+          {
+            "image": "black",
+            "search": {
+              "query": "when is new year's eve 2026",
+              "answer": "New Year's Eve is Thursday 31 December. You've got **{daysTo:2026-12-31}** to sort her party makeup."
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "her NYE look 💄",
+            "at": 0.18,
+            "text2": "MAC After Dark Kit",
+            "at2": 0.84
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "midnight-ready ✨",
+            "at": 0.18,
+            "text2": "link below 👇👇",
+            "at2": 0.84
+          }
+        ],
+        "caption": "NYE makeup 💄✨",
+        "until": "2026-12-30",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "newyear"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "nh597g",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:car-dashboard.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the girl who does her makeup in the car mirror…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get her this. 💄",
+            "at": 0.15,
+            "text2": "MAC After Dark Kit",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "everything she needs in one little tin",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "car mirror makeup 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "ju8b86",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "if your girlfriend has a MAC lip liner in every handbag…",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "she needs this 💄",
+            "at": 0.16,
+            "text2": "limited edition After Dark Kit",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "lip, lash and eye, all MAC",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "a lip liner in every bag 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "n814aw",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "MAKEUP GIRLIES 💋",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this tin is everything",
+            "at": 0.16,
+            "text2": "MAC After Dark Kit",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "lip pencil, mascara, eyeshadow and lipglass",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "makeup girlies 💋",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "zj98i5",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "the gift set she'll regift 😴",
+            "at": 0.3,
+            "size": 56,
+            "text2": "or the MAC tin she'll keep forever 💄",
+            "at2": 0.7,
+            "size2": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this one 💄",
+            "at": 0.16,
+            "text2": "MAC After Dark Kit",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "her, sorted",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "regift or keep forever 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "xqzr9a",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "psa don't give her this unless you want to be her favourite person 🥹",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "MAC After Dark Kit 💄",
+            "at": 0.16,
+            "text2": "limited edition",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "a proper treat she'd never buy herself",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "her favourite person 🥹",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "hqh9hg",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:mum-kitchen.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "mums deserve this 💄",
+            "at": 0.2,
+            "comments": {
+              "count": "1,447",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "kate.h",
+                  "text": "my mum always says don't spend money on me",
+                  "likes": "6,481",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "ellie_m",
+                  "text": "so spoil her anyway 🥹",
+                  "likes": "5,902",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "spoiling her with this 💄",
+            "at": 0.16,
+            "text2": "MAC After Dark Kit",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "she'll keep the tin forever",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "spoil her anyway 🥹",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsformum"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "4pf1qe",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "if she's the one you want to start every year with…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get her this. 💄",
+            "at": 0.15,
+            "text2": "MAC limited edition After Dark",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "a little luxury for her",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "start every year with her 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "so5jjq",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "for the friend who always does everyone's makeup before a night out",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "her turn 💄",
+            "at": 0.16,
+            "text2": "MAC After Dark Kit",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "she deserves her own glam",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "her turn 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "qxab81",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mia 💋",
+              "time": "19:20",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "NYE, what are we wearing"
+                },
+                {
+                  "me": true,
+                  "text": "black, obviously"
+                },
+                {
+                  "me": false,
+                  "text": "and makeup?"
+                },
+                {
+                  "me": true,
+                  "text": "I've got the MAC After Dark tin 😏"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "party makeup in a tin",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "bestie gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Black, obviously 😏",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "y6xcoh",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Dad 👨",
+              "time": "17:05",
+              "color": "#0a84ff",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what makeup does your mum like"
+                },
+                {
+                  "me": true,
+                  "text": "MAC"
+                },
+                {
+                  "me": false,
+                  "text": "is that a shop"
+                },
+                {
+                  "me": true,
+                  "text": "it's a brand dad 😂 get her the After Dark tin"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit",
+            "at": 0.15,
+            "size": 68,
+            "text2": "Dad, this one 💄",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "mum's birthday sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Is that a shop 😂",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsformum"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "o6g8ue",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Cousin Becky 💕",
+              "time": "13:44",
+              "color": "#af52de",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "what's a nice gift for a 16th"
+                },
+                {
+                  "me": true,
+                  "text": "something MAC, every teen wants it"
+                },
+                {
+                  "me": false,
+                  "text": "a full set?"
+                },
+                {
+                  "me": true,
+                  "text": "the After Dark tin, perfect"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "her first proper MAC",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "16th birthday sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "A 16th birthday idea 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "62cgqy",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Girlfriend 💕",
+              "text": "ran out of my mascara AND my lip liner 😩",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Funny timing 💄",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit",
+            "at": 0.15,
+            "size": 68,
+            "text2": "mascara and lip liner included",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "girlfriend gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Funny timing 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "353cu6",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Sister 💗",
+              "text": "birthday dinner Saturday! dress code: glam ✨",
+              "at": 0.08,
+              "color": "#af52de"
+            },
+            "text2": "Bringing her gift 💄",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "MAC After Dark Kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the glam starter kit",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sister's birthday sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Dress code: glam ✨",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "birthdaygift"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "sn1p6r",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Treat yourself: makeup that feels like a little luxury",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. MAC After Dark Kit 💄",
+            "at": 0.15,
+            "size": 68,
+            "text2": "limited edition tin",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "A little luxury 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "treatyourself"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "7a3et0",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Gifts for the girl who keeps her makeup bag in her car",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. MAC After Dark Kit",
+            "at": 0.15,
+            "size": 68,
+            "text2": "a little tin of MAC 💄",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Makeup bag in the car 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "rpo9ck",
+        "format": "meme",
+        "meme": "Me finding out the MAC tin has lip, lash AND eye in it",
+        "deal": "After Dark Kit 💄",
+        "gift": "Her gift, sorted 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Lip, lash AND eye 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "erh00f",
+        "format": "meme",
+        "meme": "Her doing a full face of makeup for two hours just to stay in",
+        "deal": "MAC After Dark Kit 💄",
+        "gift": "Gift for her 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Full glam to stay in 💄",
+        "hashtags": [
+          "mac",
+          "makeupgiftset",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "philipsnoseeartrimmerseries3000",
@@ -23086,9 +26406,829 @@
         "until": "2027-01-31",
         "rendered": null,
         "posted": null
+      },
+      {
+        "id": "6h4zou",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "we've all been there 😂",
+            "at": 0.2,
+            "comments": {
+              "count": "5,309",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "lucy.w",
+                  "text": "how do I tell my boyfriend his nose hair is visible from space",
+                  "likes": "12.6K",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "ryan_o",
+                  "text": "you don’t. you buy him a trimmer",
+                  "likes": "7,980",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "so I did ✂️",
+            "at": 0.16,
+            "text2": "Philips Nose & Ear Trimmer",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "a little hint, wrapped nicely 😂",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "visible from space 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "spm7gy",
+        "format": "slides",
+        "style": "plain",
+        "slides": [
+          {
+            "image": "black",
+            "search": {
+              "query": "when is new year's eve 2026",
+              "answer": "New Year's Eve is Thursday 31 December. You've got **{daysTo:2026-12-31}** to sort his nose hair before the midnight kiss."
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Philips Series 3000 ✂️",
+            "at": 0.18,
+            "text2": "nose, ear and brow trimmer",
+            "at2": 0.84
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "midnight, sorted 😂",
+            "at": 0.18,
+            "text2": "link below 👇👇",
+            "at2": 0.84
+          }
+        ],
+        "caption": "before the midnight kiss 😂",
+        "until": "2026-12-30",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "newyear"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "92xy6a",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:car-dashboard.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the man who checks his nose hair in the rear-view mirror…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get him this. ✂️",
+            "at": 0.15,
+            "text2": "Philips Nose & Ear Trimmer",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "two minutes, job done",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "rear-view mirror check 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "kw22vn",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "if your dad's eyebrows have started to curl…",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "it's time ✂️",
+            "at": 0.16,
+            "text2": "Philips Series 3000",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "it does brows too",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "curly eyebrows 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "xeygu8",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "MEN OVER 30 😂",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "the ear hair arrives without warning",
+            "at": 0.16,
+            "text2": "Philips Nose & Ear Trimmer",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "the gift he'll pretend not to need",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "men over 30 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "ao6z0t",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "the novelty mug he'll never use 😴",
+            "at": 0.3,
+            "size": 56,
+            "text2": "or the trimmer he'll use every week ✂️",
+            "at2": 0.7,
+            "size2": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "this one ✂️",
+            "at": 0.16,
+            "text2": "Philips Nose & Ear Trimmer",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "him, sorted 😂",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "mug or trimmer ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "wys48p",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "psa don't give him this unless you want him in the bathroom mirror for ages 😂",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Philips Nose & Ear Trimmer ✂️",
+            "at": 0.16,
+            "text2": "ears included",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "the most useful gift on the list",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "bathroom mirror for ages 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "psw91b",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "mood:mum-kitchen.jpg",
+            "fit": "cover",
+            "dim": 0.1,
+            "text": "mums know best 😂",
+            "at": 0.2,
+            "comments": {
+              "count": "986",
+              "at": 0.45,
+              "items": [
+                {
+                  "name": "sarah.j",
+                  "text": "what's a small gift for grandad",
+                  "likes": "4,318",
+                  "color": "#e0a3a3"
+                },
+                {
+                  "name": "mike_b",
+                  "text": "a nose trimmer. honestly he'll use it",
+                  "likes": "2,845",
+                  "color": "#d9a0b5",
+                  "reply": true
+                }
+              ]
+            }
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "got him this ✂️",
+            "at": 0.16,
+            "text2": "Philips Series 3000",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "grandad approved 😂",
+            "at": 0.16,
+            "text2": "check the price in the basket 👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "grandad approved ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "5t2lo7",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:motorway-night.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the man who'd never buy this for himself…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "Get him this. 😂",
+            "at": 0.15,
+            "text2": "Philips Nose & Ear Trimmer",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "a little gift that gets used every week",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "he’d never buy it himself ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "wt75b5",
+        "format": "slides",
+        "style": "whitebox",
+        "slides": [
+          {
+            "image": "scene:2",
+            "fit": "cover",
+            "text": "if your boyfriend's beard starts in his ears…",
+            "at": 0.2,
+            "size": 56
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "he needs this ✂️",
+            "at": 0.16,
+            "text2": "Philips Series 3000 trimmer",
+            "at2": 0.86
+          },
+          {
+            "image": "scene:1",
+            "fit": "cover",
+            "text": "a gift and a hint in one 😂",
+            "at": 0.16,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "a gift and a hint 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "8tzu4c",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Mum ❤️",
+              "time": "18:10",
+              "color": "#ff9500",
+              "messages": [
+                {
+                  "me": true,
+                  "text": "what do I get dad for his birthday"
+                },
+                {
+                  "me": false,
+                  "text": "he needs a nose trimmer but don't tell him I said 😂"
+                },
+                {
+                  "me": true,
+                  "text": "ordering now"
+                },
+                {
+                  "me": false,
+                  "text": "you didn't hear it from me"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the bathroom essential he forgot",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "dad's birthday sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "You didn't hear it from me 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "j1uuld",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Girlfriend 💕",
+              "time": "23:02",
+              "color": "#ff2d55",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "I love you"
+                },
+                {
+                  "me": true,
+                  "text": "love you too"
+                },
+                {
+                  "me": false,
+                  "text": "but your nose hair tickles when you kiss me"
+                },
+                {
+                  "me": true,
+                  "text": "…order the trimmer 😂"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "for the kiss test 😂",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "boyfriend gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "The kiss test 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "j04j5k",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "black",
+            "chat": {
+              "name": "Lads ⚽",
+              "time": "12:30",
+              "color": "#34c759",
+              "messages": [
+                {
+                  "me": false,
+                  "text": "team photo Sunday"
+                },
+                {
+                  "me": true,
+                  "text": "Dave, the ears mate"
+                },
+                {
+                  "me": false,
+                  "text": "what about them"
+                },
+                {
+                  "me": true,
+                  "text": "I've ordered you a trimmer 😂"
+                }
+              ]
+            }
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Series 3000 ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the team photo saver",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "gift for your mate 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Dave, the ears 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "rc6oo5",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Wife ❤️",
+              "text": "Meeting my parents for dinner Sunday. Ears please 🙏",
+              "at": 0.08,
+              "color": "#ff2d55"
+            },
+            "text2": "Noted ✂️",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer",
+            "at": 0.15,
+            "size": 68,
+            "text2": "ears, nose and brows in minutes",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "husband gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link below 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Ears please 🙏",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "hj79wa",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.6,
+            "notify": {
+              "from": "Grandad 👴",
+              "text": "can you get me one of those nose clippers the young lads use",
+              "at": 0.08,
+              "color": "#0a84ff"
+            },
+            "text2": "On it, Grandad ✂️",
+            "at2": 0.88,
+            "size2": 66
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "Philips Nose & Ear Trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "easy to use, easy to clean",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "grandad's gift sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Grandad wants one ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "q4kqv8",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Treat yourself: grooming bits men forget they need",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Philips Nose & Ear Trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "a tiny upgrade",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Grooming bits men forget ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "treatyourself"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "eqoz7x",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "photo:2",
+            "fit": "product",
+            "photoAt": 0.6,
+            "text": "Small gifts for dad that he'll use for years",
+            "at": 0.17,
+            "size": 72
+          },
+          {
+            "image": "photo:0",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "1. Philips Series 3000 trimmer ✂️",
+            "at": 0.15,
+            "size": 68,
+            "text2": "the one he'll keep in the bathroom",
+            "at2": 0.86
+          },
+          {
+            "image": "photo:1",
+            "fit": "product",
+            "photoAt": 0.53,
+            "text": "sorted 🎁",
+            "at": 0.15,
+            "size": 68,
+            "text2": "link here 👇👇",
+            "at2": 0.86
+          }
+        ],
+        "caption": "Small gift, used for years ✂️",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "lawfhc",
+        "format": "meme",
+        "meme": "Dad finding an eyebrow hair longer than his fringe",
+        "deal": "Philips Nose & Ear Trimmer ✂️",
+        "gift": "Gift for dad 🎁",
+        "cta": "link here 👇👇",
+        "caption": "Longer than his fringe 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsfordad"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "syoaky",
+        "format": "meme",
+        "meme": "Me pretending the nose trimmer was a joke gift but he uses it every week",
+        "deal": "Philips Series 3000 ✂️",
+        "gift": "Gift for him 🎁",
+        "cta": "link here 👇👇",
+        "caption": "A joke gift he uses weekly 😂",
+        "hashtags": [
+          "philips",
+          "nosetrimmer",
+          "giftsforhim"
+        ],
+        "rendered": null,
+        "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-18T02:33:30.230Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
   },
   {
     "id": "ritualshommecollection",
@@ -23580,9 +27720,9 @@
           "carperfume",
           "giftsforhim"
         ],
+        "memeFile": "dad-happy-tears.jpg",
         "rendered": null,
-        "posted": null,
-        "memeFile": "dad-happy-tears.jpg"
+        "posted": null
       },
       {
         "id": "hog500",
@@ -23597,9 +27737,9 @@
           "carperfume",
           "giftsforhim"
         ],
+        "memeFile": "running-bags.jpg",
         "rendered": null,
-        "posted": null,
-        "memeFile": "running-bags.jpg"
+        "posted": null
       },
       {
         "id": "qnolym",
@@ -23615,9 +27755,9 @@
           "giftsforhim",
           "birthdaygift"
         ],
+        "memeFile": "running-park.jpg",
         "rendered": null,
-        "posted": null,
-        "memeFile": "running-park.jpg"
+        "posted": null
       },
       {
         "id": "v6sgb2",
@@ -24306,9 +28446,9 @@
           "bodycare",
           "giftsforher"
         ],
+        "memeFile": "gasp-phone.jpg",
         "rendered": null,
-        "posted": null,
-        "memeFile": "gasp-phone.jpg"
+        "posted": null
       },
       {
         "id": "qb0pxa",
@@ -24324,9 +28464,9 @@
           "giftsforher",
           "treatyourself"
         ],
+        "memeFile": "running-bags.jpg",
         "rendered": null,
-        "posted": null,
-        "memeFile": "running-bags.jpg"
+        "posted": null
       },
       {
         "id": "sxjbwf",
@@ -24342,9 +28482,9 @@
           "treatyourself",
           "giftsforher"
         ],
+        "memeFile": "running-park.jpg",
         "rendered": null,
-        "posted": null,
-        "memeFile": "running-park.jpg"
+        "posted": null
       },
       {
         "id": "hh5215",
