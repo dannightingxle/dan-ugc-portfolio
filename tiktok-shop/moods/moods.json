@@ -30,5 +30,21 @@
   {
     "file": "car-dashboard.jpg",
     "label": "the inside of a parked car at night, dashboard glow, rain on the windscreen, city lights blurred"
+  },
+  {
+    "file": "bathroom-shelf.jpg",
+    "label": "a tidy bathroom shelf with skincare and a candle, morning light, aesthetic and calm, no brand names"
+  },
+  {
+    "file": "gym-january.jpg",
+    "label": "an empty UK gym early on a dark January morning, rows of dumbbells, cold blue light"
+  },
+  {
+    "file": "office-desk.jpg",
+    "label": "a messy office desk at 3pm, laptop, empty coffee cups, grey winter light from the window"
+  },
+  {
+    "file": "girls-night.jpg",
+    "label": "three friends getting ready together in a bedroom mirror, fairy lights, faces turned away from camera, party outfits"
   }
 ]
