@@ -258,6 +258,8 @@ async function coverDays(days, { dry = false } = {}) {
     return seen;
   };
   let stopped = "";
+  let waitingAdded = 0; // scheduled this run but maybe not in the list yet
+  const full = new Set(); // days held back only by TikTok's queue limit
   try {
     Object.assign(counts, await look());
     console.log(`On TikTok: ${days.map((d) => `${d}: ${counts[d] ?? 0} of ${per}`).join(", ")}`);
@@ -277,6 +279,15 @@ async function coverDays(days, { dry = false } = {}) {
         why[day] = "there's no time left in the day";
         continue;
       }
+      // TikTok holds at most ~50 scheduled posts at once and quietly refuses the 51st (21 Dec 2026: 30 for the day + 20 for
+      // tomorrow, then "didn't confirm"). Schedule only what fits; the hourly cover adds the rest once today's start going out.
+      const room = (config().maxWaiting ?? 49) - posts.filter((p) => p.scheduled).length - waitingAdded;
+      if (room <= 0) {
+        why[day] = "TikTok's queue of waiting posts is full; the rest go on from 16:00 as today's posts go out";
+        full.add(day);
+        continue;
+      }
+      times.splice(room);
       const skip = new Set(Object.keys(tripped).filter((id) => tripped[id] >= 2));
       const picks = pickSets(products(), times.length, day, skip);
       if (picks.length < times.length && !filled && !dry) {
@@ -309,6 +320,7 @@ async function coverDays(days, { dry = false } = {}) {
       const { done, gone, error, failed } = await scheduleItems(items, { go: true });
       console.log(`Scheduled ${done} of ${items.length}.`);
       const atLeast = (counts[day] ?? 0) + done;
+      waitingAdded += done;
       if (done) problems = 0;
       if (error) {
         problems++;
@@ -322,13 +334,16 @@ async function coverDays(days, { dry = false } = {}) {
       // A post can take a moment to show in the list: never count fewer than we just scheduled.
       Object.assign(counts, await look());
       counts[day] = Math.max(counts[day] ?? 0, atLeast);
+      waitingAdded = 0;
     }
   } catch (e) {
     stopped = e.message;
     console.error(`Stopped: ${e.message}`);
   }
-  const short = days.filter((d) => (counts[d] ?? 0) < per);
+  // A day held back only by TikTok's queue limit isn't a problem yet: it fills from 16:00. Today short is always one.
+  const short = days.filter((d) => (counts[d] ?? 0) < per && !(full.has(d) && d !== days[0] && !stopped));
   if (dry) return;
+  if (!short.length && full.size) return notify(`${days.map((d) => `${d.slice(8)}/${d.slice(5, 7)}: ${counts[d] ?? 0}`).join(", ")} posts scheduled; the rest of tomorrow's go on from 16:00 (TikTok's queue is full).`);
   if (!short.length) return notify(`${days.map((d) => `${d.slice(8)}/${d.slice(5, 7)}: ${counts[d]}`).join(", ")} posts scheduled.`);
   const told = readOut("cover.json", {});
   const key = `${short.join("+")}${NEEDS_DAN.test(stopped) ? " login" : ""}`;
@@ -681,7 +696,8 @@ const commands = {
     if (!per) return console.log("perDay is 0 (paused) - nothing to do.");
     const now = ukParts(Date.now());
     // In the day only today matters, so the tool's Chrome doesn't pop up while Dan's using the Mac for posts that can wait.
-    const late = now.time >= "20:00" || now.time < "06:00";
+    // From 16:00 tomorrow too: by then most of today's posts are out, so TikTok has room to hold tomorrow's (see maxWaiting).
+    const late = now.time >= "16:00" || now.time < "06:00";
     const days = late || opts.tomorrow ? [now.day, nextDay(now.day)] : [now.day];
     await sendKept();
     const seen = readOut("cover.json", {}).counts ?? {};
