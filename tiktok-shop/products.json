@@ -3759,7 +3759,12 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-21T02:34:12.523Z",
+    "scenes": [
+      "assets/myprotein-krispy-kreme-whey/scene-1.jpg",
+      "assets/myprotein-krispy-kreme-whey/scene-2.jpg",
+      "assets/myprotein-krispy-kreme-whey/scene-3.jpg"
+    ]
   },
   {
     "id": "neutonic-focus-pouches",
@@ -20339,7 +20344,12 @@
       }
     ],
     "wasPrice": "",
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-21T02:34:12.523Z",
+    "scenes": [
+      "assets/philips-oneblade-360-face/scene-1.jpg",
+      "assets/philips-oneblade-360-face/scene-2.jpg",
+      "assets/philips-oneblade-360-face/scene-3.jpg"
+    ]
   },
   {
     "id": "babyliss-curl-creator",
@@ -22595,7 +22605,11 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-21T02:34:12.523Z",
+    "scenes": [
+      "assets/babyliss-curl-creator/scene-1.jpg",
+      "assets/babyliss-curl-creator/scene-2.jpg"
+    ]
   },
   {
     "id": "babyliss-big-hair",
@@ -25424,7 +25438,12 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-21T02:34:12.523Z",
+    "scenes": [
+      "assets/maclimitededitionafterdarkkitgiftsetwort/scene-1.jpg",
+      "assets/maclimitededitionafterdarkkitgiftsetwort/scene-2.jpg",
+      "assets/maclimitededitionafterdarkkitgiftsetwort/scene-3.jpg"
+    ]
   },
   {
     "id": "philipsnoseeartrimmerseries3000",
@@ -27228,7 +27247,12 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-21T02:34:12.523Z",
+    "scenes": [
+      "assets/philipsnoseeartrimmerseries3000/scene-1.jpg",
+      "assets/philipsnoseeartrimmerseries3000/scene-2.jpg",
+      "assets/philipsnoseeartrimmerseries3000/scene-3.jpg"
+    ]
   },
   {
     "id": "ritualshommecollection",
@@ -27954,6 +27978,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/ritualshommecollection/scene-1.jpg",
+      "assets/ritualshommecollection/scene-2.jpg",
+      "assets/ritualshommecollection/scene-3.jpg"
     ]
   },
   {
@@ -28675,6 +28704,9 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/viralglycolicacidexfoliatingbodystick/scene-1.jpg"
     ]
   },
   {
@@ -28872,6 +28904,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/tedbakerlipglosscompactmirrorgiftsetforh/scene-1.jpg",
+      "assets/tedbakerlipglosscompactmirrorgiftsetforh/scene-2.jpg",
+      "assets/tedbakerlipglosscompactmirrorgiftsetforh/scene-3.jpg"
     ]
   },
   {
@@ -29086,6 +29123,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/crystalxlprotectyourpoutlipconditionerpr/scene-1.jpg",
+      "assets/crystalxlprotectyourpoutlipconditionerpr/scene-2.jpg",
+      "assets/crystalxlprotectyourpoutlipconditionerpr/scene-3.jpg"
     ]
   },
   {
@@ -29282,6 +29324,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/philipsmultigroomerseries3000/scene-1.jpg",
+      "assets/philipsmultigroomerseries3000/scene-2.jpg",
+      "assets/philipsmultigroomerseries3000/scene-3.jpg"
     ]
   },
   {
@@ -29496,6 +29543,10 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/benefitbadgalpartyco/scene-1.jpg",
+      "assets/benefitbadgalpartyco/scene-2.jpg"
     ]
   },
   {
@@ -29692,6 +29743,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/maclimitededitionindustryiconslipcombogi/scene-1.jpg",
+      "assets/maclimitededitionindustryiconslipcombogi/scene-2.jpg",
+      "assets/maclimitededitionindustryiconslipcombogi/scene-3.jpg"
     ]
   },
   {
@@ -29914,6 +29970,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/6stepfacebodyfullglowroutine/scene-1.jpg",
+      "assets/6stepfacebodyfullglowroutine/scene-2.jpg",
+      "assets/6stepfacebodyfullglowroutine/scene-3.jpg"
     ]
   },
   {
@@ -30101,6 +30162,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/drrejuallpdrnlipserumstockingfillersetli/scene-1.jpg",
+      "assets/drrejuallpdrnlipserumstockingfillersetli/scene-2.jpg",
+      "assets/drrejuallpdrnlipserumstockingfillersetli/scene-3.jpg"
     ]
   },
   {
@@ -30282,6 +30348,11 @@
         "rendered": null,
         "posted": null
       }
+    ],
+    "scenes": [
+      "assets/benefittheporefessionalpour/scene-1.jpg",
+      "assets/benefittheporefessionalpour/scene-2.jpg",
+      "assets/benefittheporefessionalpour/scene-3.jpg"
     ]
   }
 ]
