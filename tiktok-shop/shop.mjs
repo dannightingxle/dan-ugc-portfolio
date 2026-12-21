@@ -1032,7 +1032,7 @@ const commands = {
     const p = all.find((x) => x.id === args[0]);
     if (!p) throw new Error(`No product "${args[0]}". Try: list${ACCOUNT_FLAG}`);
     if (!p.photos?.length) throw new Error(`${p.id} has no photos to start from.`);
-    const mode = opts.mode ?? "image-to-image";
+    const mode = opts.mode ?? "edit"; // Wivy's name for photo-in, photo-out on nano-banana
     const props = await schemaOf(mode);
     const field = ["image_ids", "image_id", "first_image_id", "reference_image_ids"].find((f) => props.includes(`"${f}"`)) ?? "image_ids";
     const settings = opts.setting
