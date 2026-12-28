@@ -106,7 +106,12 @@ export async function whoIsLoggedIn(page) {
 
 /** Stop unless the logged-in account is the one in config.json. */
 export async function checkAccount(page, want) {
-  const who = await whoIsLoggedIn(page);
+  // TikTok's account check sometimes comes back empty for a moment (28 Dec: it stopped a night run while logged in).
+  let who = "";
+  for (let i = 0; i < 3 && !who; i++) {
+    if (i) await pause(5000);
+    who = await whoIsLoggedIn(page);
+  }
   if (!want) throw new Error('Set "handle" in tiktok-shop/config.json first.');
   if (!who) throw new Error("Couldn't tell which TikTok account is logged in (or none is) - run: node tiktok-shop/shop.mjs login");
   if (who !== want.toLowerCase()) throw new Error(`Logged in as @${who}, not @${want}. Nothing was posted. Run login and switch accounts in that window.`);

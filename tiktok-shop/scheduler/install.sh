@@ -1,9 +1,9 @@
 #!/bin/zsh
 # Sets up the Mac's scheduler (launchd) for the TikTok Shop tool:
-#   - every night at 02:30:   node tiktok-shop/shop.mjs nightly  (prices, slides, that day's plan, schedules it -
+#   - every night at 02:00:   node tiktok-shop/shop.mjs nightly  (prices, slides, schedules that day's posts -
 #                             overnight so the tool's Chrome isn't popping up while Dan's using the Mac)
-#   - 06:10 to 22:10, hourly: node tiktok-shop/shop.mjs cover  (tops today up to perDay if the night run was short; from 20:00 tomorrow
-#                             too. Does nothing, and doesn't open Chrome, when the days are full)
+#   - 03:10 to 06:10, hourly: node tiktok-shop/shop.mjs cover  (retries if the night run was short; emails at 06:10 if still
+#                             short. Does nothing, and doesn't open Chrome, when the day is full. Nothing runs in the day.)
 #   - Monday at 07:45:        node tiktok-shop/shop.mjs report --email
 #   - 09:05, 11:05, 13:35, 16:05, 18:35, 20:35: node tiktok-shop/shop.mjs flash --go  (price posts, only on config.json flash.days; does nothing otherwise)
 # If the Mac is asleep at those times, macOS runs the job when it wakes.
@@ -19,7 +19,7 @@ if [ -n "$ACCOUNT" ]; then
   NIGHT_H=4; NIGHT_M=0; REPORT_M=55; FLASH=(9:15 11:15 13:45 16:15 18:45 20:45)
 else
   PREFIX="uk.dansdailydeals"; FLAG=""; LOGS="$SHOP/out/logs"
-  NIGHT_H=2; NIGHT_M=30; REPORT_M=45; FLASH=(9:05 11:05 13:35 16:05 18:35 20:35)
+  NIGHT_H=2; NIGHT_M=0; REPORT_M=45; FLASH=(9:05 11:05 13:35 16:05 18:35 20:35)
 fi
 REPO="$(cd "$SHOP/.." && pwd)"
 NODE="$(command -v node)"
@@ -50,7 +50,7 @@ PLIST
 
 plist $PREFIX.nightly "nightly" "<dict><key>Hour</key><integer>$NIGHT_H</integer><key>Minute</key><integer>$NIGHT_M</integer></dict>"
 COVER_XML="<array>"
-for h in {6..22}; do COVER_XML+="<dict><key>Hour</key><integer>$h</integer><key>Minute</key><integer>10</integer></dict>"; done
+for h in {3..6}; do COVER_XML+="<dict><key>Hour</key><integer>$h</integer><key>Minute</key><integer>10</integer></dict>"; done
 COVER_XML+="</array>"
 plist $PREFIX.cover "cover" "$COVER_XML"
 plist $PREFIX.report "report --email" "<dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>7</integer><key>Minute</key><integer>$REPORT_M</integer></dict>"

@@ -7,7 +7,7 @@ Affiliate slideshows for TikTok Shop UK, made in bulk from code. Separate from C
 - **render** - draws each set as 1080x1920 slides in TikTok Sans (white text, black outline), with the price circled, a slightly different crop per set, and writes a zip, `captions.txt` and a preview sheet.
 - **results** - our own account's posts by product, with what to do next (make more / keep going / drop).
 
-- **post / nightly** - schedules the posts through TikTok Studio in Chrome on Dan's Mac, every night at 02:30 for that day, with a weekly report by email (see below).
+- **post / nightly** - schedules the posts through TikTok Studio in Chrome on Dan's Mac, every night at 02:00 for that day, with a weekly report by email (see below).
 
 ## How we work it (Dan + Claude)
 
@@ -72,15 +72,17 @@ Screenshots of every step are saved in `out/browser/`. If TikTok asks for a veri
 
 `tiktok-shop/scheduler/install.sh` (run once on the Mac, from `~/dansdailydeals`) adds these jobs to macOS's scheduler:
 
-- **Every night at 02:30 - `nightly`**: hides old price posts, then makes sure **today and tomorrow** each have `perDay` posts (normally today was done the night before, so it schedules tomorrow). Being a day ahead means one bad night costs nothing. Overnight, so the tool's Chrome doesn't pop up while Dan's using the Mac. When fewer than two days of sets are left it says so.
-- **Hourly, 06:10-22:10 - `cover`**: the safety net. If today is short of `perDay` (from 16:00, tomorrow too) it schedules what's missing in the time left. When the days are full it does nothing and doesn't open Chrome. `cover --dry` shows what it would do; `--check` counts on TikTok even if the last count was full; `--tomorrow` includes tomorrow at any hour.
+- **Every night at 02:00 - `nightly`**: hides old price posts, then schedules **today's** `perDay` posts (they go out 12:00-23:30). Nothing runs in the day, so the tool's Chrome never pops up while Dan's using the Mac (Dan, 28 Dec). When fewer than two days of sets are left it says so.
+- **Hourly, 03:10-06:10 - `cover`**: the safety net, at night only. If today is short of `perDay` it schedules what's missing. The early tries are quiet; the 06:10 one emails if the day is still short (then a catch-up has to be run by hand: `cover`). When the day is full it does nothing and doesn't open Chrome. `cover --dry` shows what it would do; `--check` counts on TikTok even if the last count was full; `--tomorrow` includes tomorrow.
+- **Trade-off:** if the Mac is off or asleep all night, that day is short until someone runs `cover`. Keep it plugged in.
 - **Sale days, 09:05 / 11:05 / 13:35 / 16:05 / 18:35 / 20:35 - `flash --go`**: one live price post each, only on `flash.days` (see the price lane below). Other days it does nothing.
 - **Monday 07:45 - `report --email`**: posts per day against the target (short days marked), the last 7 days by product and format, top and weakest posts, and what to do next. If Apify can't be used, the numbers come from TikTok Studio. Saved to `out/reports/`. Then open Claude and say "Monday review".
 
 How `nightly` and `cover` keep a day full:
 - They count the day on TikTok Studio's own Posts list, not from our records. A post that went through just as a run died is spotted and marked posted, so nothing goes out twice.
-- A problem on one post (a button that didn't load) no longer ends the night: it counts again and carries on, leaves out a set that fails twice, and stops only after three problems in a row with nothing scheduled in between, or a login problem. The next hourly `cover` tries again.
-- TikTok holds about 50 scheduled posts at most and quietly refuses more (`maxWaiting`, 49). So at night only about 20 of tomorrow's fit next to today's 30, and `cover` adds the rest from 16:00, once today's are going out. That isn't emailed; a day still short when it starts is.
+- A problem on one post (a button that didn't load) no longer ends the night: it counts again and carries on, leaves out a set that fails twice, and stops only after three problems in a row with nothing scheduled in between, or a login problem. The next night `cover` try carries on.
+- TikTok holds about 50 scheduled posts at most and quietly refuses more (`maxWaiting`, 49). That's why the night run schedules today, not tomorrow: at 02:00 yesterday's are all out, so today's 30 fit.
+- Sounds (`config.json` sounds) are searches, not song titles, so the top result is always something; a post with no match goes up without a sound instead of failing. The Christmas songs came out on 28 Dec.
 - They keep the Mac awake while they run. On 15 and 16 Dec 2026 it was on battery, kept falling asleep mid-run, and the days got 1 and 0 posts. With the lid shut on battery it sleeps anyway: `cover` catches up once it's awake. Leave it plugged in overnight.
 - If the sets run out they write simple meme sets to fill the gap and commit them. From Boxing Day, sets that mention Christmas are used last.
 - A day that's still short is emailed, once, with the reason. If the email can't be sent (Apify's monthly limit), it's kept in `out/unsent.json` and sent later, with a Mac notification meanwhile.

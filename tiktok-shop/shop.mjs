@@ -233,7 +233,7 @@ async function scheduleItems(plan, { go }) {
 /** Get each of these days up to perDay posts. TikTok's own list says how many a day has, so a run that died halfway is
     picked up where it stopped and nothing goes out twice. After a problem it looks again and carries on; three problems
     in a row with nothing scheduled in between stop it, and the next hourly `cover` tries again. Days still short are emailed, once. */
-async function coverDays(days, { dry = false } = {}) {
+async function coverDays(days, { dry = false, alert = true } = {}) {
   const { studioPosts } = await import("./lib/studio.mjs");
   const { captionOf } = await import("./lib/render.mjs");
   const per = config().perDay;
@@ -340,11 +340,14 @@ async function coverDays(days, { dry = false } = {}) {
     stopped = e.message;
     console.error(`Stopped: ${e.message}`);
   }
-  // A day held back only by TikTok's queue limit isn't a problem yet: it fills from 16:00. Today short is always one.
+  // A day held back only by TikTok's queue limit isn't a problem yet: it fills the next night. Today short is always one.
   const short = days.filter((d) => (counts[d] ?? 0) < per && !(full.has(d) && d !== days[0] && !stopped));
   if (dry) return;
-  if (!short.length && full.size) return notify(`${days.map((d) => `${d.slice(8)}/${d.slice(5, 7)}: ${counts[d] ?? 0}`).join(", ")} posts scheduled; the rest of tomorrow's go on from 16:00 (TikTok's queue is full).`);
+  if (!short.length && full.size) return notify(`${days.map((d) => `${d.slice(8)}/${d.slice(5, 7)}: ${counts[d] ?? 0}`).join(", ")} posts scheduled; the rest of tomorrow's go on next night (TikTok's queue is full).`);
   if (!short.length) return notify(`${days.map((d) => `${d.slice(8)}/${d.slice(5, 7)}: ${counts[d]}`).join(", ")} posts scheduled.`);
+  process.exitCode = 1;
+  // The early night tries stay quiet: a later one may still fill the day. Only the last one (06:10) or a manual run emails.
+  if (!alert) return console.log(`Short: ${short.map((d) => `${d} ${counts[d] ?? 0} of ${per}`).join(", ")} - the next night try carries on.`);
   const told = readOut("cover.json", {});
   const key = `${short.join("+")}${NEEDS_DAN.test(stopped) ? " login" : ""}`;
   if (told.alerted !== key) {
@@ -358,7 +361,7 @@ async function coverDays(days, { dry = false } = {}) {
       "",
       login
         ? "TikTok needs you to log in: open the tool's Chrome window on the Mac and log in as the shop account. It carries on by itself within the hour."
-        : "It tries again every hour by itself while the Mac is awake. If TikTok is showing a verification in the tool's Chrome window, do that and it carries on.",
+        : "The night tries (02:00 to 06:10) couldn't fill it, and nothing runs in the day so the Mac isn't interrupted. To fill it now, ask Claude in the TikTok Shop project to run the catch-up (or run: node tiktok-shop/shop.mjs cover). If TikTok is showing a verification in the tool's Chrome window, do that first.",
     ].join("\n");
     notify(`Short of posts: ${lines.join("; ")}`);
     await sendEmail(`TikTok Shop: short of posts (${lines[0]})`, text);
@@ -674,7 +677,9 @@ const commands = {
       if (!config().perDay) return console.log("perDay is 0 (paused) - nothing to schedule.");
       // Today, if it's short, then tomorrow: a day's posts are always in TikTok the night before, so one bad night costs nothing.
       const today = ukParts(Date.now()).day;
-      await coverDays([today, nextDay(today)]);
+      // Today only: its posts go out 12:00-23:30 and nothing is queued at 02:00, so all 30 fit under TikTok's ~50 limit.
+      // The 03:10-06:10 cover runs retry if this falls short; nothing runs in the day (Dan, 28 Dec).
+      await coverDays([today], { alert: false });
       const left = pickSets(products(), Infinity, nextDay(today)).length;
       if (left < config().perDay * 2) {
         const msg = `Running low on posts: ${left} unposted sets left after tomorrow. The 01:00 top-up should write more; if this email comes two nights running, open Claude and ask for more sets.`;
@@ -695,10 +700,10 @@ const commands = {
     const per = config().perDay;
     if (!per) return console.log("perDay is 0 (paused) - nothing to do.");
     const now = ukParts(Date.now());
-    // In the day only today matters, so the tool's Chrome doesn't pop up while Dan's using the Mac for posts that can wait.
-    // From 16:00 tomorrow too: by then most of today's posts are out, so TikTok has room to hold tomorrow's (see maxWaiting).
-    const late = now.time >= "16:00" || now.time < "06:00";
-    const days = late || opts.tomorrow ? [now.day, nextDay(now.day)] : [now.day];
+    // Runs at night only (03:10-06:10), as retries after the 02:00 nightly; today only. --tomorrow adds tomorrow by hand.
+    const days = opts.tomorrow ? [now.day, nextDay(now.day)] : [now.day];
+    // The early tries stay quiet; the 06:10 one (the last) and any run by hand email if the day is still short.
+    const alert = now.time >= "06:00" || now.time < "02:00";
     await sendKept();
     const seen = readOut("cover.json", {}).counts ?? {};
     if (!opts.check && days.every((d) => (seen[d] ?? 0) >= per)) return console.log(`${days.map((d) => `${d}: ${seen[d]}`).join(", ")} - all there.`);
@@ -706,7 +711,7 @@ const commands = {
     if (!letGo) return console.log("Another posting run is going - leaving it to that one.");
     keepAwake();
     try {
-      await coverDays(days, { dry: Boolean(opts.dry) });
+      await coverDays(days, { dry: Boolean(opts.dry), alert });
     } finally {
       letGo();
     }

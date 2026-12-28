@@ -186,10 +186,16 @@ export async function postSet(product, set, { schedule, go = false } = {}) {
       await page.keyboard.press("Enter");
       await pause(4000);
       const use = page.getByRole("button", { name: "Use", exact: true });
-      if (!(await use.count())) throw new Error(`No sound found for "${sound}".`);
-      await use.first().click();
-      await pause(3000);
-      await step("3-sound");
+      if (await use.count()) {
+        await use.first().click();
+        await pause(3000);
+        await step("3-sound");
+      } else {
+        // No match: go up without a sound rather than lose the post.
+        console.log(`(No sound found for "${sound}" - ${set.id} goes up without one.)`);
+        await page.keyboard.press("Escape").catch(() => {});
+        await pause(1000);
+      }
     }
 
     // 4. The product, from the showcase by its ID; its price there must match the slides.
