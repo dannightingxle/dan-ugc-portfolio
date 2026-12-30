@@ -983,7 +983,9 @@ const commands = {
     const bar = winnerBar(posts);
     const all = products();
     const drop = [];
-    for (const p of all.filter((x) => x.status !== "dropped" && x.status !== "winner")) {
+    // Products that make sales (`earner`) are never dropped for low views: views aren't sales (29 Dec 2026: the two
+    // products earning ~£7 a day were dropped and posting stopped).
+    for (const p of all.filter((x) => x.status !== "dropped" && x.status !== "winner" && !x.earner)) {
       const mine = postsFor(p, posts);
       if (mine.length < need) continue;
       const first = Math.min(...mine.map((x) => Date.parse(x.postedAt)));
@@ -994,6 +996,15 @@ const commands = {
     }
     console.log(`From data/results/${files.at(-1)}. Winner bar ${k(bar)} views; ${need}+ posts over 2+ days with nothing over it -> drop.`);
     for (const d of drop) console.log(`  drop ${pad(d.p.id, 34)}${d.posts} posts, best ${k(d.best)}`);
+    if (!drop.length) return console.log("Nothing to drop.");
+    // Never drop the last products we can post: keep at least 3 postable (in the showcase, in stock) after the drop.
+    const postable = (x) => x.status !== "dropped" && x.inShowcase === true && !x.soldOut;
+    const left = all.filter(postable).length;
+    while (drop.length && left - drop.filter((d) => postable(d.p)).length < 3) {
+      const keep = drop.findLast((d) => postable(d.p)) ?? drop.at(-1);
+      drop.splice(drop.indexOf(keep), 1);
+      console.log(`  keeping ${keep.p.id}: dropping it would leave fewer than 3 products to post`);
+    }
     if (!drop.length) return console.log("Nothing to drop.");
     if (!opts.go) return console.log(`\n${drop.length} to drop. Run again with --go to mark them dropped in products.json.`);
     for (const d of drop) {

@@ -416,8 +416,8 @@
       "krispykreme"
     ],
     "commission": 10,
-    "status": "dropped",
-    "notes": "2 Dec: £24.49-£31.49 (no discount showing now). 20g protein, 2.8g sugar per serving (listing). 4.9k sold, 3.0 stars - don't claim it tastes amazing. @lztzy's Myprotein x Krispy Kreme video did 1.8M.; dropped 2026-12-29: 94 posts, best 546",
+    "status": "testing",
+    "notes": "2 Dec: £24.49-£31.49 (no discount showing now). 20g protein, 2.8g sugar per serving (listing). 4.9k sold, 3.0 stars - don't claim it tastes amazing. @lztzy's Myprotein x Krispy Kreme video did 1.8M.; dropped 2026-12-29: 94 posts, best 546; 30 Dec: back in as an earner - the only products posted 22-28 Dec, which earned £24 in commission; dropped 29 Dec for low views by mistake",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -9845,7 +9845,9 @@
     "scenes": [
       "assets/myprotein-krispy-kreme-whey/scene-1.jpg",
       "assets/myprotein-krispy-kreme-whey/scene-2.jpg"
-    ]
+    ],
+    "earner": true,
+    "weight": 3
   },
   {
     "id": "neutonic-focus-pouches",
@@ -9860,8 +9862,8 @@
       "focuspouches"
     ],
     "commission": 16,
-    "status": "dropped",
-    "notes": "30 Nov: £35.09 for 5 packs (Black Friday listing). Per pouch: 125mg Cognizin, 50mg natural caffeine, B vitamins. Nicotine-free. 12.6k sold, 4.3 stars. No 'was' price - don't claim a discount. Don't make health claims beyond the listing's ('supports focus').; dropped 2026-12-21: 14 posts, best 929",
+    "status": "testing",
+    "notes": "30 Nov: £35.09 for 5 packs (Black Friday listing). Per pouch: 125mg Cognizin, 50mg natural caffeine, B vitamins. Nicotine-free. 12.6k sold, 4.3 stars. No 'was' price - don't claim a discount. Don't make health claims beyond the listing's ('supports focus').; dropped 2026-12-21: 14 posts, best 929; 30 Dec: back in - posted on the Dec 9-14 days that earned £2-10 a day (which product sold not yet confirmed)",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -12572,7 +12574,9 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z",
+    "earner": true,
+    "weight": 1
   },
   {
     "id": "azzaro-most-wanted",
@@ -12789,8 +12793,8 @@
       "ps5"
     ],
     "commission": 10,
-    "status": "dropped",
-    "notes": "2 Dec: £6.68, was £13.62 (51% off). Clip-on power bank for PS5/DualSense controllers; seller says 6660mAh, ~18 hours. 20.7k sold, 4.7 stars. 1,530 sold yesterday (+65%). Not an official Sony product - never say it is.; dropped 2026-12-29: 75 posts, best 460",
+    "status": "testing",
+    "notes": "2 Dec: £6.68, was £13.62 (51% off). Clip-on power bank for PS5/DualSense controllers; seller says 6660mAh, ~18 hours. 20.7k sold, 4.7 stars. 1,530 sold yesterday (+65%). Not an official Sony product - never say it is.; dropped 2026-12-29: 75 posts, best 460; 30 Dec: back in as an earner - the only products posted 22-28 Dec, which earned £24 in commission; dropped 29 Dec for low views by mistake",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -21583,7 +21587,9 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-28T18:53:09.062Z"
+    "priceCheckedAt": "2026-12-28T18:53:09.062Z",
+    "earner": true,
+    "weight": 3
   },
   {
     "id": "what-a-treat-gift-set",
@@ -32041,7 +32047,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-28T18:53:09.062Z"
+    "priceCheckedAt": "2026-12-29T02:03:55.104Z"
   },
   {
     "id": "medicube-pdrn-gel-mask",
@@ -32055,8 +32061,8 @@
       "medicube"
     ],
     "commission": 12,
-    "status": "dropped",
-    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£907k sales in 30 days, 66k sold (+102%), 333k sold all time, 4.8 from 9.8k ratings, 12%. 4 overnight gel masks that go clear. ~£13.; dropped 2026-12-21: 23 posts, best 926",
+    "status": "testing",
+    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£907k sales in 30 days, 66k sold (+102%), 333k sold all time, 4.8 from 9.8k ratings, 12%. 4 overnight gel masks that go clear. ~£13.; dropped 2026-12-21: 23 posts, best 926; 30 Dec: back in - posted on the Dec 9-14 days that earned £2-10 a day (which product sold not yet confirmed)",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -34064,7 +34070,9 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z",
+    "earner": true,
+    "weight": 1
   },
   {
     "id": "medicube-gua-sha-neck-cream",
@@ -34078,8 +34086,8 @@
       "medicube"
     ],
     "commission": 13,
-    "status": "dropped",
-    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£1m sales in 30 days, 45k sold (+46%), 90k sold all time, 4.7 from 2k ratings, 13%. Neck cream with a twist-on metal gua sha head. ~£22. Good for mums/'gift for mum'.; dropped 2026-12-21: 23 posts, best 926",
+    "status": "testing",
+    "notes": "7 Dec: in-stock medicube while the PDRN kit is sold out. Finder: ~£1m sales in 30 days, 45k sold (+46%), 90k sold all time, 4.7 from 2k ratings, 13%. Neck cream with a twist-on metal gua sha head. ~£22. Good for mums/'gift for mum'.; dropped 2026-12-21: 23 posts, best 926; 30 Dec: back in - posted on the Dec 9-14 days that earned £2-10 a day (which product sold not yet confirmed)",
     "screenshot": null,
     "priceSpot": null,
     "priceBar": null,
@@ -36093,7 +36101,9 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z"
+    "priceCheckedAt": "2026-12-20T21:59:43.890Z",
+    "earner": true,
+    "weight": 1
   },
   {
     "id": "philips-oneblade-360-face",

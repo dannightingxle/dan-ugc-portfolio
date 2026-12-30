@@ -69,7 +69,8 @@ export const expired = (set, date) => {
 const sceneHook = (st) => Boolean(st.style) || (st.slides ?? []).some((x) => x.style || x.comments || x.search || String(x.image ?? "").startsWith("mood") || String(x.image ?? "").startsWith("scene"));
 const rank = (st) => (st.variantOf ? 0 : sceneHook(st) ? 1 : 2);
 
-/** The next `n` unposted sets for a day, round-robin across products we can post, products with remakes first. Sets out
+/** The next `n` unposted sets for a day, round-robin across products we can post (a product's `weight` = sets per round),
+    products with remakes first. Sets out
     of their dates are left out; from Boxing Day, sets that mention Christmas go last: only if there's nothing else.
     `skip` holds set ids not to use. */
 export function pickSets(products, n, day, skip = new Set()) {
@@ -79,7 +80,9 @@ export function pickSets(products, n, day, skip = new Set()) {
       .map((p) => ({ p, sets: (p.sets ?? []).filter((s) => !s.posted && s.lane !== "flash" && !skip.has(s.id) && !expired(s, day) && want(s)).sort((a, b) => rank(a) - rank(b)) }))
       .sort((a, b) => Number(!a.sets[0]?.variantOf) - Number(!b.sets[0]?.variantOf));
     const out = [];
-    while (queues.some((q) => q.sets.length)) for (const q of queues) if (q.sets.length) out.push({ product: q.p.id, set: q.sets.shift().id });
+    // A product with `weight` (the ones that make sales) gets that many sets per round instead of one.
+    while (queues.some((q) => q.sets.length))
+      for (const q of queues) for (let i = 0; i < Math.max(1, Number(q.p.weight) || 1) && q.sets.length; i++) out.push({ product: q.p.id, set: q.sets.shift().id });
     return out;
   };
   const picks = afterChristmas(day) ? [...rounds((s) => !isSeasonal(s)), ...rounds(isSeasonal)] : rounds(() => true);
