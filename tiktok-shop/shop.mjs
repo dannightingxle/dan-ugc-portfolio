@@ -729,7 +729,8 @@ const commands = {
       p.soldOut = !!row && /\bUnavailable\b/i.test(row.text);
       p.inShowcase = !!row && !p.soldOut;
       if (!row) {
-        console.log(`${pad(p.id, 32)}NOT in the showcase - add it in the TikTok app`);
+        // www.tiktok.com/view/product/<id> is in TikTok's app-link list, so on a phone it opens the product in the app.
+        console.log(`${pad(p.id, 32)}NOT in the showcase - add it in the TikTok app: https://www.tiktok.com/view/product/${/\/pdp\/(\d+)/.exec(p.url)[1]}?region=GB`);
         continue;
       }
       if (p.soldOut) {
