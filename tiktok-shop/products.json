@@ -408,7 +408,7 @@
     "brand": "Myprotein",
     "name": "Impact Whey Krispy Kreme Original Glazed",
     "url": "https://shop.tiktok.com/gb/pdp/1729945229754145527",
-    "price": "£21.59",
+    "price": "£22.79",
     "wasPrice": "£24.49",
     "forWho": "him",
     "hashtags": [
@@ -9841,7 +9841,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-28T18:53:09.062Z",
+    "priceCheckedAt": "2026-12-30T17:20:04.608Z",
     "scenes": [
       "assets/myprotein-krispy-kreme-whey/scene-1.jpg",
       "assets/myprotein-krispy-kreme-whey/scene-2.jpg"
@@ -9854,7 +9854,7 @@
     "brand": "Neutonic",
     "name": "Focus Pouches 5 Pack",
     "url": "https://shop.tiktok.com/gb/pdp/1729865248133847966",
-    "price": "£20.65",
+    "price": "£21.10",
     "wasPrice": "",
     "forWho": "anyone with a desk job",
     "hashtags": [
@@ -12574,7 +12574,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z",
+    "priceCheckedAt": "2026-12-30T17:20:04.608Z",
     "earner": true,
     "weight": 1
   },
@@ -21587,7 +21587,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-28T18:53:09.062Z",
+    "priceCheckedAt": "2026-12-30T17:20:04.608Z",
     "earner": true,
     "weight": 3
   },
@@ -34070,7 +34070,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z",
+    "priceCheckedAt": "2026-12-30T17:20:04.608Z",
     "earner": true,
     "weight": 1
   },
@@ -36101,7 +36101,7 @@
         "posted": null
       }
     ],
-    "priceCheckedAt": "2026-12-20T21:59:43.890Z",
+    "priceCheckedAt": "2026-12-30T17:20:04.608Z",
     "earner": true,
     "weight": 1
   },
@@ -48312,6 +48312,392 @@
     ],
     "scenes": [
       "assets/benefittheporefessionalpour/scene-1.jpg"
+    ]
+  },
+  {
+    "id": "maccelebritynudeslipvault",
+    "brand": "MAC",
+    "name": "Celebrity Nudes Lip Vault Gift Set",
+    "url": "https://shop.tiktok.com/gb/pdp/1729923790701238593",
+    "price": "",
+    "wasPrice": "",
+    "forWho": "her",
+    "hashtags": [
+      "mac",
+      "lipstick"
+    ],
+    "commission": 14,
+    "status": "testing",
+    "notes": "30 Dec: 3 MAC lipsticks, a liquid lip and a lip pencil in a pink velvet bag. Finder: 165 sold in 7 days, 14%. Listing says Worth £109: never say worth or any price (badge cropped off photo-1).",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/maccelebritynudeslipvault/photo-1.jpg"
+    ],
+    "scenes": [
+      "assets/maccelebritynudeslipvault/scene-1.jpg",
+      "assets/maccelebritynudeslipvault/scene-2.jpg",
+      "assets/maccelebritynudeslipvault/scene-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "wclj36",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:girls-night.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the girl whose bag is 90% lipstick…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "Get her this. 💄",
+            "at": 0.15,
+            "text2": "MAC Celebrity Nudes lip vault",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "five nudes in a velvet bag",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "her bag needs this 💄",
+        "hashtags": [
+          "mac",
+          "lipstick",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "zzgjaw",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:bathroom-shelf.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "when she says she has nothing to wear on her lips",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "The fix. 💋",
+            "at": 0.15,
+            "text2": "MAC nude lip vault",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "3 lipsticks, a gloss and a liner",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "nude lip era 💋",
+        "hashtags": [
+          "mac",
+          "nudelipstick",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "x1qiia",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:sofa-couple.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "birthday sorted for the MAC girl in your life",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "Get her this. 🤍",
+            "at": 0.15,
+            "text2": "MAC Celebrity Nudes vault",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "every nude she would pick herself",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "easiest birthday gift 🤍",
+        "hashtags": [
+          "mac",
+          "birthdaygift",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "8uzi8j",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:shopping-bags-snow.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "she will never guess you picked this yourself",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "This one. 💄",
+            "at": 0.15,
+            "text2": "MAC lip vault, 5 nudes",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "comes in its own velvet bag",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "trust me on this one 💄",
+        "hashtags": [
+          "mac",
+          "makeup",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      }
+    ]
+  },
+  {
+    "id": "plouisehandcleansingspraypr",
+    "brand": "P.Louise",
+    "name": "Hand Cleansing Spray PR Gift Set",
+    "url": "https://shop.tiktok.com/gb/pdp/1729772658626370272",
+    "price": "",
+    "wasPrice": "",
+    "forWho": "her",
+    "hashtags": [
+      "plouise",
+      "handsanitiser"
+    ],
+    "commission": 12,
+    "status": "testing",
+    "notes": "30 Dec: P.Louise clip-on hand cleansing sprays in a pink gift box. Finder: 476 sold in 7 days, 12%. Low stock on 30 Dec.",
+    "screenshot": null,
+    "priceSpot": null,
+    "priceBar": null,
+    "photos": [
+      "assets/plouisehandcleansingspraypr/photo-1.jpg"
+    ],
+    "scenes": [
+      "assets/plouisehandcleansingspraypr/scene-1.jpg",
+      "assets/plouisehandcleansingspraypr/scene-2.jpg",
+      "assets/plouisehandcleansingspraypr/scene-3.jpg"
+    ],
+    "sets": [
+      {
+        "id": "5sdnxc",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:girls-night.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "for the girl who clips everything to her bag…",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "Get her this. 🍒",
+            "at": 0.15,
+            "text2": "P.Louise hand spray set",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "clip-on sprays that smell like sweets",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "her bag charm era 🍒",
+        "hashtags": [
+          "plouise",
+          "handsanitiser",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "lebw28",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:office-desk.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "the gift every girl at work asked where I got",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "This one. 🎀",
+            "at": 0.15,
+            "text2": "P.Louise hand spray gift set",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "one for her bag, car and desk",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "everyone wants one 🎀",
+        "hashtags": [
+          "plouise",
+          "giftsforher",
+          "bagessentials"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "wpymrj",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:mum-kitchen.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "mum will actually use this every single day",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "Get her this. 💗",
+            "at": 0.15,
+            "text2": "P.Louise clean hands set",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "tiny clip-on sprays, smells amazing",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "mum approved 💗",
+        "hashtags": [
+          "plouise",
+          "giftsformum",
+          "handsanitiser"
+        ],
+        "rendered": null,
+        "posted": null
+      },
+      {
+        "id": "byx1ow",
+        "format": "slides",
+        "slides": [
+          {
+            "image": "mood:car-dashboard.jpg",
+            "fit": "cover",
+            "style": "plain",
+            "text": "POV: you found the gift she did not know she needed",
+            "at": 0.5,
+            "size": 54,
+            "dim": 0.4
+          },
+          {
+            "image": "photo:0",
+            "fit": "contain",
+            "text": "This. 🍒",
+            "at": 0.15,
+            "text2": "P.Louise hand spray PR set",
+            "at2": 0.85,
+            "style": "whitebox"
+          },
+          {
+            "image": "scene:0",
+            "fit": "cover",
+            "text": "clips onto her keys or bag",
+            "at": 0.15,
+            "text2": "link below 👇👇",
+            "at2": 0.85,
+            "style": "whitebox"
+          }
+        ],
+        "caption": "you are welcome 🍒",
+        "hashtags": [
+          "plouise",
+          "tiktokmademebuyit",
+          "giftsforher"
+        ],
+        "rendered": null,
+        "posted": null
+      }
     ]
   }
 ]
